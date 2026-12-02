@@ -116,8 +116,8 @@ For current projects and research activity, visit the <a href="https://aria-rese
 
 - **Neural-Augmented Classical Solvers**<br>
   Integrating learned heuristics, valid-by-construction dual bounds, and search policies into classical probabilistic inference algorithms to accelerate convergence and reduce search complexity while preserving theoretical guarantees.<br>
-  **Publications:** [Neural Dual Bounds](https://openreview.net/forum?id=fdwZvjybdN) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> NeurIPS '26 Spotlight (Top 1%)</span>, [Learning to Condition / L2C (NeurIPS 2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf)<br>
-  **Ongoing work:** [Learning to Bound](https://arxiv.org/abs/2610.39305), [BEACON](https://arxiv.org/abs/2602.01475)
+  **Publications:** [Learning to Bound / L2B (AAAI 2027)](https://arxiv.org/abs/2610.39305), [Neural Dual Bounds](https://openreview.net/forum?id=fdwZvjybdN) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> NeurIPS '26 Spotlight (Top 1%)</span>, [Learning to Condition / L2C (NeurIPS 2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf)<br>
+  **Ongoing work:** [BEACON](https://arxiv.org/abs/2602.01475)
   <span class="project-resource-links"><a href="https://github.com/brijml/L2C" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code (L2C)</a></span>
 
 - **Deep RL for Network Diffusion & Optimization**<br>

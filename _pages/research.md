@@ -32,11 +32,11 @@ Rather than committing to a single computational paradigm, my work develops hybr
 * **Optimization-Based Structured Inference & Historical Trajectory:** A foundational thread of my research explores mathematical programming and discrete optimization for structured prediction. In earlier work on multi-label classification across images and videos, I investigated how complex output correlations can be captured via deep dependency networks (DDNs) and resolved using integer linear programming (ILP) and local search. Folding label correlations into explicit dependency structures rather than assuming conditional independence established a key conceptual bridge between discriminative representation learning and combinatorial inference that continues to inform my current work.
 
 **Representative Contributions & Software:**
+* **Learning to Bound (L2B)** (AAAI 2027): Monotonic, calibrated neural upper bounds that amortize bound computation in branch-and-bound search for MPE inference.
 * **Neural Dual Bounds** (NeurIPS 2026 Spotlight): Architectures providing valid-by-construction dual warm-starts for Join Graph Linear Programming (JGLP), accelerating MAP and constrained MAP inference while guaranteeing bounding certificates.
 * **Learning to Condition (L2C)** (NeurIPS 2025): Neural search policies learned from solver traces that guide variable conditioning and branch-and-bound node selection ([Code](https://github.com/brijml/L2C)).
 * **SINE** (AISTATS 2025): Structural and parameter-aware neural embeddings for real-time MPE inference in probabilistic graphical models.
 * **BEACON** (arXiv 2026): Amortized neural guidance that steers local-search transitions in repeated MPE queries.
-* **Learning to Bound (L2B)** (arXiv 2026): Monotonic, calibrated neural upper bounds that amortize bound computation in branch-and-bound search for MPE inference.
 * Foundational inference frameworks: Neural MPE with test-time self-improvement (NeurIPS 2024 Spotlight; UAI TPM 2024 Best Paper Award), continuous multilinear relaxations for marginal MAP in probabilistic circuits (AAAI 2024 Oral), self-supervised constrained MPE (AISTATS 2024), and deep dependency networks with ILP inference (AISTATS 2024).
 * **[NeuPI](https://neupi.readthedocs.io/en/latest/)**: We have unified these neural inference methods into NeuPI, an open-source library that makes our algorithms accessible through a common interface ([Code](https://github.com/Shivvrat/NeuPI)).
 
