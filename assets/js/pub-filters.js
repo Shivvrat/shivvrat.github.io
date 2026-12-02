@@ -145,7 +145,23 @@
       });
     });
 
+    function syncYearVisibility() {
+      document.querySelectorAll(".jumbotron ol.bibliography").forEach(function (ol) {
+        var listItems = Array.from(ol.querySelectorAll(":scope > li"));
+        if (!listItems.length) return;
+        var hasVisible = listItems.some(function (li) {
+          return !li.classList.contains("pub-filter-hidden");
+        });
+        ol.classList.toggle("pub-year-hidden", !hasVisible);
+        var prev = ol.previousElementSibling;
+        if (prev && /^H[23]$/.test(prev.tagName) && prev.classList.contains("bibliography")) {
+          prev.classList.toggle("pub-year-hidden", !hasVisible);
+        }
+      });
+    }
+
     function syncSectionVisibility() {
+      syncYearVisibility();
       document.querySelectorAll(".jumbotron").forEach(function (section) {
         var sectionItems = Array.from(section.querySelectorAll("ol.bibliography > li"));
         if (!sectionItems.length) return;
