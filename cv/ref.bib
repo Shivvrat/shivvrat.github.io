@@ -39,6 +39,8 @@
   preview = {Neural-Dual–Bounds.png},
   pdf = {vyas2026neural.pdf},
   tldr = {Trains a neural network to produce, in one pass, guaranteed-valid upper bounds on a probabilistic model's most likely explanation, giving a standard bound optimizer a head start that yields far tighter bounds early in optimization.},
+  website = {https://aria-research-lab.github.io/projects/neural-dual-bounds/},
+  video = {https://recorder-v3.slideslive.com/?share=115623&s=d3f4f6d9-5b10-481e-86d6-8b44aef29d86},
   abstract = {We present Neural Dual Bounds, a calibration-free framework that produces deterministic upper bounds for MAP inference in probabilistic graphical models using a single neural-network forward pass. The framework trains a network to output the edge messages of a mini-bucket style upper bound on a given join-graph decomposition in a self-supervised manner by directly minimizing a smooth dual objective. The output of this network can be used at test time to warm-start a standard JGLP optimizer. Across diverse benchmarks, this warm start yields dual gaps that are orders of magnitude tighter than those from zero initialization, with the largest gains in the early-iteration regime. We also apply our framework for the constrained MAP (CMPE) task, where neural warm starts with test-time adaptation are comparable to the adaptive baseline on Bayesian networks and achieve the tightest dual gaps, by one to two orders of magnitude, on the grid and segmentation families.},
 }
 
@@ -122,6 +124,7 @@
   publisher = {Cold Spring Harbor Laboratory},
   abstract = {Single-cell RNA sequencing provides a powerful view of cellular heterogeneity, but its sparsity and dropout noise remain major obstacles for recovering biologically meaningful gene expression programs and for downstream analyses that depend on reliable expression measurements. Ligand{\textendash}receptor-based cell{\textendash}cell communication inference is such analysis, missing ligand or receptor expression can cause substantial false negatives in sparse single-cell data. Here, we present CoLa-VAE, a cell{\textendash}cell communication-aware variational autoencoder that jointly learns latent representations and denoised expression profiles by incorporating ligand{\textendash}receptor-derived communication topology through dynamic graph Laplacian regularization. Rather than treating denoising as a secondary output of representation learning, CoLa-VAE uses denoised expression to iteratively refine communication estimates and uses the resulting communication structure to guide both latent organization and expression reconstruction. In addition to improving latent space organization and producing robust denoised expression matrices, CoLa-VAE-denoised matrices also improved downstream biological analyses, including the detection of robust differential cell{\textendash}cell communication programs, mitigation of batch-associated variation and enhanced spatial transcriptomic deconvolution when spatially constrained communication structure was incorporated. Together, these results establish CoLa-VAE as a communication-guided denoising and representation learning framework that recovers biologically meaningful expression signals from sparse single-cell and spatial transcriptomic data, enabling more sensitive and reliable downstream analysis.Competing Interest StatementThe authors have declared no competing interest.},
   eprint = {https://www.biorxiv.org/content/early/2026/06/26/2026.03.28.715052.full.pdf},
+  website = {https://aria-research-lab.github.io/projects/cola-vae/},
 }
 
 @misc{malhotra2026learningguidelocalsearch,
@@ -172,6 +175,7 @@
   publisher = {Curran Associates, Inc.},
   volume = {38},
   abstract = {We introduce learning to condition (L2C), a scalable, data-driven framework for accelerating Most Probable Explanation (MPE) inference in Probabilistic Graphical Models (PGMs), a fundamentally intractable problem. L2C trains a neural network to score variable-value assignments based on their utility for conditioning, given observed evidence. To facilitate supervised learning, we develop a scalable data generation pipeline that extracts training signals from the search traces of existing MPE solvers. The trained network serves as a heuristic that integrates with search algorithms, acting as a conditioning strategy prior to exact inference or as a branching and node selection policy within branch-and-bound solvers. We evaluate L2C on challenging MPE queries involving high-treewidth PGMs. Experiments show that our learned heuristic significantly reduces the search space while maintaining or improving solution quality over state-of-the-art methods.},
+  website = {https://aria-research-lab.github.io/projects/l2c/},
 }
 
 @inproceedings{arya2025relink,
@@ -229,6 +233,7 @@
   publisher = {PMLR},
   abstract = {Our paper builds on the recent trend of using neural networks trained with self-supervised or supervised learning to solve the Most Probable Explanation (MPE) task in discrete graphical models. At inference time, these networks take an evidence assignment as input and generate the most likely assignment for the remaining variables via a single forward pass. We address two key limitations of existing approaches: (1) the inability to fully exploit the graphical model’s structure and parameters, and (2) the suboptimal discretization of continuous neural network outputs. Our approach embeds model structure and parameters into a more expressive feature representation, significantly improving  performance. Existing methods rely on standard thresholding, which often yields suboptimal results due to the non-convexity of the loss function. We introduce two methods to overcome discretization challenges: (1) an external oracle-based approach that infers uncertain variables using additional evidence from confidently predicted ones, and (2) a technique that identifies and selects the highest-scoring discrete solutions near the continuous output. Experimental results on various probabilistic models demonstrate the effectiveness and scalability of our approach, highlighting its practical impact.},
   library = {https://neupi.readthedocs.io/en/latest/},
+  website = {https://aria-research-lab.github.io/projects/sine/},
 }
 
 @phdthesis{shivvrat_arya_dissertation,
@@ -314,6 +319,7 @@
   volume = {37},
   certificate = {/certificates/tpm_certificate.jpg},
   library = {https://neupi.readthedocs.io/en/latest/},
+  website = {https://aria-research-lab.github.io/projects/neupi/},
 }
 
 @inproceedings{arya_2024_solveconstraineda,
@@ -343,6 +349,7 @@
   series = {Proceedings of Machine Learning Research},
   abstract = {We propose a self-supervised learning approach for solving the following constrained optimization task in log-linear models or Markov networks. Let f and g be two log-linear models defined over the sets X and Y of random variables respectively. Given an assignment x to all variables in X (evidence) and a real number q, the constrained most-probable explanation (CMPE) task seeks to find an assignment y to all variables in Y such that f(x,y) is maximized and g(x,y)≤q. In our proposed self-supervised approach, given assignments x to X (data), we train a deep neural network that learns to output near-optimal solutions to the CMPE problem without requiring access to any pre-computed solutions. The key idea in our approach is to use first principles and approximate inference methods for CMPE to derive novel loss functions that seek to push infeasible solutions towards feasible ones and feasible solutions towards optimal ones. We analyze the properties of our proposed method and experimentally demonstrate its efficacy on several benchmark problems.},
   library = {https://neupi.readthedocs.io/en/latest/},
+  website = {https://aria-research-lab.github.io/projects/ss-cmpe/},
 }
 
 @inproceedings{pmlr-v238-arya24a,
@@ -370,6 +377,7 @@
   series = {Proceedings of Machine Learning Research},
   publisher = {PMLR},
   abstract = {We present a unified framework called deep dependency networks (DDNs) that combines dependency networks and deep learning architectures for multi-label classification, with a particular emphasis on image and video data. The primary advantage of dependency networks is their ease of training, in contrast to other probabilistic graphical models like Markov networks. In particular, when combined with deep learning architectures, they provide an intuitive, easy-to-use loss function for multi-label classification. A drawback of DDNs compared to Markov networks is their lack of advanced inference schemes, necessitating the use of Gibbs sampling. To address this challenge, we propose novel inference schemes based on local search and integer linear programming for computing the most likely assignment to the labels given observations. We evaluate our novel methods on three video datasets (Charades, TACoS, Wetlab) and three image datasets (MS-COCO, PASCAL VOC, NUS-WIDE), comparing their performance with (a) basic neural architectures and (b) neural architectures combined with Markov networks equipped with advanced inference and learning techniques. Our results demonstrate the superiority of our new DDN methods over the two competing approaches.},
+  website = {https://aria-research-lab.github.io/projects/ddn/},
 }
 
 @inproceedings{arya_2024_networkapproximatorsa,
@@ -402,6 +410,7 @@
   copyright = {Copyright (c) 2024 Association for the Advancement of Artificial Intelligence},
   langid = {english},
   library = {https://neupi.readthedocs.io/en/latest/},
+  website = {https://aria-research-lab.github.io/projects/neupi/},
 }
 
 @workshop{Rheault_VR2024,
@@ -461,6 +470,7 @@
   tags = {Video Understanding, Datasets & Benchmarks},
   pdf = {peddi2023detectivehat.pdf},
   tldr = {Introduces an early 90-hour first-person cooking dataset with annotated recipe steps and mistakes to benchmark AI systems on detecting errors in everyday step-by-step tasks.},
+  website = {https://captaincook4d.github.io/captain-cook/},
   abstract = {Following step-by-step procedures is an essential component of various activities carried out by individuals in their everyday lives. These procedures serve as a guiding framework that helps achieve goals efficiently, whether assembling furniture or preparing a recipe. However, the complexity and duration of procedural activities inherently increase the likelihood of making errors. Understanding such procedural activities from a sequence of frames is a challenging task that demands an accurate interpretation of visual information and an ability to reason about the structure of the activity. To this end, we collected a new ego-centric 4D dataset comprising 380 recordings (90 hrs) of people performing recipes in kitchen environments. This dataset consists of two distinct activity types: one in which participants adhere to the provided recipe instructions and another where they deviate and induce errors. We provide 5K step annotations and 10K fine-grained action annotations for 20\% of the collected data and benchmark it on two tasks: error detection and procedure learning.},
 }
 
@@ -484,6 +494,7 @@
   eprint = {2302.00633},
   archiveprefix = {arXiv},
   primaryclass = {cs.LG},
+  website = {https://aria-research-lab.github.io/projects/ddn/},
   abstract = {We propose a simple approach which combines the strengths of probabilistic graphical models and deep learning architectures for solving the multi-label classification task, focusing specifically on image and video data. First, we show that the performance of previous approaches that combine Markov Random Fields with neural networks can be modestly improved by leveraging more powerful methods such as iterative join graph propagation, integer linear programming, and  regularization-based structure learning. Then we propose a new modeling framework called deep dependency networks, which augments a dependency network, a model that is easy to train and learns more accurate dependencies but is limited to Gibbs sampling for inference, to the output layer of a neural network. We show that despite its simplicity, jointly learning this new architecture yields significant improvements in performance over the baseline neural network. In particular, our experimental evaluation on three video activity classification datasets: Charades, Textually Annotated Cooking Scenes (TACoS), and Wetlab, and three multi-label image classification datasets: MS-COCO, PASCAL VOC, and NUS-WIDE show that deep dependency networks are almost always superior to pure neural architectures that do not use dependency networks.},
 }
 

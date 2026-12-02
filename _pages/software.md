@@ -7,10 +7,14 @@ permalink: /software/
 <link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}">
 
-<div class="section-card">
+<div class="section-card" markdown="0">
 
 <h2>NeuPI: A Library for Neural Probabilistic Inference</h2>
 
+<a href="https://aria-research-lab.github.io/projects/neupi/" target="_blank" rel="noopener noreferrer" class="btn btn-website">
+  <i class="fas fa-globe"></i>
+  <span class="btn-text">Project Page</span>
+</a>
 <a href="https://github.com/Shivvrat/NeuPI" target="_blank" class="btn btn-code">
   <i class="fas fa-code"></i>
   <span class="btn-text">GitHub</span>
@@ -38,6 +42,20 @@ permalink: /software/
 **Supported Models:** Probabilistic Graphical Models, Probabilistic Circuits, Neural Autoregressive Models
 
 The library implements award-winning methods from top-tier AI/ML conferences providing both fast single-pass inference and advanced test-time adaptation capabilities for scalable probabilistic reasoning.
+</div>
+
+<div class="section-card" markdown="0">
+<h2>ARIA Lab Project Pages</h2>
+<p>Interactive demos, setup instructions, datasets, and code overviews for our research projects are hosted on <a href="https://aria-research-lab.github.io/projects/" target="_blank" rel="noopener noreferrer">All ARIA Lab Open-Source Projects</a>:</p>
+<ul>
+  <li><a href="https://aria-research-lab.github.io/projects/neural-dual-bounds/" target="_blank" rel="noopener noreferrer"><strong>Neural Dual Bounds</strong></a> — Valid-by-construction JGLP warm-starts for MAP and constrained MAP inference (NeurIPS 2026 Spotlight), with interactive bound-validity and benchmark explorers.</li>
+  <li><a href="https://aria-research-lab.github.io/projects/l2c/" target="_blank" rel="noopener noreferrer"><strong>Learning to Condition (L2C)</strong></a> — Scalable neural conditioning heuristics for MPE inference in high-treewidth PGMs (NeurIPS 2025).</li>
+  <li><a href="https://aria-research-lab.github.io/projects/sine/" target="_blank" rel="noopener noreferrer"><strong>SINE</strong></a> — Structural and parameter-aware neural embeddings and discretization for scalable MPE inference (AISTATS 2025).</li>
+  <li><a href="https://aria-research-lab.github.io/projects/ss-cmpe/" target="_blank" rel="noopener noreferrer"><strong>SS-CMPE</strong></a> — Self-supervised learning for constrained MPE in probabilistic graphical models (AISTATS 2024).</li>
+  <li><a href="https://aria-research-lab.github.io/projects/ddn/" target="_blank" rel="noopener noreferrer"><strong>Deep Dependency Networks (DDN)</strong></a> — Advanced local-search and ILP inference schemes for multi-label image and video classification (AISTATS 2024).</li>
+  <li><a href="https://aria-research-lab.github.io/projects/CaptainCook4D/" target="_blank" rel="noopener noreferrer"><strong>CaptainCook4D</strong></a> — 94.5-hour egocentric 4D dataset and benchmarks for procedural error understanding (NeurIPS 2024 D&amp;B).</li>
+  <li><a href="https://aria-research-lab.github.io/projects/cola-vae/" target="_blank" rel="noopener noreferrer"><strong>CoLa-VAE</strong></a> — Cell-cell communication-aware VAE for single-cell representation learning and expression denoising (bioRxiv 2026).</li>
+</ul>
 </div>
 
 <!-- <div class="jumbotron">
