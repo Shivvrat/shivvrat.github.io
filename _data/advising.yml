@@ -35,6 +35,15 @@ current_advisees:
   research: Deep Reinforcement Learning for Graph Optimization
 graduated_advisees: []
 dissertation_committee:
+- name: Le Gao
+  title: 'Deep Learning-Based Gaze Decoding from Functional MRI: Generalizability
+    and Temporal Dynamics'
+  university: NJIT
+  advisor: Dr. Zhi Wei and Dr. Bharat Biswal
+  research: 'Deep Learning-Based Gaze Decoding from Functional MRI: Generalizability
+    and Temporal Dynamics'
+  status: current
+  date: '2026-12-16'
 - name: Hanzhang Fang
   title: Generative Spatial Deconvolution via Disentangled Latent Factors and Domain-Adaptive
     Decoder Transfer
