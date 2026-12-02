@@ -51,7 +51,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </li>
             {% else %}
               <li class="nav-item">
-                <a class="nav-link" href="{{ site.baseurl }}{{ link.url }}">{{ link.title }}</a>
+                {% if link.url contains '://' %}
+                  <a class="nav-link nav-link-external" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.title }} <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+                {% else %}
+                  <a class="nav-link" href="{{ site.baseurl }}{{ link.url }}">{{ link.title }}</a>
+                {% endif %}
               </li>
             {% endif %}
           {% endfor %}

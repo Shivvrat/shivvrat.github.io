@@ -62,11 +62,14 @@
     <div class="news-grid">
       {% for article in site.data.news %}
       <div class="news-item{% if forloop.index > 3 %} news-item-extra{% endif %}"{% if forloop.index > 3 %} hidden{% endif %}>
-        <div class="news-date">
-          <i class="far fa-calendar-alt"></i>
-          <time datetime="{{ article.date | date: '%Y-%m-%d' }}">
-            {{ article.date | date: "%B %d, %Y" }}
-          </time>
+        <div class="news-item-meta">
+          <div class="news-date">
+            <i class="far fa-calendar-alt"></i>
+            <time datetime="{{ article.date | date: '%Y-%m-%d' }}">
+              {{ article.date | date: "%B %d, %Y" }}
+            </time>
+          </div>
+          {% if article.kind_label %}<span class="news-kind-pill news-kind-{{ article.kind | default: 'event' }}">{{ article.kind_label }}</span>{% endif %}
         </div>
         <p class="news-headline">{{ article.headline }}</p>
         {% if article.link %}

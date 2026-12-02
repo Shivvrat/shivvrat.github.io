@@ -22,11 +22,74 @@ description: "Assistant Professor of Computer Science at NJIT and Director of th
 📢 Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. For more details, please see the <a href="{{ site.baseurl }}/hiring" target="_blank">hiring page</a>.
 </div>
 
-## Biography  
+## Biography
 
-Shivvrat Arya is an Assistant Professor of Computer Science at the Ying Wu College of Computing, New Jersey Institute of Technology (NJIT), Director of the [ARIA Lab](https://aria-research-lab.github.io/), and a Core Faculty member of the [Center for AI Research](https://research.njit.edu/ai/). His research develops structured, interpretable, and efficient AI methods that integrate learning, reasoning, and optimization, with a focus on probabilistic and neurosymbolic reasoning, neural combinatorial optimization, structured and multimodal intelligence, and AI for scientific discovery.
-
-He received his Ph.D. in Computer Science from The University of Texas at Dallas, where he was advised by <a href="https://personal.utdallas.edu/~vibhav.gogate/">{{ site.data.pi[0].phd_advisor }}</a> and <a href="https://yuxng.github.io/">{{ site.data.pi[0].phd_co_advisor }}</a>. His doctoral research focused on learning-based methods for probabilistic inference and structured reasoning.
+<div class="bio-switcher" markdown="0">
+{% assign pi_profile = site.data.pi[0] %}
+<div class="bio-short" id="home-bio-short">
+{% if pi_profile.bio_short and pi_profile.bio_short != "" %}
+{{ pi_profile.bio_short }}
+{% else %}
+<p>Shivvrat Arya is an Assistant Professor of Computer Science at the Ying Wu College of Computing, New Jersey Institute of Technology (NJIT), Director of the <a href="https://aria-research-lab.github.io/" target="_blank" rel="noopener noreferrer">ARIA Lab</a> <img src="/images/aria-symbol.svg" alt="" class="inline-lab-logo">, and a Core Faculty member of the <a href="https://research.njit.edu/ai/" target="_blank" rel="noopener noreferrer">Center for AI Research</a>. His research develops structured, interpretable, and efficient AI methods that integrate learning, reasoning, and optimization, with a focus on probabilistic and neurosymbolic reasoning, neural combinatorial optimization, structured and multimodal intelligence, and AI for scientific discovery.</p>
+<p>He received his Ph.D. in Computer Science from The University of Texas at Dallas, where he was advised by <a href="https://personal.utdallas.edu/~vibhav.gogate/">{{ pi_profile.phd_advisor }}</a> and <a href="https://yuxng.github.io/">{{ pi_profile.phd_co_advisor }}</a>. His doctoral research focused on learning-based methods for probabilistic inference and structured reasoning.</p>
+{% endif %}
+</div>
+{% if pi_profile.bio_long and pi_profile.bio_long != "" %}
+<div class="bio-long" id="home-bio-long" hidden>
+{{ pi_profile.bio_long }}
+</div>
+{% endif %}
+<div class="bio-controls">
+{% if pi_profile.bio_long and pi_profile.bio_long != "" %}
+<button type="button" class="bio-control-btn bio-toggle" aria-expanded="false" aria-controls="home-bio-long">Show long bio &darr;</button>
+{% endif %}
+<button type="button" class="bio-control-btn bio-copy"><i class="far fa-copy" aria-hidden="true"></i> Copy bio</button>
+</div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var wrap = document.querySelector(".bio-switcher");
+  if (!wrap) return;
+  var shortEl = wrap.querySelector(".bio-short");
+  var longEl = wrap.querySelector(".bio-long");
+  var toggleBtn = wrap.querySelector(".bio-toggle");
+  var copyBtn = wrap.querySelector(".bio-copy");
+  if (toggleBtn && shortEl && longEl) {
+    toggleBtn.addEventListener("click", function () {
+      var showingLong = shortEl.hidden;
+      shortEl.hidden = !showingLong;
+      longEl.hidden = showingLong;
+      var expanded = !showingLong;
+      toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      toggleBtn.innerHTML = expanded ? "Show short bio &uarr;" : "Show long bio &darr;";
+    });
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var activeEl = (longEl && !longEl.hidden) ? longEl : shortEl;
+      if (!activeEl) return;
+      var text = (activeEl.innerText || activeEl.textContent || "").replace(/\s+\n/g, "\n").trim();
+      var done = function () {
+        var orig = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+        setTimeout(function () { copyBtn.innerHTML = orig; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+});
+</script>
 
 <div class="alert" style="background-color: #FEF3E2; border: 1px solid #F5DEB3; border-radius: 12px; color: #333; padding: 4px 6px; margin-bottom: 12px;">
 For current projects and research activity, visit the <a href="https://aria-research-lab.github.io/">ARIA Lab website</a>.
@@ -46,33 +109,29 @@ For current projects and research activity, visit the <a href="https://aria-rese
 
 ## Selected Projects & Highlights
 
-- **Real-Time Neural Inference Engine**  
-  **NeuPI** <a href="https://shivvrat.github.io/certificates/tpm_certificate.jpg" target="_blank" rel="noopener noreferrer" class="award-badge"><i class="fa-solid fa-trophy award-icon" aria-hidden="true"></i> Best Paper Award (UAI TPM '24)</a> <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> NeurIPS '24 Spotlight (Top 2%)</span> <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> AAAI '24 Oral (Top 3%)</span>  
-  An open-source PyTorch library for self-supervised neural probabilistic inference, combining single-pass neural approximators and test-time optimization to accelerate inference from minutes to microseconds.  
-  **Publications:** [ITSELF (NeurIPS 2024)](https://openreview.net/forum?id=ufPPf9ghzP), [SSMP (AAAI 2024)](https://ojs.aaai.org/index.php/AAAI/article/view/28966), [SS-CMPE (AISTATS 2024)](https://proceedings.mlr.press/v238/arya24b.html), [SINE (AISTATS 2025)](https://proceedings.mlr.press/v258/arya25a.html)
+- **Real-Time Neural Inference Engine — NeuPI**<br>
+  An open-source PyTorch library for self-supervised neural probabilistic inference, combining single-pass neural approximators and test-time optimization to accelerate inference from minutes to microseconds.<br>
+  **Publications:** [ITSELF](https://openreview.net/forum?id=ufPPf9ghzP) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> NeurIPS '24 Spotlight (Top 2%)</span> <a href="https://shivvrat.github.io/certificates/tpm_certificate.jpg" target="_blank" rel="noopener noreferrer" class="award-badge"><i class="fa-solid fa-trophy award-icon" aria-hidden="true"></i> Best Paper Award (UAI TPM '24)</a>, [SSMP](https://ojs.aaai.org/index.php/AAAI/article/view/28966) <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> AAAI '24 Oral (Top 3%)</span>, [SS-CMPE (AISTATS 2024)](https://proceedings.mlr.press/v238/arya24b.html), [SINE (AISTATS 2025)](https://proceedings.mlr.press/v258/arya25a.html)
   <span class="project-resource-links"><a href="https://github.com/Shivvrat/NeuPI" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a><a href="https://neupi.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-book" aria-hidden="true"></i> Documentation</a></span>
 
-- **Neural-Augmented Classical Solvers**  
-  **Neural Dual Bounds** <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> NeurIPS '26 Spotlight (Top 1%)</span> & **Learning to Condition (L2C)**  
-  Integrating learned heuristics, valid-by-construction dual bounds, and search policies into classical probabilistic inference algorithms to accelerate convergence and reduce search complexity while preserving theoretical guarantees.  
-  **Publications:** [Neural Dual Bounds (NeurIPS 2026)](https://openreview.net/forum?id=fdwZvjybdN), [Learning to Condition (NeurIPS 2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf)  
+- **Neural-Augmented Classical Solvers**<br>
+  Integrating learned heuristics, valid-by-construction dual bounds, and search policies into classical probabilistic inference algorithms to accelerate convergence and reduce search complexity while preserving theoretical guarantees.<br>
+  **Publications:** [Neural Dual Bounds](https://openreview.net/forum?id=fdwZvjybdN) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> NeurIPS '26 Spotlight (Top 1%)</span>, [Learning to Condition / L2C (NeurIPS 2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf)<br>
   **Ongoing work:** [Learning to Bound](https://arxiv.org/abs/2610.39305), [BEACON](https://arxiv.org/abs/2602.01475)
   <span class="project-resource-links"><a href="https://github.com/brijml/L2C" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code (L2C)</a></span>
 
-- **Deep RL for Network Diffusion & Optimization**  
-  **[RELINK](https://dl.acm.org/doi/10.1145/3746252.3761006)** <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> CIKM '25 Oral</span> & **[LEAP](https://doi.org/10.1145/3799682.3840796)** (CIKM '26)  
-  Reinforcement learning policies that amortize combinatorial search over complex networks for influence and fixation maximization—achieving up to five orders of magnitude faster inference than simulation-based methods.
+- **Deep RL for Network Diffusion & Optimization**<br>
+  Reinforcement learning policies that amortize combinatorial search over complex networks for influence and fixation maximization—achieving up to five orders of magnitude faster inference than simulation-based methods.<br>
+  **Publications:** [RELINK](https://dl.acm.org/doi/10.1145/3746252.3761006) <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> CIKM '25 Oral</span>, [LEAP (CIKM 2026)](https://doi.org/10.1145/3799682.3840796)
 
-- **Procedural Activity Understanding & Task Guidance**  
-  **CaptainCook4D**  
-  A 94.5-hour egocentric 4D dataset and benchmark for procedural activity understanding, error recognition, and procedure learning, complementing broader work on explainable activity recognition, AR task guidance, and vision-language models.  
+- **Procedural Activity Understanding & Task Guidance — CaptainCook4D**<br>
+  A 94.5-hour egocentric 4D dataset and benchmark for procedural activity understanding, error recognition, and procedure learning, complementing broader work on explainable activity recognition, AR task guidance, and vision-language models.<br>
   **Publications:** [NeurIPS 2024 Datasets & Benchmarks](https://doi.org/10.52202/079017-4307), [IEEE VR 2024](https://doi.org/10.1109/VRW62533.2024.00283), [ACM TiiS 2023](https://doi.org/10.1145/3626961), [ACM TiiS 2026](https://doi.org/10.1145/3816700)
   <span class="project-resource-links"><a href="https://captaincook4d.github.io/captain-cook/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
 
-- **Communication-Aware Single-Cell Genomics**  
-  **CoLa-VAE**  
-  A knowledge-guided variational autoencoder incorporating cell-cell communication networks to improve single-cell gene expression denoising, communication analysis, and spatial transcriptomic deconvolution.  
-  **Preprint:** [bioRxiv 2026](https://doi.org/10.64898/2026.03.28.715052)
+- **Communication-Aware Single-Cell Genomics**<br>
+  A knowledge-guided variational autoencoder (CoLa-VAE) incorporating cell-cell communication networks to improve single-cell gene expression denoising, communication analysis, and spatial transcriptomic deconvolution.<br>
+  **Preprint:** [CoLa-VAE (bioRxiv 2026)](https://doi.org/10.64898/2026.03.28.715052)
   <span class="project-resource-links"><a href="https://github.com/Yeqing95/CoLa-VAE" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
 
 ---

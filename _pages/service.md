@@ -6,8 +6,9 @@ permalink: /service/
 
 <link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
 
-{% assign journal_service = site.data.academic_service | where: "section", "Journal Reviewer" %}
-{% assign conference_service = site.data.academic_service | where: "section", "Conference Reviewer" %}
+{% assign journal_service = site.data.academic_service | where_exp: "item", "item.section contains 'Journal'" %}
+{% assign conference_service = site.data.academic_service | where_exp: "item", "item.section contains 'Conference'" %}
+{% assign other_professional_service = site.data.academic_service | where_exp: "item", "item.section != 'Journal Reviewer' and item.section != 'Conference Reviewer' and item.section != 'Conference Program Committee'" %}
 
 <div class="section-card">
 
@@ -18,9 +19,19 @@ permalink: /service/
 
 ### Journals
 
-{% for item in journal_service %}
-- {{ item.display }}
+{% assign journal_roles = journal_service | group_by: "role" %}
+<div markdown="0">
+{% for role_group in journal_roles %}
+<div class="service-role-group">
+<p class="service-role-heading">{{ role_group.name }}</p>
+<ul class="service-role-list">
+{% for item in role_group.items %}
+<li>{{ item.display }}</li>
 {% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
 
 </div>
 {% endif %}
@@ -30,14 +41,46 @@ permalink: /service/
 
 ### Conferences
 
-{% for item in conference_service %}
-- {{ item.display }}
+{% assign conference_roles = conference_service | group_by: "role" %}
+<div markdown="0">
+{% for role_group in conference_roles %}
+<div class="service-role-group">
+<p class="service-role-heading">{% if role_group.name == "Program Committee" %}Program Committee Member{% else %}{{ role_group.name }}{% endif %}</p>
+<ul class="service-role-list">
+{% for item in role_group.items %}
+<li>{{ item.display }}</li>
 {% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
 
 </div>
 {% endif %}
 
-{% if journal_service.size == 0 and conference_service.size == 0 %}
+{% if other_professional_service.size > 0 %}
+<div class="subsection-card">
+
+### Additional Professional Service
+
+{% assign other_roles = other_professional_service | group_by: "role" %}
+<div markdown="0">
+{% for role_group in other_roles %}
+<div class="service-role-group">
+<p class="service-role-heading">{{ role_group.name }}</p>
+<ul class="service-role-list">
+{% for item in role_group.items %}
+<li>{{ item.display }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
+
+</div>
+{% endif %}
+
+{% if journal_service.size == 0 and conference_service.size == 0 and other_professional_service.size == 0 %}
 <p><em>Professional service information coming soon.</em></p>
 {% endif %}
 
@@ -63,9 +106,19 @@ permalink: /service/
 
 #### Department Service
 
-{% for item in department_service %}
-- <strong>{{ item.role }}:</strong> {{ item.display }}{% assign summary = item.summary | strip %}{% if summary != "" %}<br><small>{{ summary }}</small>{% endif %}
+{% assign dept_roles = department_service | group_by: "role" %}
+<div markdown="0">
+{% for role_group in dept_roles %}
+<div class="service-role-group">
+<p class="service-role-heading">{{ role_group.name }}</p>
+<ul class="service-role-list">
+{% for item in role_group.items %}
+<li>{{ item.display }}{% assign summary = item.summary | strip %}{% if summary != "" %}<br><small>{{ summary }}</small>{% endif %}</li>
 {% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
 
 </div>
 {% endif %}
@@ -76,9 +129,19 @@ permalink: /service/
 
 #### University Service
 
-{% for item in university_service %}
-- <strong>{{ item.role }}:</strong> {{ item.display }}{% assign summary = item.summary | strip %}{% if summary != "" %}<br><small>{{ summary }}</small>{% endif %}
+{% assign univ_roles = university_service | group_by: "role" %}
+<div markdown="0">
+{% for role_group in univ_roles %}
+<div class="service-role-group">
+<p class="service-role-heading">{{ role_group.name }}</p>
+<ul class="service-role-list">
+{% for item in role_group.items %}
+<li>{{ item.display }}{% assign summary = item.summary | strip %}{% if summary != "" %}<br><small>{{ summary }}</small>{% endif %}</li>
 {% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
 
 </div>
 {% endif %}

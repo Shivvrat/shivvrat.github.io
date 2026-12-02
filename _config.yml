@@ -173,12 +173,11 @@ jekyll-minifier:
   remove_comments: true
 
 plugins_dir: [jekyll-scholar]
-group_pub_by_year: true
 scholar:
 # https://github.com/inukshuk/jekyll-scholar
 
   bibliography_template: bibtemplate
-  bibtex_skip_fields: [abstract, month_numeric, comment, file, library, website]
+  bibtex_skip_fields: [abstract, month_numeric, comment, file, library, website, tldr, preliminary]
   last_name: Arya
   first_name: [Shivvrat, S.]
 
@@ -218,7 +217,7 @@ scholar:
   # bibliography_list_attributes:
   #   reversed: False
 
-color-scheme: auto
+color-scheme: light
 
 last_updated: true # footer shows the site build date (site.time)
 

@@ -102,25 +102,6 @@
           toc.appendChild(nav);
         }
       }
-
-      // Lightweight client-side search using fetch + simple substring match
-      const searchInput = document.getElementById('search-input');
-      const searchResults = document.getElementById('search-results');
-      if (searchInput && searchResults) {
-        let idx = [];
-        fetch('{{ '/search.json' | relative_url }}').then(r => r.json()).then(data => { idx = data || []; });
-        const render = (items) => {
-          if (!items.length) { searchResults.innerHTML = '<p>No results.</p>'; return; }
-          const html = items.slice(0, 20).map(i => `<div class="subsection-card"><a href="${i.url}"><strong>${i.title}</strong></a><p>${i.content.substring(0,180)}...</p></div>`).join('');
-          searchResults.innerHTML = html;
-        };
-        searchInput.addEventListener('input', (e) => {
-          const q = e.target.value.trim().toLowerCase();
-          if (!q) { searchResults.innerHTML = ''; return; }
-          const results = idx.filter(i => i.title.toLowerCase().includes(q) || i.content.toLowerCase().includes(q));
-          render(results);
-        });
-      }
     });
   </script>
 

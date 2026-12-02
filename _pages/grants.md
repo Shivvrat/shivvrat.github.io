@@ -15,6 +15,8 @@ description: "Sponsored research and funded projects in neurosymbolic AI, probab
 
 My funded research spans neurosymbolic AI, probabilistic inference, neural optimization, and structured artificial intelligence.
 
+{% include sponsor-grid.html %}
+
 ---
 
 ## Funded Research as PI / Co-PI

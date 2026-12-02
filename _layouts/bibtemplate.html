@@ -113,6 +113,13 @@
     {% endif %}
   </div>
 
+  {% if entry.tldr and entry.tldr != "" %}
+    <p class="pub-tldr"><span class="pub-tldr-label">TL;DR:</span> {{ entry.tldr }}</p>
+  {% endif %}
+  {% if entry.preliminary and entry.preliminary != "" %}
+    <p class="pub-preliminary-note">{{ entry.preliminary }}</p>
+  {% endif %}
+
   <!-- Paper Resources -->
   <div class="paper-resources">
     {% assign entry_file = entry.pdf | default: entry.file %}
@@ -163,6 +170,28 @@
       <a href="{{ entry.code }}" target="_blank" class="btn btn-code">
         <i class="fas fa-code"></i>
         <span class="btn-text">Code</span>
+      </a>
+    {% endif %}
+
+    {% if entry.poster %}
+      {% assign poster_href = entry.poster %}
+      {% unless poster_href contains '://' %}
+        {% assign poster_href = poster_href | relative_url %}
+      {% endunless %}
+      <a href="{{ poster_href }}" target="_blank" rel="noopener" class="btn btn-poster">
+        <i class="fas fa-image"></i>
+        <span class="btn-text">Poster</span>
+      </a>
+    {% endif %}
+
+    {% if entry.slides %}
+      {% assign slides_href = entry.slides %}
+      {% unless slides_href contains '://' %}
+        {% assign slides_href = slides_href | relative_url %}
+      {% endunless %}
+      <a href="{{ slides_href }}" target="_blank" rel="noopener" class="btn btn-slides">
+        <i class="fas fa-chalkboard"></i>
+        <span class="btn-text">Slides</span>
       </a>
     {% endif %}
 

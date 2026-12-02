@@ -10,7 +10,7 @@
 @layer tokens {
   :root {
     /* Color scheme (light) */
-    color-scheme: light dark;
+    color-scheme: light;
 
     /* Palette */
     --primary-navy: #003366;        /* Deep blue for headers and primary elements */
@@ -57,25 +57,6 @@
     --duration-fast: 120ms;
     --duration-med: 220ms;
   }
-
-  /* Dark mode token shifts */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --text-primary: #e5e7eb;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-
-      --background: #0b1220;
-      --background-gray: #0f172a;
-      --background-blue: #111827;
-
-      --border-light: #233044;
-      --border-accent: #2f3e57;
-
-      --shadow-light: rgba(0,0,0,.5);
-      --shadow-medium: rgba(0,0,0,.7);
-    }
-  }
 }
 
 /* =========================================================
@@ -90,7 +71,7 @@
 @layer tokens {
   :root {
     /* Color scheme (light) */
-    color-scheme: light dark;
+    color-scheme: light;
 
     /* Palette */
     --academic-navy: #1e3a5f;
@@ -150,25 +131,6 @@
 
     /* Content-visibility intrinsic size (prevents CLS) */
     --cis-block: 800px;
-  }
-
-  /* Dark mode token shifts */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --text-primary: #e5e7eb;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-
-      --bg-primary: #0b1220;
-      --bg-subtle: #0f172a;
-      --bg-accent: #111827;
-
-      --border-primary: #233044;
-      --border-accent: #2f3e57;
-
-      --shadow-subtle: 0 1px 2px rgba(0,0,0,.5);
-      --shadow-elev: 0 10px 30px rgba(0,0,0,.5);
-    }
   }
 }
 

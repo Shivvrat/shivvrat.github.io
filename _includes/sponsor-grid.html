@@ -1,0 +1,53 @@
+{% assign sponsors = site.data.sponsors %}
+{% if sponsors %}
+<div class="sponsor-section" markdown="0">
+{% if sponsors.current and sponsors.current.size > 0 %}
+<div class="sponsor-group">
+<h3 class="sponsor-group-title">Current Support</h3>
+<div class="sponsors-grid">
+{% for item in sponsors.current %}
+<div class="sponsor-card">
+{% if item.url and item.url != "" %}
+<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="sponsor-logo-link" title="{{ item.full_name | escape }}">
+{% if item.logo and item.logo != "" %}<img src="{{ '/images/sponsors/' | append: item.logo | relative_url }}" alt="{{ item.name | escape }}" class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}">{% else %}<span class="sponsor-wordmark">{{ item.name }}</span>{% endif %}
+</a>
+{% else %}
+<div class="sponsor-logo-link">
+{% if item.logo and item.logo != "" %}<img src="{{ '/images/sponsors/' | append: item.logo | relative_url }}" alt="{{ item.name | escape }}" class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}">{% else %}<span class="sponsor-wordmark">{{ item.name }}</span>{% endif %}
+</div>
+{% endif %}
+<div class="sponsor-meta">
+{% if item.programs and item.programs != "" %}<p class="sponsor-programs">{{ item.programs }}</p>{% endif %}
+<p class="sponsor-role">{{ item.role_label }}</p>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endif %}
+{% if sponsors.prior and sponsors.prior.size > 0 %}
+<div class="sponsor-group">
+<h3 class="sponsor-group-title">Prior Graduate Research Support</h3>
+<div class="sponsors-grid">
+{% for item in sponsors.prior %}
+<div class="sponsor-card">
+{% if item.url and item.url != "" %}
+<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="sponsor-logo-link" title="{{ item.full_name | escape }}">
+{% if item.logo and item.logo != "" %}<img src="{{ '/images/sponsors/' | append: item.logo | relative_url }}" alt="{{ item.name | escape }}" class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}">{% else %}<span class="sponsor-wordmark">{{ item.name }}</span>{% endif %}
+</a>
+{% else %}
+<div class="sponsor-logo-link">
+{% if item.logo and item.logo != "" %}<img src="{{ '/images/sponsors/' | append: item.logo | relative_url }}" alt="{{ item.name | escape }}" class="sponsor-logo-img{% if item.logo_invert_light %} sponsor-logo-invert-light{% endif %}">{% else %}<span class="sponsor-wordmark">{{ item.name }}</span>{% endif %}
+</div>
+{% endif %}
+<div class="sponsor-meta">
+{% if item.programs and item.programs != "" %}<p class="sponsor-programs">{{ item.programs }}</p>{% endif %}
+<p class="sponsor-role">{{ item.role_label }}</p>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endif %}
+</div>
+{% endif %}

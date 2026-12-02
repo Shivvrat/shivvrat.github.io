@@ -856,40 +856,6 @@ html::-webkit-scrollbar-thumb:hover {
   color: #059669;
 }
 
-@media (prefers-color-scheme: dark) {
-  .award-badge {
-    color: #fef3c7;
-    background: rgba(245, 158, 11, 0.22);
-    border-color: rgba(245, 158, 11, 0.45);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-  }
-
-  .award-badge:hover {
-    background: rgba(245, 158, 11, 0.3);
-    border-color: rgba(245, 158, 11, 0.6);
-  }
-
-  .award-badge .award-icon {
-    color: #fbbf24;
-  }
-
-  .award-badge.award-badge-certificate {
-    color: #a7f3d0;
-    background: rgba(16, 185, 129, 0.2);
-    border-color: rgba(16, 185, 129, 0.4);
-  }
-
-  .award-badge.award-badge-certificate:hover {
-    background: rgba(16, 185, 129, 0.28);
-    border-color: rgba(16, 185, 129, 0.6);
-    color: #6ee7b7;
-  }
-
-  .award-badge.award-badge-certificate .award-icon {
-    color: #34d399;
-  }
-}
-
 a.award-badge {
   color: #92400e;
   text-decoration: none;
@@ -1005,10 +971,515 @@ button.pub-tag-pill.is-active {
   font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
+/* External ARIA Lab navbar link */
+.navbar .nav-link-external {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
 
-  a.award-badge,
-  a.award-badge:hover {
-    color: #fef3c7;
+/* Inline Lab Logo inside bio */
+.inline-lab-logo {
+  height: 1.15em;
+  width: auto;
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-left: 0.15rem;
+}
+
+/* Bio Short / Long Toggle & Copy Controls */
+.bio-switcher {
+  margin-bottom: 1rem;
+}
+
+.bio-switcher p:last-child {
+  margin-bottom: 0;
+}
+
+.bio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+button.bio-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: auto;
+  min-height: auto;
+  padding: 0.24rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #003366;
+  background: #f0f4ff;
+  border: 1px solid #c7d7f8;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button.bio-control-btn:hover {
+  background: #e1ebff;
+  border-color: #5375e2;
+}
+
+/* Section Heading Row with All-> Link */
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-heading-row h2 {
+  margin: 0;
+}
+
+a.section-all-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: auto;
+  min-height: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #003366;
+  text-decoration: none;
+}
+
+a.section-all-link:hover {
+  color: #5375e2;
+  text-decoration: underline;
+}
+
+/* News Category Pills (Sidebar & /allnews.html) */
+.news-item-meta,
+.news-feed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.news-item-meta .news-date,
+.news-feed-meta .news-feed-date {
+  margin-bottom: 0;
+}
+
+.news-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: auto;
+  min-height: auto;
+  padding: 0.1rem 0.48rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.news-kind-pill.news-kind-paper {
+  background: #eef2ff;
+  color: #1e40af;
+  border-color: #c7d2fe;
+}
+
+.news-kind-pill.news-kind-paper_award,
+.news-kind-pill.news-kind-award {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.news-kind-pill.news-kind-funding {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.news-kind-pill.news-kind-reviewer_honor {
+  background: #f0f9ff;
+  color: #075985;
+  border-color: #bae6fd;
+}
+
+.news-kind-pill.news-kind-milestone {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border-color: #ddd6fe;
+}
+
+.news-kind-pill.news-kind-event,
+.news-kind-pill.news-kind-talk {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+/* Publications Year Grouping, TL;DR & Preliminary Notes */
+h2.bibliography {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #003366;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.35rem;
+  margin: 1.75rem 0 1rem;
+}
+
+.pub-year-hidden {
+  display: none !important;
+}
+
+.pub-tldr {
+  margin: 0.5rem 0 0.65rem;
+  padding: 0.05rem 0 0.05rem 0.7rem;
+  background: transparent;
+  border-left: 2px solid #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.pub-tldr-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #003366;
+  margin-right: 0.3rem;
+}
+
+.award-paper .pub-tldr,
+.award-paper-highlight .pub-tldr {
+  border-left-color: #d97706;
+}
+
+.award-paper .pub-tldr-label,
+.award-paper-highlight .pub-tldr-label {
+  color: #b45309;
+}
+
+.pub-preliminary-note {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #475569;
+}
+
+/* Nested Role Groups on Service Page */
+.service-role-group {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #5375e2;
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.service-role-group:first-child {
+  margin-top: 0.35rem;
+}
+
+.service-role-heading {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #003366;
+}
+
+.service-role-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.service-role-list li {
+  margin-bottom: 0.25rem;
+}
+
+.service-role-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* 2-Column Talk Cards Grid (Home & /talks/) */
+.talk-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .talk-cards-grid {
+    grid-template-columns: 1fr;
   }
+}
+
+.talk-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-left: 3px solid #003366;
+  border-radius: 8px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: 0 1px 3px rgba(0, 51, 102, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.talk-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
+}
+
+.talk-card--award {
+  border-left-color: #d97706;
+  background: #fffdf8;
+}
+
+.talk-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.talk-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.talk-card-type {
+  color: #003366;
+}
+
+.talk-card-sep {
+  color: #94a3b8;
+}
+
+.talk-card-date {
+  color: #64748b;
+}
+
+.talk-format-pill {
+  padding: 0.08rem 0.42rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0;
+}
+
+h3.talk-card-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1e293b;
+}
+
+.talk-card-venue {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.talk-deliveries-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.83rem;
+  color: #475569;
+}
+
+.talk-deliveries-list li {
+  margin-bottom: 0.2rem;
+}
+
+.talk-card-award {
+  margin: 0.45rem 0 0;
+}
+
+.talk-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.talk-abstract-details {
+  margin-top: 0.55rem;
+  font-size: 0.83rem;
+  color: #334155;
+}
+
+.talk-abstract-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #003366;
+  user-select: none;
+}
+
+.talk-abstract-text {
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.7rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+  line-height: 1.5;
+}
+
+.talk-card-thumb {
+  width: 132px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+/* Sponsors / Funding Logo Grid */
+.sponsor-section {
+  margin: 1rem 0 1.25rem;
+}
+
+.sponsor-group + .sponsor-group {
+  margin-top: 1.25rem;
+}
+
+h3.sponsor-group-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #003366;
+  margin: 0 0 0.65rem;
+}
+
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.85rem;
+}
+
+.sponsor-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 0.85rem;
+  box-shadow: 0 1px 3px rgba(0, 51, 102, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sponsor-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 51, 102, 0.1);
+  transform: translateY(-1px);
+}
+
+.sponsor-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-block-size: auto;
+  min-height: 64px;
+  height: 64px;
+  padding: 0.45rem 0.7rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.sponsor-logo-img {
+  display: block;
+  max-height: 44px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.sponsor-logo-invert-light {
+  filter: brightness(0);
+}
+
+.sponsor-wordmark {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #003366;
+}
+
+.sponsor-meta {
+  border-top: 1px solid #f1f5f9;
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  text-align: center;
+}
+
+.sponsor-programs {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.sponsor-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+/* Awards Metadata Enhancements (/about/) */
+.awards-section .award-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.awards-section .award-year-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.48rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.awards-section .award-body {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #003366;
+  margin: 0.2rem 0 0 1.5rem;
+}
+
+.awards-section .award-actions {
+  margin: 0.45rem 0 0 1.5rem;
 }

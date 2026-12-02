@@ -30,4 +30,7 @@ main:
     url: /gallery
   - title: "Resources"
     url: /resources
+  - title: "ARIA Lab"
+    url: https://aria-research-lab.github.io/
+    external: true
 

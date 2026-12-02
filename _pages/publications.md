@@ -5,7 +5,7 @@ permalink: /publications/
 years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 scholar:
   bibliography_template: bibtemplate
-  bibtex_skip_fields: [abstract, month_numeric, comment, file, library, website, pdf, preview, award, selected, abbr, tags, bibtex_show, poster, slides, code]
+  bibtex_skip_fields: [abstract, month_numeric, comment, file, library, website, pdf, preview, award, selected, abbr, tags, bibtex_show, poster, slides, code, tldr, preliminary]
 ---
 
 
@@ -30,7 +30,7 @@ For research publications from the ARIA Research Lab, please visit the <a href="
 
 <div class="jumbotron">
   <h2 class="bib-subsection-title">Papers &amp; Preprints</h2>
-  {% bibliography --query !@phdthesis[year!=0] %}
+  {% bibliography --query !@phdthesis[year!=0] --group_by year %}
 </div>
 
 <script src="{{ '/assets/js/pub-filters.js' | relative_url }}" defer></script>
