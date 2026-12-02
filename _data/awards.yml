@@ -46,6 +46,16 @@
     PhD Program
   url: ''
   certificate: /certificates/UTD Academic Excellence Certificates_Page_PhD.jpg
+- title: Certificate of Academic Excellence (MS)
+  group: earlier_honors
+  year: '2025'
+  awarding_body: The University of Texas at Dallas
+  event: Awarded for outstanding academic performance in the Computer Science Graduate
+    Masters Program
+  context: Awarded for outstanding academic performance in the Computer Science Graduate
+    Masters Program
+  url: ''
+  certificate: /certificates/UTD Academic Excellence Certificates_Page_MS.jpg
 - title: Top Reviewer for NeurIPS 2024
   group: professional
   year: '2024'
@@ -86,16 +96,6 @@
     selected for oral presentation, top 3% papers
   url: https://ojs.aaai.org/index.php/AAAI/article/view/28966
   certificate: ''
-- title: Certificate of Academic Excellence (MS)
-  group: earlier_honors
-  year: '2021'
-  awarding_body: The University of Texas at Dallas
-  event: Awarded for outstanding academic performance in the Computer Science Graduate
-    Masters Program
-  context: Awarded for outstanding academic performance in the Computer Science Graduate
-    Masters Program
-  url: ''
-  certificate: /certificates/UTD Academic Excellence Certificates_Page_MS.jpg
 - title: Jonsson School Graduate Study Scholarship
   group: earlier_honors
   year: '2019'
