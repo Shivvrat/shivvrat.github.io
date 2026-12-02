@@ -8,40 +8,38 @@ permalink: /software/
 <link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}">
 
 <div class="section-card" markdown="0">
-
 <h2>NeuPI: A Library for Neural Probabilistic Inference</h2>
-
-<a href="https://aria-research-lab.github.io/projects/neupi/" target="_blank" rel="noopener noreferrer" class="btn btn-website">
-  <i class="fas fa-globe"></i>
-  <span class="btn-text">Project Page</span>
-</a>
-<a href="https://github.com/Shivvrat/NeuPI" target="_blank" class="btn btn-code">
-  <i class="fas fa-code"></i>
-  <span class="btn-text">GitHub</span>
-</a>
-<a href="https://neupi.readthedocs.io/en/latest/" target="_blank" class="btn btn-library">
-  <i class="fas fa-book"></i>
-  <span class="btn-text">Docs</span>
-</a>
-<a href="https://neupi.readthedocs.io/en/latest/details/paper_details.html" target="_blank" class="btn btn-doi">
-  <i class="fas fa-file-alt"></i>
-  <span class="btn-text">Papers</span>
-</a>
-
-**Authors:** *S. Arya, T. Rahman, V. Gogate*
-
-[**NeuPI**](https://github.com/Shivvrat/NeuPI) is a PyTorch-based library for solving inference tasks in Probabilistic Models (PMs) using neural network surrogates. It provides a modular, self-supervised framework where the probabilistic model itself supplies the supervisory signal—eliminating the need for labeled training data. By learning to approximate inference directly from model structure, **NeuPI** reduces reasoning time from minutes to microseconds while maintaining high fidelity to exact inference results. 
-
-**Key features:**
-- **Self-Supervised Training**: Trains neural surrogates using only the PM definition, requiring no labeled data.
-- **Advanced Inference**: Employs the **ITSELF** (Inference-Time Self-Supervised Learning) engine for test-time adaptation, significantly improving inference accuracy. 
-- **Extensible Design**: Built-in factory system for registering custom components 
-
-**Supported Tasks:** Most Probable Explanation (MPE), Marginal MAP, Constrained MPE
-
-**Supported Models:** Probabilistic Graphical Models, Probabilistic Circuits, Neural Autoregressive Models
-
-The library implements award-winning methods from top-tier AI/ML conferences providing both fast single-pass inference and advanced test-time adaptation capabilities for scalable probabilistic reasoning.
+<p>
+  <a href="https://aria-research-lab.github.io/projects/neupi/" target="_blank" rel="noopener noreferrer" class="btn btn-website">
+    <i class="fas fa-globe"></i>
+    <span class="btn-text">Project Page</span>
+  </a>
+  <a href="https://github.com/Shivvrat/NeuPI" target="_blank" rel="noopener noreferrer" class="btn btn-code">
+    <i class="fas fa-code"></i>
+    <span class="btn-text">GitHub</span>
+  </a>
+  <a href="https://neupi.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="btn btn-library">
+    <i class="fas fa-book"></i>
+    <span class="btn-text">Docs</span>
+  </a>
+  <a href="https://neupi.readthedocs.io/en/latest/details/paper_details.html" target="_blank" rel="noopener noreferrer" class="btn btn-doi">
+    <i class="fas fa-file-alt"></i>
+    <span class="btn-text">Papers</span>
+  </a>
+</p>
+<p><strong>Authors:</strong> <em>S. Arya, T. Rahman, V. Gogate</em></p>
+<p>
+  <a href="https://github.com/Shivvrat/NeuPI" target="_blank" rel="noopener noreferrer"><strong>NeuPI</strong></a> is a PyTorch-based library for solving inference tasks in Probabilistic Models (PMs) using neural network surrogates. It provides a modular, self-supervised framework where the probabilistic model itself supplies the supervisory signal—eliminating the need for labeled training data. By learning to approximate inference directly from model structure, <strong>NeuPI</strong> reduces reasoning time from minutes to microseconds while maintaining high fidelity to exact inference results.
+</p>
+<p><strong>Key features:</strong></p>
+<ul>
+  <li><strong>Self-Supervised Training</strong>: Trains neural surrogates using only the PM definition, requiring no labeled data.</li>
+  <li><strong>Advanced Inference</strong>: Employs the <strong>ITSELF</strong> (Inference-Time Self-Supervised Learning) engine for test-time adaptation, significantly improving inference accuracy.</li>
+  <li><strong>Extensible Design</strong>: Built-in factory system for registering custom components</li>
+</ul>
+<p><strong>Supported Tasks:</strong> Most Probable Explanation (MPE), Marginal MAP, Constrained MPE</p>
+<p><strong>Supported Models:</strong> Probabilistic Graphical Models, Probabilistic Circuits, Neural Autoregressive Models</p>
+<p>The library implements award-winning methods from top-tier AI/ML conferences providing both fast single-pass inference and advanced test-time adaptation capabilities for scalable probabilistic reasoning.</p>
 </div>
 
 <div class="section-card" markdown="0">
