@@ -1,7 +1,17 @@
 #!/usr/bin/env bash
 
 # Usage: ./init_local_server.sh [port] [livereload_port]
+# Usage (from hub repo root): ./submodules/shivvrat.github.io/init_local_server.sh [port] [livereload_port]
 # Defaults: port=4000 (PERSONAL_SITE_PORT/PORT), livereload_port=35729 (PERSONAL_SITE_LIVERELOAD_PORT/LIVERELOAD_PORT).
+#
+# Stop the container (Ctrl+C in the foreground terminal auto-removes it via --rm, or from another terminal):
+#   Started by this script (docker-jekyll.sh uses `docker run`, so run from hub repo root or anywhere):
+#     docker ps -q --filter ancestor=shivvrat-jekyll | xargs -r docker stop
+#   If started with `docker compose up` instead:
+#     From hub repo root:
+#       docker compose -f submodules/shivvrat.github.io/docker-compose.yml down
+#     From this submodule root:
+#       docker compose down
 
 set -euo pipefail
 
