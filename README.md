@@ -1,4 +1,8 @@
-# Docker workflow
+# Shivvrat Arya's personal website
+
+Source of <https://shivvrat.github.io>, a Jekyll site. Most records (publications, teaching, service, talks, news, profile) are generated from `arya-academic-data` by the academic hub's `sync`; see [`_data/README.md`](_data/README.md) before editing data files. Pushing to `source` publishes the site.
+
+## Docker workflow
 
 This site can be built and served inside Docker so you do not need a local
 Ruby/Jekyll setup.
