@@ -48,3 +48,7 @@ bash ./docker-jekyll.sh publish
 `publish` runs the existing `rake publish` task inside the container. It expects
 your SSH key directory to be available at `~/.ssh`, or at the path pointed to by
 `SSH_KEY_DIR`.
+
+## Documentation
+
+- [`docs/how-to-run.md`](docs/how-to-run.md) — Docker workflow, GitHub Actions publishing, lychee link checks, and heading checks.
