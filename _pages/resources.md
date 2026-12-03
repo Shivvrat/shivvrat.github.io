@@ -9,13 +9,55 @@ permalink: /resources/
 
 
 Some of these resources might be helpful during your time in academia. I have also added some software and GitHub repositories I use daily.
-(Most related to academia are taken from [Clemens Eppner&#39;s webpage](https://clemense.github.io/) and [Paul Liang](http://www.cs.cmu.edu/~pliang/)'s GitHub)
+(Most related to academia are taken from [Clemens Eppner&#39;s webpage](https://clemense.github.io/) and [Paul Liang](https://www.cs.cmu.edu/~pliang/)'s GitHub)
+
+<div class="jumbotron">
+
+**Table of Contents**
+
+- [Other similar collections](#other-similar-collections)
+- [Related to Academia](#related-to-academia)
+  - [Academic Writing](#academic-writing)
+  - [Research](#research)
+- [Software](#software)
+  - [Citation Manager](#citation-manager)
+  - [Note-Taking on iPad and MacBook:](#note-taking-on-ipad-and-macbook)
+  - [Diagrams:](#diagrams)
+- [Repositories](#repositories)
+  - [Building Academic Webpage](#building-academic-webpage)
+  - [Python](#python)
+  - [Project templates](#project-templates)
+  - [Deep Learning](#deep-learning)
+- [Other Resources](#other-resources)
+  - [Academic Web Pages](#academic-web-pages)
+- [Collection of advice for prospective and current PhD students](#collection-of-advice-for-prospective-and-current-phd-students)
+  - [Advice for prospective students](#advice-for-prospective-students)
+    - [General advice](#general-advice)
+    - [Statement of purpose](#statement-of-purpose)
+    - [Visit days, choosing advisor and school](#visit-days-choosing-advisor-and-school)
+  - [Advice for current students](#advice-for-current-students)
+    - [PhD survival guides](#phd-survival-guides)
+    - [Research](#research-1)
+    - [Reading](#reading)
+    - [Writing](#writing)
+    - [Blogposts](#blogposts)
+    - [Reviewing](#reviewing)
+    - [Presenting](#presenting)
+    - [Teaching](#teaching)
+    - [Fellowship applications](#fellowship-applications)
+    - [Networking](#networking)
+    - [Organizing workshops and tutorials](#organizing-workshops-and-tutorials)
+    - [Attending academic conferences](#attending-academic-conferences)
+    - [Job search](#job-search)
+  - [Memoirs](#memoirs)
+
+</div>
 
 <div class="jumbotron">
 
 ## Other similar collections
 
-[Grad School Advice by Jason Hong](http://www.cs.cmu.edu/~jasonh/advice.html)
+[Grad School Advice by Jason Hong](https://www.cs.cmu.edu/~jasonh/advice.html)
 
 [Advice for Research Students by Jason Eisner](https://www.cs.jhu.edu/~jason/advice/)
 
@@ -59,14 +101,14 @@ Some of these resources might be helpful during your time in academia. I have al
   - Kevin P. Lee: [A Guide to Writing Mathematics](https://web.cs.ucdavis.edu/~amenta/w10/writingman.pdf)
   - Larry McEnerney: [Leadership Lab: The Craft of Writing Effectively](https://youtu.be/vtIzMaLkCaM)
   - Marcel Hofeditz: [5 Academic Writing Tips for Non-Native Speakers](https://medium.com/@MarcelHofeditz/5-academic-writing-tips-for-non-native-speaker-57168bea3db2)
-  - Pratap Tokekar: [Thoughts on Writing a Good (Robotics) Paper](http://tokekar.github.io/docs/Tokekar-WritingPapers-Talk.pdf)
+  - Pratap Tokekar: [Thoughts on Writing a Good (Robotics) Paper](https://tokekar.github.io/docs/Tokekar-WritingPapers-Talk.pdf)
   - Simon Peyton Jones: [How to Write a Great Research Paper](https://www.microsoft.com/en-us/research/academic-program/write-great-research-paper/) ([Talk](https://youtu.be/VK51E3gHENc))
   - Stefanie Tellex: [Writing a Technical Paper](https://h2r.cs.brown.edu/writing-a-technical-paper/)
   - Virginia Gewin: [How to Write a First-Class Paper](https://www.nature.com/articles/d41586-018-02404-4)
-  - Zachary Lipton: [Heuristics for Scientific Writing (a Machine Learning Perspective)](http://approximatelycorrect.com/2018/01/29/heuristics-technical-scientific-writing-machine-learning-perspective/)
+  - Zachary Lipton: [Heuristics for Scientific Writing (a Machine Learning Perspective)](https://approximatelycorrect.com/2018/01/29/heuristics-technical-scientific-writing-machine-learning-perspective/)
 - **Abstracts**
   - Chittaranjan Andrade: [How to Write a Good Abstract for a Scientific Paper or Conference Presentation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3136027/)
-  - Juliana Carvalho Ferreira and Cecilia Maria Patino: [Twelve Tips to Write an Abstract for a Conference: Advice for Young and Experienced Investigators](http://www.scielo.br/scielo.php?script=sci_arttext&pid=S1806-37132018000400260)
+  - Juliana Carvalho Ferreira and Cecilia Maria Patino: [Twelve Tips to Write an Abstract for a Conference: Advice for Young and Experienced Investigators](https://www.scielo.br/scielo.php?script=sci_arttext&pid=S1806-37132018000400260)
   - Nadine J. Kabengi: [Tips for Writing an Abstract](https://web.archive.org/web/20250417142905/https://www.acsmeetings.org/files/meetings/tips-for-writing-abstracts-annual-mtgs.pdf)
   - Nature 435, 114-118 (2005): [How to Construct a Nature Summary Paragraph](https://web.archive.org/web/20230420152427/http://www.markowetzlab.org/skills/How-to-write-a-Nature-abstract.pdf)
   - Philip Koopman: [How to Write an Abstract](https://users.ece.cmu.edu/~koopman/essays/abstract.html)
@@ -79,7 +121,7 @@ Some of these resources might be helpful during your time in academia. I have al
   - Carnegie Mellon University, Global Communication Center: [Writing A Research Statement](https://www.cmu.edu/gcc/handouts-and-resources/handouts/research-statement.pdf)
 - **Research Proposals**
   - George A. Hazelrigg: [Twelve Steps to a Winning Research Proposal](https://www.cs.rpi.edu/~trink/HazelriggWinningResearchProposal.pdf)
-  - George A. Hazelrigg: [Honing Your Proposal Writing Skills](http://poole.ncsu.edu/i/com/weblogs/research-development/Honing-Proposal-Skillls-1.pdf)
+  - George A. Hazelrigg: [Honing Your Proposal Writing Skills](https://poole.ncsu.edu/i/com/weblogs/research-development/Honing-Proposal-Skillls-1.pdf)
   - Jeff Trinkle: [Some Keys to Preparing a Competitive Proposal From My Observations](https://www.cs.rpi.edu/~trink/proposal-preparation.html)
 - **Posters**
   - Amy Tabb: [Poster Session Strategies](https://amytabb.com/ts/2019_11_23/)
@@ -88,7 +130,7 @@ Some of these resources might be helpful during your time in academia. I have al
   - Dustin Tran: [Better LaTeX Defaults](https://twitter.com/dustinvtran/status/1398129705660805121)
   - Jia-Bin Huang: [Paper Writing with LaTeX](https://filebox.ece.vt.edu/~jbhuang/slides/Research%20101%20-%20Paper%20Writing%20with%20LaTeX.pdf)
   - Markus Püschel: [Small Guide to Making Nice Tables](https://inf.ethz.ch/personal/markusp/teaching/guides/guide-tables.pdf)
-  - Noah Snavely: [A Short LaTeX Style Guide](http://bit.ly/latex-style)
+  - Noah Snavely: [A Short LaTeX Style Guide](https://bit.ly/latex-style)
 - **Citing**
   - Citation Machine [Smart Writing](https://www.citationmachine.net)
 </div>
@@ -110,7 +152,7 @@ Some of these resources might be helpful during your time in academia. I have al
   - H.T. Kung: [Useful Thoughts about Research](https://www.eecs.harvard.edu/htk/phdadvice/)
   - Jeff Trinkle: [Identifying a Fundable Research Project](https://www.cs.rpi.edu/~trink/research-directions.html)
   - Jia-Bin Huang: [How to Come Up With Research Ideas?](https://twitter.com/jbhuang0604/status/1423499757591400448)
-  - Jim Kurose: [15 Pieces of Advice I Wish My PhD Advisor Had Given Me](http://www-net.cs.umass.edu/kurose/talks/student_keynote_final.pdf)
+  - Jim Kurose: [15 Pieces of Advice I Wish My PhD Advisor Had Given Me](https://www-net.cs.umass.edu/kurose/talks/student_keynote_final.pdf)
   - John Schulman: [An Opinionated Guide to ML Research](http://joschu.net/blog/opinionated-guide-ml-research.html)
   - Mark Dredze and Hanna M. Wallach: [How to Be a Successful PhD Student](https://people.cs.umass.edu/~wallach/how_to_be_a_successful_phd_student.pdf)
   - Michael Nielsen: [Principles of Effective Research](https://web.archive.org/web/20260824165302/https://michaelnielsen.org/blog/principles-of-effective-research/)
@@ -131,7 +173,7 @@ Some of these resources might be helpful during your time in academia. I have al
 - **Making Videos**
 
   - Stefanie Tellex, Eric Rosen, and George Konidaris: [Best Practices for Robot Videos](https://youtu.be/fRxgqS8tJhQ)
-  - Travis Deyle: [Being Honest in Robot Videos: Motion Capture, Speedup Rates, and Teleoperation](http://www.hizook.com/blog/2012/07/02/being-honest-robot-videos-motion-capture-speedup-rates-and-teleoperation)
+  - Travis Deyle: [Being Honest in Robot Videos: Motion Capture, Speedup Rates, and Teleoperation](https://www.hizook.com/blog/2012/07/02/being-honest-robot-videos-motion-capture-speedup-rates-and-teleoperation)
 - **Reading Papers**
 
   - Alec Jacobson and Colin Raffel: [Role-Playing Paper-Reading Seminars](https://colinraffel.com/blog/role-playing-seminar.html)
@@ -163,7 +205,7 @@ Some of these resources might be helpful during your time in academia. I have al
 
   - Basecamp: [How We Communicate](https://basecamp.com/guides/how-we-communicate)
   - Basecamp: [Group Chat Problems](https://basecamp.com/guides/group-chat-problems)
-  - Paul Graham: [Maker&#39;s Schedule, Manager&#39;s schedule](http://www.paulgraham.com/makersschedule.html)
+  - Paul Graham: [Maker&#39;s Schedule, Manager&#39;s schedule](https://www.paulgraham.com/makersschedule.html)
 - **Useful Website**
 
   - Paper Digest: [Artificial Intelligence summarizes academic articles for you](https://www.paper-digest.com)
@@ -243,7 +285,7 @@ Some of these resources might be helpful during your time in academia. I have al
 ### Academic Web Pages
 
 - [Matt Might&#39;s webpage](https://matt.might.net/articles/)
-- [Clemens Eppner&#39;s webpage](https://clemense.github.io/))
+- [Clemens Eppner&#39;s webpage](https://clemense.github.io/)
 </div>
 
 
@@ -251,45 +293,7 @@ Some of these resources might be helpful during your time in academia. I have al
 
 ## Collection of advice for prospective and current PhD students
 
-Credit goes out to the original authors of each link and [Paul Liang](http://www.cs.cmu.edu/~pliang/) (pliang@cs.cmu.edu).
-
-Table of Contents
-
-- [Other similar collections](#other-similar-collections)
-- [Related to Academia](#related-to-academia)
-  - [Academic Writing](#academic-writing)
-  - [Research](#research)
-- [Software](#software)
-  - [Citation Manager](#citation-manager)
-  - [Note-Taking on iPad and MacBook:](#note-taking-on-ipad-and-macbook)
-  - [Diagrams:](#diagrams)
-- [Repositories](#repositories)
-  - [Building Academic Webpage](#building-academic-webpage)
-  - [Python](#python)
-  - [Project templates](#project-templates)
-  - [Deep Learning](#deep-learning)
-- [Other Resources](#other-resources)
-  - [Academic Web Pages](#academic-web-pages)
-- [Collection of advice for prospective and current PhD students](#collection-of-advice-for-prospective-and-current-phd-students)
-  - [Advice for prospective students](#advice-for-prospective-students)
-    - [General advice](#general-advice)
-    - [Statement of purpose](#statement-of-purpose)
-    - [Visit days, choosing advisor and school](#visit-days-choosing-advisor-and-school)
-  - [Advice for current students](#advice-for-current-students)
-    - [PhD survival guides](#phd-survival-guides)
-    - [Research](#research-1)
-    - [Reading](#reading)
-    - [Writing](#writing)
-    - [Blogposts](#blogposts)
-    - [Reviewing](#reviewing)
-    - [Presenting](#presenting)
-    - [Teaching](#teaching)
-    - [Fellowship applications](#fellowship-applications)
-    - [Networking](#networking)
-    - [Organizing workshops and tutorials](#organizing-workshops-and-tutorials)
-    - [Attending academic conferences](#attending-academic-conferences)
-    - [Job search](#job-search)
-  - [Memoirs](#memoirs)
+Credit goes out to the original authors of each link and [Paul Liang](https://www.cs.cmu.edu/~pliang/) (pliang@cs.cmu.edu).
 
 ### Advice for prospective students
 
@@ -345,7 +349,7 @@ Table of Contents
 
 [Writing a Google AI Residency Cover Letter by Katherine Lee and Ben Eysenbach](https://colinraffel.com/blog/writing-a-google-ai-residency-cover-letter.html)
 
-Public examples: [[Sai Rallabandi]](http://www.cs.cmu.edu/~srallaba/pdfs/statement_PhD.pdf), [[Jeremy Lacomis]](https://www.cs.cmu.edu/~jlacomis/assets/statement/personal-statement-cmu.pdf), [[Sean Kross]](https://seankross.com/notes/grad-school-essays/ShortPersonalStatement.pdf), [[Zahid Hossain]](https://graphics.stanford.edu/~zhossain/grad/sop_mit.pdf), [[Jean Yang]](https://github.com/jeanqasaur/academic-application-materials/blob/master/phd-application-2007/personal_statement.pdf)
+Public examples: [[Sai Rallabandi]](https://www.cs.cmu.edu/~srallaba/pdfs/statement_PhD.pdf), [[Jeremy Lacomis]](https://www.cs.cmu.edu/~jlacomis/assets/statement/personal-statement-cmu.pdf), [[Sean Kross]](https://seankross.com/notes/grad-school-essays/ShortPersonalStatement.pdf), [[Zahid Hossain]](https://graphics.stanford.edu/~zhossain/grad/sop_mit.pdf), [[Jean Yang]](https://github.com/jeanqasaur/academic-application-materials/blob/master/phd-application-2007/personal_statement.pdf)
 
 #### Visit days, choosing advisor and school
 
@@ -377,7 +381,7 @@ Public examples: [[Sai Rallabandi]](http://www.cs.cmu.edu/~srallaba/pdfs/stateme
 
 [A Survival Guide to a PhD by Andrej Karpathy](https://karpathy.github.io/2016/09/07/phd/)
 
-[15 pieces of advice I wish my PhD advisor had given me by Jim Kurose](http://www-net.cs.umass.edu/kurose/talks/student_keynote_final.pdf)
+[15 pieces of advice I wish my PhD advisor had given me by Jim Kurose](https://www-net.cs.umass.edu/kurose/talks/student_keynote_final.pdf)
 
 [The Tao of PhD: Thriving in the Allen School’s Graduate Program by University of Washington](https://courses.cs.washington.edu/courses/cse590x/22wi/)
 
@@ -395,7 +399,7 @@ Public examples: [[Sai Rallabandi]](http://www.cs.cmu.edu/~srallaba/pdfs/stateme
 
 [You and Your Research by Richard Hamming](https://www.cs.virginia.edu/~robins/YouAndYourResearch.html)
 
-[Advice on Research and Writing by Mark Leone](http://www.cs.cmu.edu/afs/cs.cmu.edu/user/mleone/web/how-to.html)
+[Advice on Research and Writing by Mark Leone](https://www.cs.cmu.edu/afs/cs.cmu.edu/user/mleone/web/how-to.html)
 
 #### Reading
 
@@ -407,11 +411,11 @@ Public examples: [[Sai Rallabandi]](http://www.cs.cmu.edu/~srallaba/pdfs/stateme
 
 [How to write a good CVPR submission by Bill Freeman](https://web.archive.org/web/20240928115238/https://billf.mit.edu/sites/default/files/documents/cvprPapers.pdf)
 
-[Ten Simple Rules for Mathematical Writing by Dimitri Bertsekas](http://www.mit.edu/~dimitrib/Ten_Rules.html)
+[Ten Simple Rules for Mathematical Writing by Dimitri Bertsekas](https://www.mit.edu/~dimitrib/Ten_Rules.html)
 
-[Notes on writing by Fredo Durand](http://people.csail.mit.edu/fredo/PUBLI/writing.pdf)
+[Notes on writing by Fredo Durand](https://people.csail.mit.edu/fredo/PUBLI/writing.pdf)
 
-[How to write a (hopefully good) paper by Martin Vetterli ](http://mri.beckman.illinois.edu/resources/good_paper.pdf)
+[How to write a (hopefully good) paper by Martin Vetterli ](https://mri.beckman.illinois.edu/resources/good_paper.pdf)
 
 #### Blogposts
 
@@ -439,13 +443,13 @@ Public examples: [[Sai Rallabandi]](http://www.cs.cmu.edu/~srallaba/pdfs/stateme
 
 [Tips for the NSF GRFP Application by Danielle Perry](https://web.uri.edu/graduate-writing-center/tips-for-the-nsf-grfp-application/)
 
-[NSF GRFP Advice by Christine Liu](http://www.christineliuart.com/writing/2018/8/31/advice-for-applying-to-the-nsf-grfp)
+[NSF GRFP Advice by Christine Liu](https://www.christineliuart.com/writing/2018/8/31/advice-for-applying-to-the-nsf-grfp)
 
 [NSF Fellowship by Alex Lang](https://www.alexhunterlang.com/nsf-fellowship)
 
 [Tips by Tara Safavi](https://tsafavi.github.io/nsf-grfp.html)
 
-Public examples: [[Extensive NSF collection by Alex Lang]](https://docs.google.com/spreadsheets/d/1xoezGhbtcpg3BvNdag2F5dTQM-Xl2EELUgAfG1eUg0s/edit#gid=0), [[Victoria Dean (NSF personal)]](https://vdean.github.io/resources/NSF_Personal_Statement_Victoria_Dean.pdf), [[Victoria Dean (NSF research)]](https://vdean.github.io/resources/NSF_Research_Statement_Victoria_Dean.pdf), [[Tara Safavi (NSF)]](https://tsafavi.github.io/assets/pdf/nsf-personal.pdf), [[Paul Liang (Facebook)]](https://web.archive.org/web/20220813085911/http://www.cs.cmu.edu/~pliang/research_statement_paul_liang_2020.pdf), [[Devendra Chaplot (Facebook)]](https://devendrachaplot.github.io/misc/DevendraChaplot_Statement2019.pdf), [[Sai Rallabandi (Facebook)]](http://www.cs.cmu.edu/~srallaba/pdfs/fellowships_mothersheet.pdf)
+Public examples: [[Extensive NSF collection by Alex Lang]](https://docs.google.com/spreadsheets/d/1xoezGhbtcpg3BvNdag2F5dTQM-Xl2EELUgAfG1eUg0s/edit#gid=0), [[Victoria Dean (NSF personal)]](https://vdean.github.io/resources/NSF_Personal_Statement_Victoria_Dean.pdf), [[Victoria Dean (NSF research)]](https://vdean.github.io/resources/NSF_Research_Statement_Victoria_Dean.pdf), [[Tara Safavi (NSF)]](https://tsafavi.github.io/assets/pdf/nsf-personal.pdf), [[Paul Liang (Facebook)]](https://web.archive.org/web/20220813085911/http://www.cs.cmu.edu/~pliang/research_statement_paul_liang_2020.pdf), [[Devendra Chaplot (Facebook)]](https://devendrachaplot.github.io/misc/DevendraChaplot_Statement2019.pdf), [[Sai Rallabandi (Facebook)]](https://www.cs.cmu.edu/~srallaba/pdfs/fellowships_mothersheet.pdf)
 
 #### Networking
 
@@ -471,7 +475,7 @@ Public examples: [[Extensive NSF collection by Alex Lang]](https://docs.google.c
 
 [Interview Questions for Computer Science Faculty Jobs](https://csfaculty.github.io/)
 
-[The Ph.D. Job Hunt - Helping Students Find the Right Positions by Ed Lazowska](http://lazowska.cs.washington.edu/jobs.pdf)
+[The Ph.D. Job Hunt - Helping Students Find the Right Positions by Ed Lazowska](https://lazowska.cs.washington.edu/jobs.pdf)
 
 [The N Things I wish I Knew Before the Job Search, by Maria Ebling, Guerney Hunt, Lily Mummert, Bill Tetzlaff, and John Davis](https://people.engr.tamu.edu/rabi/N%20Things.PDF)
 
@@ -485,16 +489,16 @@ Public examples: [[Extensive NSF collection by Alex Lang]](https://docs.google.c
 
 [Computer science graduate job and interview guide by Wes Weimer, Claire Le Goues, Zak Fry, Kevin Leach, Yu Huang, and Kevin Angstadt](https://csguides.github.io/grad-job-guide/)
 
-[Academic job search advice by Matt Might](http://matt.might.net/articles/advice-for-academic-job-hunt/)
+[Academic job search advice by Matt Might](https://matt.might.net/articles/advice-for-academic-job-hunt/)
 
 ### Memoirs
 
-[I loved graduate school by Peter Bailis](http://www.bailis.org/blog/i-loved-graduate-school/)
+[I loved graduate school by Peter Bailis](https://www.bailis.org/blog/i-loved-graduate-school/)
 
 [What my PhD was like by Jean Yang](https://jxyzabc.blogspot.com/2016/02/my-phd-abridged.html)
 
-[How to get a Ph.D. in computer science if you&#39;re me by Chris Martens](http://lambdamaphone.blogspot.com/2015/11/how-to-get-phd-in-computer-science-if.html)
+[How to get a Ph.D. in computer science if you&#39;re me by Chris Martens](https://lambdamaphone.blogspot.com/2015/11/how-to-get-phd-in-computer-science-if.html)
 
-[The N=1 guide to grad school by Adam Marcus](http://marcua.net/writing/gradschool-guide/)
+[The N=1 guide to grad school by Adam Marcus](https://marcua.net/writing/gradschool-guide/)
 
 </div>

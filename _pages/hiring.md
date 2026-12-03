@@ -47,6 +47,10 @@ Comprehensive details on current research openings, specific project description
 <td>Self-funded visiting students and scholars welcome</td>
 </tr>
 <tr>
+<th>NJIT Ph.D. Deadlines</th>
+<td>{{ site.data.recruiting.phd_application_deadlines_text }} (<a href="{{ site.data.recruiting.phd_application_deadlines_url }}" target="_blank" rel="noopener">NJIT dates &amp; deadlines</a>)</td>
+</tr>
+<tr>
 <th>Application Portals</th>
 <td><a href="{{ site.data.recruiting.application_form_url }}" target="_blank" rel="noopener">ARIA Lab Google Form</a> &amp; <a href="{{ site.data.recruiting.admissions_url }}" target="_blank" rel="noopener">NJIT Graduate Admissions</a></td>
 </tr>
@@ -56,7 +60,7 @@ Comprehensive details on current research openings, specific project description
 
 ### Opportunities by Level
 
-- **Ph.D. Students**: We are currently seeking up to **{{ site.data.recruiting.phd_max_funded_words }} funded Ph.D. students** ({{ site.data.recruiting.phd_funding_type }}) for {{ site.data.recruiting.start_terms_slash }}. Applicants should possess a strong foundation in machine learning, algorithms, mathematics, or optimization. Prospective students must submit their profile via the [Google Form]({{ site.data.recruiting.application_form_url }}) and formally apply through the [NJIT Graduate Admissions portal]({{ site.data.recruiting.admissions_url }}), explicitly mentioning **Dr. Shivvrat Arya** and the **ARIA Lab** in their Statement of Purpose. Self-funded applicants and fellowship holders are also welcome.
+- **Ph.D. Students**: We are currently seeking up to **{{ site.data.recruiting.phd_max_funded_words }} funded Ph.D. students** ({{ site.data.recruiting.phd_funding_type }}) for {{ site.data.recruiting.start_terms_slash }}. Applicants should possess a strong foundation in machine learning, algorithms, mathematics, or optimization. Prospective students must submit their profile via the [Google Form]({{ site.data.recruiting.application_form_url }}) and formally apply through the [NJIT Graduate Admissions portal]({{ site.data.recruiting.admissions_url }}), explicitly mentioning **Dr. Shivvrat Arya** and the **ARIA Lab** in their Statement of Purpose. NJIT's Ph.D. application deadlines are {{ site.data.recruiting.phd_application_deadlines_text }}; applicants who complete their application by the deadline receive priority for funding ([NJIT dates & deadlines]({{ site.data.recruiting.phd_application_deadlines_url }})). Self-funded applicants and fellowship holders are also welcome.
 - **M.S. and Undergraduate Students**: Motivated NJIT students can participate in mentored research projects for academic credit ({{ site.data.recruiting.research_credit_ms_courses | join: " or " }} for MS; {{ site.data.recruiting.research_credit_undergrad_courses | join: " or " }} for BS). We primarily seek students who enroll in research credits under my supervision, and we will also consider a limited number of exceptional applicants who are not enrolling in research credits. Please consult the [ARIA Lab Undergraduate & M.S. Research Guide](https://aria-research-lab.github.io/hiring/undergraduate-ms-research) for course registration requirements and project pathways.
 - **Visiting Scholars & Remote Collaborators**: Visiting researchers and self-funded scholars interested in collaborating on aligned research topics are invited to submit their interests through the application form.
 

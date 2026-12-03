@@ -6,6 +6,16 @@ seo_title: "About – Shivvrat Arya"
 description: "Biography, research honors, professional recognition, and educational background of Shivvrat Arya, Assistant Professor of Computer Science at NJIT."
 ---
 
+{% assign pi_profile = site.data.pi[0] %}
+<div class="section-card about-bio" markdown="0">
+<h2>Biography</h2>
+{% if pi_profile.bio_long and pi_profile.bio_long != "" %}
+{{ pi_profile.bio_long }}
+{% else %}
+{{ pi_profile.bio_short }}
+{% endif %}
+</div>
+
 <div class="section-card awards-section" markdown="0">
 <h2>Awards &amp; Honors</h2>
 {% assign research_awards = site.data.awards | where: "group", "research" %}

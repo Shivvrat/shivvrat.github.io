@@ -15,6 +15,10 @@
   kind: paper_highlight
   kind_label: Oral/Spotlight
   headline: 'Our paper, “<a href=''https://openreview.net/forum?id=fdwZvjybdN'' target=''_blank'' rel=''noopener''>Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained MAP<i class=''fas fa-external-link-alt ms-1'' aria-hidden=''true''></i></a>,” has been accepted for publication in Advances in Neural Information Processing Systems (NeurIPS 2026) as a <b>Spotlight Presentation</b> (top 1% of papers).'
+- date: 1 July, 2026
+  kind: reviewer_honor
+  kind_label: Service
+  headline: Recognized as a <b><a href='https://icml.cc/Conferences/2026/ProgramCommittee#silver' target='_blank' rel='noopener'>Silver Reviewer<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a></b> for <b>ICML 2026</b>!
 - date: 2 December, 2025
   kind: paper
   kind_label: Paper
@@ -30,7 +34,7 @@
 - date: 22 January, 2025
   kind: paper
   kind_label: Paper
-  headline: 'Our paper, “SINE: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings,” has been accepted for publication in 28th International Conference on Artificial Intelligence and Statistics (AISTATS 2025).'
+  headline: 'Our paper, “<a href=''https://proceedings.mlr.press/v258/arya25a.html'' target=''_blank'' rel=''noopener''>SINE: Scalable MPE Inference for Probabilistic Graphical Models using Advanced Neural Embeddings<i class=''fas fa-external-link-alt ms-1'' aria-hidden=''true''></i></a>,” has been accepted for publication in 28th International Conference on Artificial Intelligence and Statistics (AISTATS 2025).'
 - date: 10 November, 2024
   kind: reviewer_honor
   kind_label: Service
@@ -38,7 +42,7 @@
 - date: 26 September, 2024
   kind: paper_highlight
   kind_label: Oral/Spotlight
-  headline: Our paper, “A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models,” has been accepted for publication at <b>NeurIPS 2024</b> as a <b>Spotlight Presentation</b> (top 2% of submissions).
+  headline: Our paper, “<a href='https://proceedings.neurips.cc/paper_files/paper/2024/file/3ae2d3297891cad0c56dd12d60ff7dde-Paper-Conference.pdf' target='_blank' rel='noopener'>A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” has been accepted for publication at <b>NeurIPS 2024</b> as a <b>Spotlight Presentation</b> (top 2% of submissions).
 - date: 26 September, 2024
   kind: paper
   kind_label: Paper
@@ -46,23 +50,23 @@
 - date: 19 July, 2024
   kind: paper_award
   kind_label: Paper Award
-  headline: Our paper “A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models” was recognized with the <b>Best Paper Award</b> at <b>TPM 2024</b>.
+  headline: Our paper, “<a href='https://openreview.net/forum?id=Gn7mpdBqqf' target='_blank' rel='noopener'>A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” was recognized with the <b>Best Paper Award</b> at <b>TPM 2024</b>.
 - date: 22 June, 2024
   kind: paper
   kind_label: Paper
-  headline: Our paper “A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models” was accepted for publication in <b>TPM 2024</b>.
+  headline: Our paper, “<a href='https://openreview.net/forum?id=Gn7mpdBqqf' target='_blank' rel='noopener'>A Neural Network Approach for Efficiently Answering Most Probable Explanation Queries in Probabilistic Models<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” was accepted for publication in <b>TPM 2024</b>.
 - date: 22 June, 2024
   kind: paper
   kind_label: Paper
-  headline: Our paper “Neural Network Approximators for Marginal MAP in Probabilistic Circuits” was accepted for publication in TPM 2024.
+  headline: Our paper, “<a href='https://openreview.net/forum?id=ZgGg7ETVtZ' target='_blank' rel='noopener'>Neural Network Approximators for Marginal MAP in Probabilistic Circuits<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” was accepted for publication in <b>TPM 2024</b>.
 - date: 20 April, 2024
   kind: paper
   kind_label: Paper
-  headline: Our paper “Learning to Solve the Constrained Most Probable Explanation Task in Probabilistic Graphical Models” was accepted for publication in <a href='https://aistats.org/aistats2024/index.html' target='_blank' rel='noopener'>27th International Conference on Artificial Intelligence and Statistics (AISTATS 2024)<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>.
+  headline: Our paper, “<a href='https://proceedings.mlr.press/v238/arya24b.html' target='_blank' rel='noopener'>Learning to Solve the Constrained Most Probable Explanation Task in Probabilistic Graphical Models<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” was accepted for publication in the 27th International Conference on Artificial Intelligence and Statistics (AISTATS 2024).
 - date: 20 April, 2024
   kind: paper
   kind_label: Paper
-  headline: Our paper “Deep Dependency Networks and Advanced Inference Schemes for Multi-Label Classification” was accepted for publication in <a href='https://aistats.org/aistats2024/index.html' target='_blank' rel='noopener'>27th International Conference on Artificial Intelligence and Statistics (AISTATS 2024)<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>.
+  headline: Our paper, “<a href='https://proceedings.mlr.press/v238/arya24a.html' target='_blank' rel='noopener'>Deep Dependency Networks and Advanced Inference Schemes for Multi-Label Classification<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” was accepted for publication in the 27th International Conference on Artificial Intelligence and Statistics (AISTATS 2024).
 - date: 24 February, 2024
   kind: paper_highlight
   kind_label: Oral/Spotlight
@@ -74,7 +78,7 @@
 - date: 21 September, 2023
   kind: paper
   kind_label: Paper
-  headline: Our paper, “Explainable Activity Recognition in Videos using Deep Learning and Tractable Probabilistic Models,” was accepted for publication in <a href='https://dl.acm.org/journal/tiis' target='_blank' rel='noopener'>ACM Transactions on Interactive Intelligent Systems (TiiS)<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>.
+  headline: Our paper, “<a href='https://doi.org/10.1145/3626961' target='_blank' rel='noopener'>Explainable Activity Recognition in Videos using Deep Learning and Tractable Probabilistic Models<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” was accepted for publication in ACM Transactions on Interactive Intelligent Systems (TiiS).
 - date: 23 May, 2023
   kind: event
   kind_label: Event

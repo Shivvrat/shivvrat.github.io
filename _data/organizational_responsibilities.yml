@@ -7,7 +7,7 @@
   activity: Undergraduate Committee
   role: Member
   start: '2025-09-01'
-  end: '2026-05-15'
+  end: ''
   display: Undergraduate Committee (Fall 2025-Present)
   summary: ''
   order: 10
@@ -19,7 +19,7 @@
   activity: AI Curriculum Committee
   role: Member
   start: '2025-09-01'
-  end: '2026-05-15'
+  end: ''
   display: AI Curriculum Committee (Fall 2025-Present)
   summary: ''
   order: 20
@@ -31,7 +31,7 @@
   activity: Research Committee
   role: Member
   start: '2025-09-01'
-  end: '2026-05-15'
+  end: ''
   display: Research Committee (Fall 2025-Present)
   summary: ''
   order: 30
@@ -43,7 +43,7 @@
   activity: Grade Appeal Committee
   role: Member
   start: '2025-09-01'
-  end: '2026-05-15'
+  end: ''
   display: Grade Appeal Committee (Fall 2025-Present)
   summary: ''
   order: 40
@@ -55,7 +55,7 @@
   activity: AI Innovations Committee
   role: Member
   start: '2025-09-01'
-  end: '2026-05-15'
+  end: ''
   display: AI Innovations Committee (Fall 2025-Present)
   summary: ''
   order: 50

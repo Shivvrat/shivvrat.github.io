@@ -60,6 +60,22 @@
     use cases, I will demonstrate how these advancements enable the deployment of
     NSPMs in time-critical applications, where rapid and accurate decision-making
     is essential.
+- title: 'RELINK: Edge Activation for Closed Network Influence Maximization via Deep
+    Reinforcement Learning'
+  group_key: 'RELINK: Edge Activation for Closed Network Influence Maximization via
+    Deep Reinforcement Learning'
+  venue: The 34th ACM International Conference on Information and Knowledge Management
+    (CIKM 2025)
+  location: Seoul, South Korea
+  date: '2025-11-01'
+  date_display: Nov 2025
+  type: award
+  category: award
+  type_label: Conference Presentation
+  format: ''
+  award: Oral Presentation
+  abstract: ''
+  paper: https://doi.org/10.1145/3746252.3761006
 - title: A Neural Network Approach for Efficiently Answering Most Probable Explanation
     Queries in Probabilistic Models
   group_key: A Neural Network Approach for Efficiently Answering Most Probable Explanation

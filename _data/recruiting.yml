@@ -20,6 +20,13 @@ visiting_students_scholars_welcome: true
 international_students_funded: true
 application_form_url: https://forms.gle/SYb5HQeXQB3ogedo9
 admissions_url: https://www.njit.edu/admissions/graduate-admissions
+phd_application_deadlines:
+- term: Fall
+  deadline: December 15
+- term: Spring
+  deadline: October 15
+phd_application_deadlines_url: https://www.njit.edu/admissions/grad-dates-deadlines
+phd_application_deadlines_text: December 15 (Fall) and October 15 (Spring)
 start_terms_slash: Fall 2027/Spring 2028
 start_terms_and: Fall 2027 and Spring 2028
 start_terms_ampersand: Fall 2027 & Spring 2028
