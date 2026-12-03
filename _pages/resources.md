@@ -91,12 +91,12 @@ Some of these resources might be helpful during your time in academia. I have al
 - **Papers**
   - Alberto Rodriguez: [Good Practices for Good Writing](https://youtu.be/pq4qmFYcn4E) (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
   - Amy Tabb: [Basic Submission Checklist](https://amytabb.com/ts/2019_05_09)
-  - Bill Freeman: [How to Write a Good Research Paper](https://youtu.be/MKUCz_3Ee0A?t=248) \[[Slides](https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/freeman_how_to_write_papers.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
+  - Bill Freeman: [How to Write a Good Research Paper](https://youtu.be/MKUCz_3Ee0A?t=248) \[[Slides](https://web.archive.org/web/20200927181855/https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/freeman_how_to_write_papers.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://web.archive.org/web/20210412200440/https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
   - Brett Mensh and Konrad Kording: [Ten Simple Rules for Structuring Papers](https://journals.plos.org/ploscompbiol/article/file?type=printable&id=10.1371/journal.pcbi.1005619)
   - Cormac McCarthy: [Novelist Cormac McCarthy’s Tips on How to Write a Great Science Paper](https://www.nature.com/articles/d41586-019-02918-5)
   - Devi Parikh: [Planning Paper Writing](https://medium.com/@deviparikh/planning-paper-writing-553f497e8839)
   - George Whitesides: [How to Write a Paper to Communicate Your Research](https://youtu.be/q3mrRH2aS98)
-  - Jitendra Malik: [How to Write a Good Paper](https://www.youtube.com/watch?v=imEtTnQKt4M) \[[Slides](https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/malik_write_good_paper.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
+  - Jitendra Malik: [How to Write a Good Paper](https://www.youtube.com/watch?v=imEtTnQKt4M) \[[Slides](https://web.archive.org/web/20201108235218/https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/malik_write_good_paper.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://web.archive.org/web/20210412200440/https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
   - Kate Saenko: [How to Write the Introduction for a Research Paper](https://docs.google.com/presentation/d/1PZj0Sev2yjDu9NNr96S_wwjKCgIDhGmLjW1vtQpDhlk/edit#slide=id.p)
   - Kevin P. Lee: [A Guide to Writing Mathematics](https://web.cs.ucdavis.edu/~amenta/w10/writingman.pdf)
   - Larry McEnerney: [Leadership Lab: The Craft of Writing Effectively](https://youtu.be/vtIzMaLkCaM)
@@ -115,14 +115,14 @@ Some of these resources might be helpful during your time in academia. I have al
 - **Reviews**
   - Amy Tabb: [My Reviewing Style, or How to Review Technical Papers When You&#39;ve Not Been Taught How](https://amytabb.com/ts/2019_06_09)
   - Devi Parikh, Dhruv Battra, and Stefan Lee: [How We Write Rebuttals](https://medium.com/@deviparikh/how-we-write-rebuttals-dc84742fece1)
-  - EMNLP Committee Blog: [Advice on Reviewing for EMNLP](https://2020.emnlp.org/blog/2020-05-17-write-good-reviews)
+  - EMNLP Committee Blog: [Advice on Reviewing for EMNLP](https://web.archive.org/web/20250122183930/https://2020.emnlp.org/blog/2020-05-17-write-good-reviews/)
   - Seth Hutchinson: [Surviving the Review Process](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=5663683)
 - **Research Statements**
   - Carnegie Mellon University, Global Communication Center: [Writing A Research Statement](https://www.cmu.edu/gcc/handouts-and-resources/handouts/research-statement.pdf)
 - **Research Proposals**
-  - George A. Hazelrigg: [Twelve Steps to a Winning Research Proposal](https://www.cs.rpi.edu/~trink/HazelriggWinningResearchProposal.pdf)
+  - George A. Hazelrigg: [Twelve Steps to a Winning Research Proposal](https://web.archive.org/web/20221011162309/https://www.cs.rpi.edu/~trink/HazelriggWinningResearchProposal.pdf)
   - George A. Hazelrigg: [Honing Your Proposal Writing Skills](https://poole.ncsu.edu/i/com/weblogs/research-development/Honing-Proposal-Skillls-1.pdf)
-  - Jeff Trinkle: [Some Keys to Preparing a Competitive Proposal From My Observations](https://www.cs.rpi.edu/~trink/proposal-preparation.html)
+  - Jeff Trinkle: [Some Keys to Preparing a Competitive Proposal From My Observations](https://web.archive.org/web/20231203230747/https://www.cs.rpi.edu/~trink/proposal-preparation.html)
 - **Posters**
   - Amy Tabb: [Poster Session Strategies](https://amytabb.com/ts/2019_11_23/)
 - **LaTeX**
@@ -143,28 +143,28 @@ Some of these resources might be helpful during your time in academia. I have al
   - Academia Stack Exchange: [Posts Tagged With \[research-process\]](https://academia.stackexchange.com/questions/tagged/research-process?tab=Votes)
   - Chris Olah: [Research Taste Exercises](https://colah.github.io/notes/taste/)
   - Colin Chandler: [What Is the Meaning of Impact in Relation to Research and Why Does It Matter? A View From Inside Academia](https://pdfs.semanticscholar.org/2d64/e940fad5645c1479f249e9c368d4976e0f01.pdf)
-  - Cordelia Schmid: [How to Do Good Research &amp; Evaluation](https://youtu.be/imEtTnQKt4M?t=1305) \[[Slides](https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/schmid_good_research_and_evaluation.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
+  - Cordelia Schmid: [How to Do Good Research &amp; Evaluation](https://youtu.be/imEtTnQKt4M?t=1305) \[[Slides](https://web.archive.org/web/20210522124901/https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/schmid_good_research_and_evaluation.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://web.archive.org/web/20210412200440/https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
   - David Epstein: [Why Specializing Early Doesn&#39;t Always Mean Career Success](https://youtu.be/B6lBtiQZSho)
   - Danica Kragic: [Building an Academic Career](https://youtu.be/sSCK3oYGOo4) (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
   - David Patterson: [How to Have a Bad Career in Research/Academia](https://people.eecs.berkeley.edu/~pattrsn/talks/BadCareer.pdf)
   - Donald Knuth: [My Advice to Young People](https://youtu.be/75Ju0eM5T2c) and [On work habits, problem solving, and happiness](https://shuvomoy.github.io/blogs/posts/Knuth-on-work-habits-and-problem-solving-and-happiness/) (by Shuvomoy Das Gupta)
   - Eugene Vinitsky: [Personal Rules of Productive Research](https://rlblogging.notion.site/Personal-Rules-of-Productive-Research-44a456bacf7c4805a9ea417b9d3ab1b3)
   - H.T. Kung: [Useful Thoughts about Research](https://www.eecs.harvard.edu/htk/phdadvice/)
-  - Jeff Trinkle: [Identifying a Fundable Research Project](https://www.cs.rpi.edu/~trink/research-directions.html)
+  - Jeff Trinkle: [Identifying a Fundable Research Project](https://web.archive.org/web/20230513202357/http://www.cs.rpi.edu/~trink/research-directions.html)
   - Jia-Bin Huang: [How to Come Up With Research Ideas?](https://twitter.com/jbhuang0604/status/1423499757591400448)
   - Jim Kurose: [15 Pieces of Advice I Wish My PhD Advisor Had Given Me](https://www-net.cs.umass.edu/kurose/talks/student_keynote_final.pdf)
   - John Schulman: [An Opinionated Guide to ML Research](http://joschu.net/blog/opinionated-guide-ml-research.html)
-  - Mark Dredze and Hanna M. Wallach: [How to Be a Successful PhD Student](https://people.cs.umass.edu/~wallach/how_to_be_a_successful_phd_student.pdf)
+  - Mark Dredze and Hanna M. Wallach: [How to Be a Successful PhD Student](https://web.archive.org/web/20260209110708/https://people.cs.umass.edu/~wallach/how_to_be_a_successful_phd_student.pdf)
   - Michael Nielsen: [Principles of Effective Research](https://web.archive.org/web/20260824165302/https://michaelnielsen.org/blog/principles-of-effective-research/)
   - Mor Naaman: [A Syllabus for PhD Students Working in My Group](https://stechlab.github.io/phd-syllabus/)
-  - Nick Feamster and Alex Gray: [How to Do Great Research](https://greatresearch.org/)
+  - Nick Feamster and Alex Gray: [How to Do Great Research](https://web.archive.org/web/20250613190400/https://greatresearch.org/)
   - Remzi Arpaci-Dusseau: [Graduate School: Keys To Success](https://youtu.be/fqPSnjewkuA)
   - Richard Hamming: [You and Your Research](https://youtu.be/a1zDuOPkMSw) \[[Transcript](https://www.cs.virginia.edu/~robins/YouAndYourResearch.html)\]
   - Rosanne Liu: [AI Research: The Unreasonably Narrow Path and How not to be Miserable](https://youtu.be/0blQp0_9NwY)
   - Rowan McAllister: [Workshop Organization Guide](https://rowanmcallister.github.io/post/workshops/)
   - Siddhartha Srinivasa: [What Should I Work On?](https://youtu.be/Zz3bb3OWl68) (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
   - Vincent Vanhoucke: [So You Want to Be a Research Scientist](https://medium.com/s/story/so-you-want-to-be-a-research-scientist-363c075d3d4c)
-  - Vladlen Koltun: [Doing (Good) Research](https://youtu.be/4LEZED1YXm0?t=1420) \[[Slides](https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/koltun_doing_(good)_research.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
+  - Vladlen Koltun: [Doing (Good) Research](https://youtu.be/4LEZED1YXm0?t=1420) \[[Slides](https://web.archive.org/web/20200927175021/https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/koltun_doing_%28good%29_research.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://web.archive.org/web/20210412200440/https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
 - **Designing Experiments**
 
   - Anca Dragan: [Intro to Experiment Design](https://youtu.be/S0SbrUKcedQ) (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
@@ -186,7 +186,7 @@ Some of these resources might be helpful during your time in academia. I have al
 - **Giving Talks**
 
   - Kayvon Fatahalian: [Tips for Giving Clear Talks](https://graphics.stanford.edu/~kayvonf/misc/cleartalktips.pdf)
-  - Kristen Grauman: [Tips for Preparing a Clear Talk](https://www.youtube.com/watch?v=4LEZED1YXm0) \[[Slides](https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/grauman_preparing_clear_talks.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
+  - Kristen Grauman: [Tips for Preparing a Clear Talk](https://www.youtube.com/watch?v=4LEZED1YXm0) \[[Slides](https://web.archive.org/web/20200927160321/https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/grauman_preparing_clear_talks.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://web.archive.org/web/20210412200440/https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
   - Patrick Winston: [How To Speak](https://youtu.be/Unzc731iCUY) (from his MIT course: [https://ocw.mit.edu/how\_to\_speak](https://ocw.mit.edu/how_to_speak))
   - Wolfram Burgard: [How to Give a Presentation](https://youtu.be/JQaNkmWzArU) (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
 - **Thinking Patterns and Unsolicited Advice**
@@ -303,7 +303,7 @@ Credit goes out to the original authors of each link and [Paul Liang](https://ww
 
 [Graduate School Advice by Stanford CS](https://cs.stanford.edu/degrees/phd/PhD/GraduateSchoolAdvice.pdf)
 
-[Undergrad to PhD, or not - advice for undergrads interested in research by John Hewitt](https://nlp.stanford.edu//~johnhew//undergrad-researchers.html)
+[Undergrad to PhD, or not - advice for undergrads interested in research by John Hewitt](https://web.archive.org/web/20251006212620/https://nlp.stanford.edu/~johnhew/undergrad-researchers.html)
 
 [HOWTO: Get into grad school for science, engineering, math and computer science by Matt Might](https://matt.might.net/articles/how-to-apply-and-get-in-to-graduate-school-in-science-mathematics-engineering-or-computer-science/)
 
@@ -331,7 +331,7 @@ Credit goes out to the original authors of each link and [Paul Liang](https://ww
 
 #### Statement of purpose
 
-[Database of Example PhD SOPs by the CS-SOP initiative](https://cs-sop.org)
+[Database of Example PhD SOPs by the CS-SOP initiative](https://cs-sop.notion.site/cs-sop/CS-PhD-Statements-of-Purpose-df39955313834889b7ac5411c37b958d)
 
 [Some Suggestions on writing your statement of purpose by Jennifer Mankoff](https://www.cc.gatech.edu/fce/people/jmankoff/gradschool/sops.html)
 
@@ -371,7 +371,7 @@ Public examples: [[Sai Rallabandi]](https://www.cs.cmu.edu/~srallaba/pdfs/statem
 
 [The illustrated guide to a PhD by Matt Might](https://matt.might.net/articles/phd-school-in-pictures/)
 
-[How to Be a Successful PhD Student by Mark Dredze, Hanna Wallach](https://people.cs.umass.edu/~wallach/how_to_be_a_successful_phd_student.pdf)
+[How to Be a Successful PhD Student by Mark Dredze, Hanna Wallach](https://web.archive.org/web/20260209110708/https://people.cs.umass.edu/~wallach/how_to_be_a_successful_phd_student.pdf)
 
 [Time Management by Randy Pausch](https://www.cs.utexas.edu/users/dahlin/bookshelf/timetalk.htm)
 
@@ -391,7 +391,7 @@ Public examples: [[Sai Rallabandi]](https://www.cs.cmu.edu/~srallaba/pdfs/statem
 
 #### Research
 
-[How to Do Great Research by Nick Feamster and Alex Gray](https://greatresearch.org/)
+[How to Do Great Research by Nick Feamster and Alex Gray](https://web.archive.org/web/20250613190400/https://greatresearch.org/)
 
 [How to Have a Bad Career How to Have a Bad Career in Research/Academia by David Patterson](https://people.eecs.berkeley.edu/~pattrsn/talks/BadCareer.pdf)
 
@@ -403,7 +403,7 @@ Public examples: [[Sai Rallabandi]](https://www.cs.cmu.edu/~srallaba/pdfs/statem
 
 #### Reading
 
-[How to Read a Paper by Srinivasan Keshav](http://blizzard.cs.uwaterloo.ca/keshav/home/Papers/data/07/paper-reading.pdf)
+[How to Read a Paper by Srinivasan Keshav](https://web.archive.org/web/20220401075223/http://blizzard.cs.uwaterloo.ca/keshav/home/Papers/data/07/paper-reading.pdf)
 
 [How to Read a Technical Paper by Jason Eisner](https://www.cs.jhu.edu/~jason/advice/how-to-read-a-paper.html)
 
@@ -419,7 +419,7 @@ Public examples: [[Sai Rallabandi]](https://www.cs.cmu.edu/~srallaba/pdfs/statem
 
 #### Blogposts
 
-[PhDLife Blog](https://phdlife.warwick.ac.uk/) - A collection of blog posts from [Warwick University](https://warwick.ac.uk)
+[PhDLife Blog](https://web.archive.org/web/20251104154325/https://phdlife.warwick.ac.uk/) - A collection of blog posts from [Warwick University](https://warwick.ac.uk)
 
 #### Reviewing
 
