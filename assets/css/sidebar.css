@@ -3,7 +3,7 @@
 /* Core Academic Palette - Simplified */
 :root {
   --primary-navy: #003366;
-  --secondary-blue: #5375e2;
+  --secondary-blue: #3f62d8;
   --text-primary: #2c3e50;
   --text-secondary: #555555;
   --background: #ffffff;
@@ -11,7 +11,7 @@
   --background-blue: #f0f4ff;
   --border-light: #e9ecef;
   --accent-gold: #c8b18b;
-  --accent-green: #16cc5c;
+  --accent-green: #15803d;
   --shadow-light: rgba(0, 51, 102, 0.08);
   --shadow-medium: rgba(0, 51, 102, 0.12);
 }

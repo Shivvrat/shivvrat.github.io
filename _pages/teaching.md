@@ -39,7 +39,7 @@ permalink: /teaching/
   <li><strong>Term:</strong> {{ course.term }}</li>
   {% if course.meeting != "" %}<li><strong>Meets:</strong> {{ course.meeting }}{% if course.room != "" %} · {{ course.room }}{% endif %}</li>{% endif %}
   {% if course.office_hours != "" %}<li><strong>Office hours:</strong> {{ course.office_hours }}</li>{% endif %}
-  {% if course.teaching_assistants.size > 0 %}<li><strong>Teaching assistant{% if course.teaching_assistants.size > 1 %}s{% endif %}:</strong> {% for ta in course.teaching_assistants %}{{ ta.name }}{% if ta.email != "" %} (<a href="mailto:{{ ta.email }}">{{ ta.email }}</a>){% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</li>{% endif %}
+  {% if course.teaching_assistants.size > 0 %}<li><strong>Teaching assistant{% if course.teaching_assistants.size > 1 %}s{% endif %}:</strong> {% for ta in course.teaching_assistants %}{{ ta.name }}{% unless forloop.last %}; {% endunless %}{% endfor %}</li>{% endif %}
   {% if course.syllabus_url != "" %}<li><a href="{{ course.syllabus_url | relative_url }}" target="_blank" rel="noopener">Syllabus (PDF)</a></li>{% endif %}
 </ul>
 

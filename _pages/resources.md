@@ -24,7 +24,7 @@ Some of these resources might be helpful during your time in academia. I have al
 
 [Awesome CS PhD application advice by Jed Yang](https://jedyang.com/post/list-of-awesome-cs-phd-application-advice/)
 
-[CS PhD the greatest hits by Angela Jiang](https://phdadvice.carrd.co/)
+[CS PhD the greatest hits by Angela Jiang](https://web.archive.org/web/20251117194035/https://phdadvice.carrd.co/)
 
 [List of PhD reflections by Stephen Tu](https://stephentu.github.io/blog/reflections/2016/02/28/list-phd-reflections.html)
 
@@ -66,8 +66,8 @@ Some of these resources might be helpful during your time in academia. I have al
 - **Abstracts**
   - Chittaranjan Andrade: [How to Write a Good Abstract for a Scientific Paper or Conference Presentation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3136027/)
   - Juliana Carvalho Ferreira and Cecilia Maria Patino: [Twelve Tips to Write an Abstract for a Conference: Advice for Young and Experienced Investigators](http://www.scielo.br/scielo.php?script=sci_arttext&pid=S1806-37132018000400260)
-  - Nadine J. Kabengi: [Tips for Writing an Abstract](https://www.acsmeetings.org/files/meetings/tips-for-writing-abstracts-annual-mtgs.pdf)
-  - Nature 435, 114-118 (2005): [How to Construct a Nature Summary Paragraph](http://www.markowetzlab.org/skills/How-to-write-a-Nature-abstract.pdf)
+  - Nadine J. Kabengi: [Tips for Writing an Abstract](https://web.archive.org/web/20250417142905/https://www.acsmeetings.org/files/meetings/tips-for-writing-abstracts-annual-mtgs.pdf)
+  - Nature 435, 114-118 (2005): [How to Construct a Nature Summary Paragraph](https://web.archive.org/web/20230420152427/http://www.markowetzlab.org/skills/How-to-write-a-Nature-abstract.pdf)
   - Philip Koopman: [How to Write an Abstract](https://users.ece.cmu.edu/~koopman/essays/abstract.html)
 - **Reviews**
   - Amy Tabb: [My Reviewing Style, or How to Review Technical Papers When You&#39;ve Not Been Taught How](https://amytabb.com/ts/2019_06_09)
@@ -102,7 +102,7 @@ Some of these resources might be helpful during your time in academia. I have al
   - Colin Chandler: [What Is the Meaning of Impact in Relation to Research and Why Does It Matter? A View From Inside Academia](https://pdfs.semanticscholar.org/2d64/e940fad5645c1479f249e9c368d4976e0f01.pdf)
   - Cordelia Schmid: [How to Do Good Research &amp; Evaluation](https://youtu.be/imEtTnQKt4M?t=1305) \[[Slides](https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/schmid_good_research_and_evaluation.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
   - David Epstein: [Why Specializing Early Doesn&#39;t Always Mean Career Success](https://youtu.be/B6lBtiQZSho)
-  - Danica Kragic: [Building an Academic Career](https://youtu.be/sSCK3oYGOo4) \[[Slides](https://drive.google.com/file/d/1WbhSoua3aFPW920DMG3Sm3OEzK-TeOIx/view?usp=sharing)\] (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
+  - Danica Kragic: [Building an Academic Career](https://youtu.be/sSCK3oYGOo4) (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
   - David Patterson: [How to Have a Bad Career in Research/Academia](https://people.eecs.berkeley.edu/~pattrsn/talks/BadCareer.pdf)
   - Donald Knuth: [My Advice to Young People](https://youtu.be/75Ju0eM5T2c) and [On work habits, problem solving, and happiness](https://shuvomoy.github.io/blogs/posts/Knuth-on-work-habits-and-problem-solving-and-happiness/) (by Shuvomoy Das Gupta)
   - Eugene Vinitsky: [Personal Rules of Productive Research](https://rlblogging.notion.site/Personal-Rules-of-Productive-Research-44a456bacf7c4805a9ea417b9d3ab1b3)
@@ -112,7 +112,7 @@ Some of these resources might be helpful during your time in academia. I have al
   - Jim Kurose: [15 Pieces of Advice I Wish My PhD Advisor Had Given Me](http://www-net.cs.umass.edu/kurose/talks/student_keynote_final.pdf)
   - John Schulman: [An Opinionated Guide to ML Research](http://joschu.net/blog/opinionated-guide-ml-research.html)
   - Mark Dredze and Hanna M. Wallach: [How to Be a Successful PhD Student](https://people.cs.umass.edu/~wallach/how_to_be_a_successful_phd_student.pdf)
-  - Michael Nielsen: [Principles of Effective Research](https://michaelnielsen.org/blog/principles-of-effective-research/)
+  - Michael Nielsen: [Principles of Effective Research](https://web.archive.org/web/20260824165302/https://michaelnielsen.org/blog/principles-of-effective-research/)
   - Mor Naaman: [A Syllabus for PhD Students Working in My Group](https://stechlab.github.io/phd-syllabus/)
   - Nick Feamster and Alex Gray: [How to Do Great Research](https://greatresearch.org/)
   - Remzi Arpaci-Dusseau: [Graduate School: Keys To Success](https://youtu.be/fqPSnjewkuA)
@@ -124,7 +124,7 @@ Some of these resources might be helpful during your time in academia. I have al
   - Vladlen Koltun: [Doing (Good) Research](https://youtu.be/4LEZED1YXm0?t=1420) \[[Slides](https://www.cc.gatech.edu/~parikh/citizenofcvpr/static/slides/koltun_doing_(good)_research.pdf)\] (from the CVPR 2018 workshop [Good Citizen of CVPR](https://www.cc.gatech.edu/~parikh/citizenofcvpr/))
 - **Designing Experiments**
 
-  - Anca Dragan: [Intro to Experiment Design](https://youtu.be/S0SbrUKcedQ) \[[Slides](https://drive.google.com/file/d/1wfwxFj2BTuiNmKBhrMEIQoAs7BxNHUkK/view?usp=sharing)\] (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
+  - Anca Dragan: [Intro to Experiment Design](https://youtu.be/S0SbrUKcedQ) (from the R:SS 2020 workshop [Citizens of Robotics Research](https://sites.google.com/view/rss20-gcr))
   - Andy Cockburn, Pierre Dragicevic, Lonni Besançon, and Carl Gutwin: [Threats of a Replication Crisis in Empirical Computer Science](https://cacm.acm.org/magazines/2020/8/246369-threats-of-a-replication-crisis-in-empirical-computer-science/fulltext) ([Talk](https://youtu.be/wp9B2P4jC-I))
   - Peter Norvig: [Warning Signs in Experimental Design and Interpretation](https://norvig.com/experiment-design.html)
 - **Making Videos**
@@ -312,7 +312,7 @@ Table of Contents
 
 [Demystifying PhD Admissions in Computer Science in the US: a Guide for Vietnamese and International Students by ThanhVu Nguyen](https://raw.githubusercontent.com/nguyenthanhvuh/phd-cs-us/main/demystify.pdf)
 
-[A long, rambling, mostly personal corpus of advice on applying to Computer Science grad school (for UWCSE students) by Justine Sherry](https://people.eecs.berkeley.edu/~justine/advice.pdf)
+[A long, rambling, mostly personal corpus of advice on applying to Computer Science grad school (for UWCSE students) by Justine Sherry](https://web.archive.org/web/20230529022655/https://people.eecs.berkeley.edu/~justine/advice.pdf)
 
 [Ph.D. Applications: FAQ by Noah Smith](https://docs.google.com/document/d/1lT-bsIP0GKfh8l5sQnM2hCzzR9prt-QLx16rimUOdIM/edit)
 
@@ -330,7 +330,7 @@ Table of Contents
 
 [Some Suggestions on writing your statement of purpose by Jennifer Mankoff](https://www.cc.gatech.edu/fce/people/jmankoff/gradschool/sops.html)
 
-[Graduate School Personal Statements by Christopher Fletcher](http://cwfletcher.net/Pages/SoP.php)
+[Graduate School Personal Statements by Christopher Fletcher](https://web.archive.org/web/20230930100945/http://cwfletcher.net/Pages/SoP.php)
 
 [Inside PhD admissions: What readers look for in a Statement of Purpose by Nathan Schneider](https://nschneid.medium.com/inside-ph-d-admissions-what-readers-look-for-in-a-statement-of-purpose-3db4e6081f80)
 
@@ -344,7 +344,7 @@ Table of Contents
 
 [Writing a Google AI Residency Cover Letter by Katherine Lee and Ben Eysenbach](https://colinraffel.com/blog/writing-a-google-ai-residency-cover-letter.html)
 
-Public examples: [[Cody Coleman]](https://www.codycoleman.com/public/misc/Stanford-purpose.pdf), [[Sai Rallabandi]](http://www.cs.cmu.edu/~srallaba/pdfs/statement_PhD.pdf), [[Jeremy Lacomis]](https://www.cs.cmu.edu/~jlacomis/assets/statement/personal-statement-cmu.pdf), [[Sean Kross]](https://seankross.com/notes/grad-school-essays/ShortPersonalStatement.pdf), [[Zahid Hossain]](https://graphics.stanford.edu/~zhossain/grad/sop_mit.pdf), [[Jean Yang]](https://github.com/jeanqasaur/academic-application-materials/blob/master/phd-application-2007/personal_statement.pdf)
+Public examples: [[Sai Rallabandi]](http://www.cs.cmu.edu/~srallaba/pdfs/statement_PhD.pdf), [[Jeremy Lacomis]](https://www.cs.cmu.edu/~jlacomis/assets/statement/personal-statement-cmu.pdf), [[Sean Kross]](https://seankross.com/notes/grad-school-essays/ShortPersonalStatement.pdf), [[Zahid Hossain]](https://graphics.stanford.edu/~zhossain/grad/sop_mit.pdf), [[Jean Yang]](https://github.com/jeanqasaur/academic-application-materials/blob/master/phd-application-2007/personal_statement.pdf)
 
 #### Visit days, choosing advisor and school
 
@@ -382,7 +382,7 @@ Public examples: [[Cody Coleman]](https://www.codycoleman.com/public/misc/Stanfo
 
 [10 tips for PhD students by Daniela Witten](https://imstat.org/2022/04/01/written-by-witten-so-long-and-thanks-for-all-the-tips/)
 
-[Expectation Setting by Eugene Vinitsky](http://eugenevinitsky.github.io/posts/expectation_setting.html)
+[Expectation Setting by Eugene Vinitsky](https://web.archive.org/web/20230606000504/http://eugenevinitsky.github.io/posts/expectation_setting.html)
 
 #### Research
 
@@ -404,7 +404,7 @@ Public examples: [[Cody Coleman]](https://www.codycoleman.com/public/misc/Stanfo
 
 #### Writing
 
-[How to write a good CVPR submission by Bill Freeman](https://billf.mit.edu/sites/default/files/documents/cvprPapers.pdf)
+[How to write a good CVPR submission by Bill Freeman](https://web.archive.org/web/20240928115238/https://billf.mit.edu/sites/default/files/documents/cvprPapers.pdf)
 
 [Ten Simple Rules for Mathematical Writing by Dimitri Bertsekas](http://www.mit.edu/~dimitrib/Ten_Rules.html)
 
@@ -444,11 +444,11 @@ Public examples: [[Cody Coleman]](https://www.codycoleman.com/public/misc/Stanfo
 
 [Tips by Tara Safavi](https://tsafavi.github.io/nsf-grfp.html)
 
-Public examples: [[Extensive NSF collection by Alex Lang]](https://docs.google.com/spreadsheets/d/1xoezGhbtcpg3BvNdag2F5dTQM-Xl2EELUgAfG1eUg0s/edit#gid=0), [[Victoria Dean (NSF personal)]](https://vdean.github.io/resources/NSF_Personal_Statement_Victoria_Dean.pdf), [[Victoria Dean (NSF research)]](https://vdean.github.io/resources/NSF_Research_Statement_Victoria_Dean.pdf), [[Tara Safavi (NSF)]](https://tsafavi.github.io/assets/pdf/nsf-personal.pdf), [[Paul Liang (Facebook)]](http://www.cs.cmu.edu/~pliang/research_statement_paul_liang_2020.pdf), [[Devendra Chaplot (Facebook)]](https://devendrachaplot.github.io/misc/DevendraChaplot_Statement2019.pdf), [[Sai Rallabandi (Facebook)]](http://www.cs.cmu.edu/~srallaba/pdfs/fellowships_mothersheet.pdf)
+Public examples: [[Extensive NSF collection by Alex Lang]](https://docs.google.com/spreadsheets/d/1xoezGhbtcpg3BvNdag2F5dTQM-Xl2EELUgAfG1eUg0s/edit#gid=0), [[Victoria Dean (NSF personal)]](https://vdean.github.io/resources/NSF_Personal_Statement_Victoria_Dean.pdf), [[Victoria Dean (NSF research)]](https://vdean.github.io/resources/NSF_Research_Statement_Victoria_Dean.pdf), [[Tara Safavi (NSF)]](https://tsafavi.github.io/assets/pdf/nsf-personal.pdf), [[Paul Liang (Facebook)]](https://web.archive.org/web/20220813085911/http://www.cs.cmu.edu/~pliang/research_statement_paul_liang_2020.pdf), [[Devendra Chaplot (Facebook)]](https://devendrachaplot.github.io/misc/DevendraChaplot_Statement2019.pdf), [[Sai Rallabandi (Facebook)]](http://www.cs.cmu.edu/~srallaba/pdfs/fellowships_mothersheet.pdf)
 
 #### Networking
 
-[Networking on the Network: A Guide to Professional Skills for PhD Students by Phil Agre](https://vlsicad.ucsd.edu/Research/Advice/network.html)
+[Networking on the Network: A Guide to Professional Skills for PhD Students by Phil Agre](https://web.archive.org/web/20261102065237/https://vlsicad.ucsd.edu/Research/Advice/network.html)
 
 #### Organizing workshops and tutorials
 

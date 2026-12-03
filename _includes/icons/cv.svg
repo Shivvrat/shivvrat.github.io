@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
+<svg aria-hidden="true" focusable="false"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -14,8 +13,6 @@
    id="svg8"
    inkscape:version="1.0 (1.0+r73+1)"
    sodipodi:docname="cv.svg">
-  <title
-     id="title833">CV</title>
   <defs
      id="defs2" />
   <sodipodi:namedview
@@ -53,46 +50,6 @@
        inkscape:locked="true"
        inkscape:color="rgb(0,0,255)" />
   </sodipodi:namedview>
-  <metadata
-     id="metadata5">
-    <rdf:RDF>
-      <cc:Work
-         rdf:about="">
-        <dc:format>image/svg+xml</dc:format>
-        <dc:type
-           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title>CV</dc:title>
-        <cc:license
-           rdf:resource="http://scripts.sil.org/OFL" />
-        <dc:subject>
-          <rdf:Bag>
-            <rdf:li>CV</rdf:li>
-          </rdf:Bag>
-        </dc:subject>
-      </cc:Work>
-      <cc:License
-         rdf:about="http://scripts.sil.org/OFL">
-        <cc:permits
-           rdf:resource="http://scripts.sil.org/pub/OFL/Reproduction" />
-        <cc:permits
-           rdf:resource="http://scripts.sil.org/pub/OFL/Distribution" />
-        <cc:permits
-           rdf:resource="http://scripts.sil.org/pub/OFL/Embedding" />
-        <cc:permits
-           rdf:resource="http://scripts.sil.org/pub/OFL/DerivativeWorks" />
-        <cc:requires
-           rdf:resource="http://scripts.sil.org/pub/OFL/Notice" />
-        <cc:requires
-           rdf:resource="http://scripts.sil.org/pub/OFL/Attribution" />
-        <cc:requires
-           rdf:resource="http://scripts.sil.org/pub/OFL/ShareAlike" />
-        <cc:requires
-           rdf:resource="http://scripts.sil.org/pub/OFL/DerivativeRenaming" />
-        <cc:requires
-           rdf:resource="http://scripts.sil.org/pub/OFL/BundlingWhenSelling" />
-      </cc:License>
-    </rdf:RDF>
-  </metadata>
   <g
      inkscape:groupmode="layer"
      id="layer6"

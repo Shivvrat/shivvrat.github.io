@@ -1,36 +1,41 @@
 # Navigation menu configuration with dropdown support
-# For dropdown menus, add 'dropdown' field with list of subitems
+# For dropdown menus, add 'dropdown' field with list of subitems (no 'url' on the parent)
 
 main:
   - title: "Home"
     url: /
   - title: "About"
     url: /about
-  - title: "Hiring"
-    url: /hiring/
-  - title: "Grants"
-    url: /grants
   - title: "Research"
-    url: /research
-  - title: "Publications"
-    url: /publications
-  - title: "Advising"
-    url: /advising
+    dropdown:
+      - title: "Research"
+        url: /research
+      - title: "Publications"
+        url: /publications
+      - title: "Software"
+        url: /software
+      - title: "Grants"
+        url: /grants
   - title: "Talks"
     url: /talks
-  - title: "Software"
-    url: /software
   - title: "Teaching"
     url: /teaching
   - title: "Service"
     url: /service
+  - title: "Students"
+    dropdown:
+      - title: "Hiring"
+        url: /hiring/
+      - title: "Advising"
+        url: /advising
+  - title: "More"
+    dropdown:
+      - title: "Gallery"
+        url: /gallery
+      - title: "Resources"
+        url: /resources
   # - title: "Certifications"
   #   url: /certifications
-  - title: "Gallery"
-    url: /gallery
-  - title: "Resources"
-    url: /resources
   - title: "ARIA Lab"
     url: https://aria-research-lab.github.io/
     external: true
-

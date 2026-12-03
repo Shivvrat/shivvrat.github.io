@@ -43,7 +43,7 @@ layout: default
             {% if c_hours %}<p><strong>Office Hours:</strong> {{ c_hours }}</p>{% endif %}
             {% if offering.teaching_assistants.size > 0 %}
             <p><strong>Teaching Assistant{% if offering.teaching_assistants.size > 1 %}s{% endif %}:</strong>
-              {% for ta in offering.teaching_assistants %}{{ ta.name }}{% if ta.email != "" %} (<a href="mailto:{{ ta.email }}">{{ ta.email }}</a>){% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</p>
+              {% for ta in offering.teaching_assistants %}{{ ta.name }}{% unless forloop.last %}; {% endunless %}{% endfor %}</p>
             {% endif %}
           </div>
         </div>

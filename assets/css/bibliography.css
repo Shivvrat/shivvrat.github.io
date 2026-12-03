@@ -3,7 +3,7 @@
   /* Primary Academic Blues */
   --primary-navy: #003366;
   /* Deep blue for headers and primary elements */
-  --secondary-blue: #5375e2;
+  --secondary-blue: #3f62d8;
   /* Royal blue for interactive elements */
   --light-blue: #e6f0ff;
   /* Very light blue for backgrounds */
@@ -13,7 +13,7 @@
   /* Dark blue-gray for main text */
   --text-secondary: #555555;
   /* Medium gray for secondary text */
-  --text-light: #777777;
+  --text-light: #6b6b6b;
   /* Light gray for captions */
 
   /* Clean Backgrounds */
@@ -33,7 +33,7 @@
   /* Academic Accent Colors */
   --accent-gold: #c8b18b;
   /* Gold accent for highlights */
-  --accent-green: #16cc5c;
+  --accent-green: #15803d;
   /* Success green */
   --warning: #ffc107;
   /* Warning amber */

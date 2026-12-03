@@ -61,6 +61,7 @@ include:
 # sources in _sass/ predate Dart Sass 2/3 and emit hundreds of deprecation
 # warnings; silence those categories until Bootstrap itself is upgraded.
 sass:
+  sourcemap: never
   silence_deprecations: [import, global-builtin, color-functions, slash-div, if-function]
 
 # Conversion
@@ -97,7 +98,7 @@ author:
   location         :
   employer         :
   pubmed           :
-  orcid            : "http://orcid.org/0000-0002-9727-2533"
+  orcid            : "https://orcid.org/0000-0002-9727-2533"
   googlescholar    : "https://scholar.google.com/citations?user=eM1co-kAAAAJ&hl=en"
   email            : "shivvrat.arya@njit.edu"
   researchgate     : "https://www.researchgate.net/profile/Shivvrat-Arya"
@@ -132,6 +133,18 @@ author:
 
 
 
+# Default link-preview image (og:image/twitter:image, and the large Twitter
+# card). A page can override it with its own `image:` front matter.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /images/social-card.png
+        width: 1200
+        height: 630
+        alt: "Shivvrat Arya"
+
 # Defaults
 #defaults:
 #  # _posts
@@ -157,8 +170,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-minifier
 
-# jekyll-seo-tag: default social-share image (og:image/twitter:image) when a
-# page doesn't set its own `image:` front matter.
+# jekyll-seo-tag: publisher logo in the JSON-LD metadata (not a share image).
 logo: /images/teampic/Shivvrat_Arya_headshot.jpg
 
 # jekyll-minifier: only runs when JEKYLL_ENV=production (production build/CI,
@@ -269,3 +281,8 @@ exclude:
   - Google_analytics.md
   - docs
   - tools
+  # Template and LaTeX leftovers that no page uses.
+  - _pages/aboutwebsite.md
+  - cv/preamble.tex
+  - cv/biblatex.cfg
+  - shb.csl

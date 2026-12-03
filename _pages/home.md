@@ -1,5 +1,6 @@
 ---
-title: "Home"
+title: "Shivvrat Arya – Neurosymbolic AI & Probabilistic Reasoning" # also the link-preview title (og:title)
+heading: "Shivvrat Arya"
 layout: homelay
 permalink: /
 seo_title: "Shivvrat Arya – Neurosymbolic AI & Probabilistic Reasoning"
@@ -19,7 +20,7 @@ description: "Assistant Professor of Computer Science at NJIT and Director of th
 
 
 <div class="alert" style="background-color: #FEF3E2; border: 1px solid #F5DEB3; border-radius: 12px; color: #333; padding: 4px 6px; margin-bottom: 12px;">
-📢 Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. For more details, please see the <a href="{{ site.baseurl }}/hiring" target="_blank">hiring page</a>.
+📢 Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. <a href="https://www.njit.edu/admissions/grad-dates-deadlines" target="_blank" rel="noopener">NJIT Ph.D. application deadlines</a>: December 15 (Fall) and October 15 (Spring). For more details, please see the <a href="{{ site.baseurl }}/hiring" target="_blank">hiring page</a>.
 </div>
 
 ## Biography
@@ -99,7 +100,7 @@ For current projects and research activity, visit the <a href="https://aria-rese
 ## Research Focus  
 
 <ul class="research-focus-list">
-<li><a href="{{ '/research/#neuro-symbolic-reasoning-and-probabilistic-inference' | relative_url }}">Neuro-Symbolic and Probabilistic Reasoning:</a> Integrating deep learning with probabilistic graphical models, circuits, and classical solvers to enable scalable, guaranteed, and real-time inference under uncertainty and constraints.</li>
+<li><a href="{{ '/research/#neuro-symbolic-reasoning-and-probabilistic-inference' | relative_url }}">Neuro-Symbolic and Probabilistic Reasoning:</a> Integrating deep learning with probabilistic graphical models, circuits, and classical solvers to enable scalable, real-time inference under uncertainty and constraints.</li>
 <li><a href="{{ '/research/#neural-combinatorial-optimization' | relative_url }}">Neural Combinatorial Optimization:</a> Developing deep reinforcement learning and graph representation learning methods to learn adaptive, structure-aware decision policies for complex combinatorial and network optimization problems.</li>
 <li><a href="{{ '/research/#structured-and-multimodal-intelligence' | relative_url }}">Structured and Multimodal Intelligence:</a> Bridging high-dimensional perception with procedural workflows, temporal reasoning, and human-in-the-loop guidance for procedural video understanding and trustworthy multimodal systems.</li>
 <li><a href="{{ '/research/#ai-for-scientific-discovery' | relative_url }}">AI for Scientific Discovery:</a> Incorporating domain priors, biological networks, and mechanistic constraints into deep generative models for structured scientific discovery, with an emphasis on single-cell genomics and computational biology.</li>
@@ -118,15 +119,15 @@ For current projects and research activity, visit the <a href="https://aria-rese
   Integrating learned heuristics, valid-by-construction dual bounds, and search policies into classical probabilistic inference algorithms to accelerate convergence and reduce search complexity.<br>
   **Publications:** [Learning to Bound / L2B (AAAI 2027)](https://arxiv.org/abs/2610.39305), [Neural Dual Bounds (NeurIPS 2026)](https://openreview.net/forum?id=fdwZvjybdN) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 1%)</span>, [Learning to Condition / L2C (NeurIPS 2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf)
   <span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/neural-dual-bounds/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project (Neural Dual Bounds)</a><a href="https://aria-research-lab.github.io/projects/l2c/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project (L2C)</a><a href="https://github.com/brijml/L2C" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code (L2C)</a></span>
-  **Ongoing work:** [BEACON (arXiv 2026)](https://arxiv.org/abs/2602.01475)
+  <br>**Ongoing work:** [BEACON (arXiv 2026)](https://arxiv.org/abs/2602.01475), a neural method that guides local search when many MPE queries are answered on the same graphical model.
 
 - **Deep RL for Network Diffusion & Optimization**<br>
-  Reinforcement learning policies that amortize combinatorial search over complex networks for influence and fixation maximization—achieving up to five orders of magnitude faster inference than simulation-based methods.<br>
+  Reinforcement learning policies that amortize combinatorial search over complex networks for influence and fixation maximization—achieving multiple orders of magnitude faster inference than simulation-based methods.<br>
   **Publications:** [RELINK (CIKM 2025)](https://dl.acm.org/doi/10.1145/3746252.3761006) <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> Oral</span>, [LEAP (CIKM 2026)](https://doi.org/10.1145/3799682.3840796)
 
 - **Procedural Activity Understanding & Task Guidance — CaptainCook4D**<br>
   A 94.5-hour egocentric 4D dataset and benchmark for procedural activity understanding, error recognition, and procedure learning, complementing broader work on explainable activity recognition, AR task guidance, and vision-language models.<br>
-  **Publications:** [CaptainCook4D (NeurIPS 2024 Datasets & Benchmarks)](https://doi.org/10.52202/079017-4307), [Predictive Task Guidance (IEEE VR 2024)](https://doi.org/10.1109/VRW62533.2024.00283), [Explainable Activity Recognition (ACM TiiS 2023)](https://doi.org/10.1145/3626961), [Human-in-the-Loop Feedback (ACM TiiS 2026)](https://doi.org/10.1145/3816700)
+  **Publications:** [CaptainCook4D (NeurIPS 2024 Datasets & Benchmarks)](https://doi.org/10.52202/079017-4307), [Predictive Task Guidance (IEEE VR Workshops 2024)](https://doi.org/10.1109/VRW62533.2024.00283), [Explainable Activity Recognition (ACM TiiS 2023)](https://doi.org/10.1145/3626961), [Human-in-the-Loop Feedback (ACM TiiS 2026)](https://doi.org/10.1145/3816700)
   <span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Lab Page</a><a href="https://captaincook4d.github.io/captain-cook/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
 
 - **Communication-Aware Single-Cell Genomics**<br>

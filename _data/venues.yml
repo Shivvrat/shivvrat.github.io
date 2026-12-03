@@ -76,8 +76,9 @@ UAI TPM:
   full_name: Workshop on Tractable Probabilistic Modeling (UAI)
   url: https://tractable-probabilistic-modeling.github.io/
   category: workshop
-IEEE VR:
-  full_name: IEEE Conference on Virtual Reality and 3D User Interfaces
+IEEE VRW:
+  full_name: IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and
+    Workshops
   url: https://ieeevr.org/
   category: workshop
 DMLR:

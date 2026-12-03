@@ -5,7 +5,7 @@
   /* Primary Academic Blues */
   --primary-navy: #003366;
   /* Deep blue for headers and primary elements */
-  --secondary-blue: #5375e2;
+  --secondary-blue: #3f62d8;
   /* Royal blue for interactive elements */
   --light-blue: #e6f0ff;
   /* Very light blue for backgrounds */
@@ -15,7 +15,7 @@
   /* Dark blue-gray for main text */
   --text-secondary: #555555;
   /* Medium gray for secondary text */
-  --text-light: #777777;
+  --text-light: #6b6b6b;
   /* Light gray for captions */
 
   /* Clean Backgrounds */
@@ -35,7 +35,7 @@
   /* Academic Accent Colors */
   --accent-gold: #c8b18b;
   /* Gold accent for highlights */
-  --accent-green: #16cc5c;
+  --accent-green: #15803d;
   /* Success green */
   --warning: #ffc107;
   /* Warning amber */
@@ -434,7 +434,7 @@ table tr:hover {
 }
 
 .btn-success:hover {
-  background: #14b34d;
+  background: #166534;
   /* Darker green for subtle hover */
   color: white;
 }
@@ -1024,7 +1024,7 @@ button.bio-control-btn {
 
 button.bio-control-btn:hover {
   background: #e1ebff;
-  border-color: #5375e2;
+  border-color: #3f62d8;
 }
 
 /* Section Heading Row with All-> Link */
@@ -1053,7 +1053,7 @@ a.section-all-link {
 }
 
 a.section-all-link:hover {
-  color: #5375e2;
+  color: #3f62d8;
   text-decoration: underline;
 }
 
@@ -1096,6 +1096,7 @@ a.section-all-link:hover {
 }
 
 .news-kind-pill.news-kind-paper_award,
+.news-kind-pill.news-kind-paper_highlight,
 .news-kind-pill.news-kind-award {
   background: #fef3c7;
   color: #92400e;
@@ -1181,7 +1182,7 @@ h2.bibliography {
 .service-role-group {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-left: 3px solid #5375e2;
+  border-left: 3px solid #3f62d8;
   border-radius: 6px;
   padding: 0.65rem 0.9rem;
   margin-top: 0.75rem;
@@ -1482,4 +1483,139 @@ h3.sponsor-group-title {
 
 .awards-section .award-actions {
   margin: 0.45rem 0 0 1.5rem;
+}
+
+/* Dropdown Menu Styles for Dark Navbar - Bootstrap 5 Compatible */
+.navbar-dark .dropdown-menu {
+  background-color: #343a40 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.25rem !important;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5) !important;
+  margin-top: 0 !important;
+  z-index: 9999 !important;
+  position: absolute !important;
+}
+
+.navbar-dark .dropdown-item {
+  color: rgba(255, 255, 255, 0.85) !important;
+  padding: 0.5rem 1.5rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.navbar-dark .dropdown-item:hover,
+.navbar-dark .dropdown-item:focus {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.navbar-dark .dropdown-toggle::after {
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Ensure dropdown appears below the nav item with high z-index */
+.navbar .dropdown-menu {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  z-index: 9999 !important;
+  min-width: 12rem !important;
+  padding: 0.5rem 0 !important;
+  margin: 0 !important;
+  font-size: 1rem !important;
+  text-align: left !important;
+  list-style: none !important;
+}
+
+.navbar .dropdown {
+  position: relative !important;
+}
+
+/* Hover opens the menu for mouse users on wide screens; click, touch, and
+   keyboard use Bootstrap's dropdown (data-bs-toggle). */
+@media (min-width: 992px) and (hover: hover) {
+  .navbar .dropdown:hover > .dropdown-menu {
+    display: block !important;
+  }
+}
+
+.navbar .dropdown-menu.show {
+  display: block !important;
+  z-index: 9999 !important;
+}
+
+/* Ensure navbar itself has proper z-index and positioning */
+.navbar {
+  z-index: 9998 !important;
+  position: relative !important;
+}
+
+/* Override any conflicting container styles */
+.container-fluid {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure dropdown works on all page layouts */
+nav.navbar,
+nav.navbar-dark,
+.navbar-expand-lg {
+  z-index: 9998 !important;
+  position: relative !important;
+}
+
+/* Remove default list styling from dropdown */
+.navbar .dropdown-menu li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.navbar .dropdown-menu li::marker {
+  display: none !important;
+}
+
+/* Mobile dropdown adjustments */
+@media (max-width: 991.98px) {
+  .navbar .dropdown-menu {
+    position: static !important;
+    float: none !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .navbar-dark .dropdown-item {
+    padding-left: 2rem !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  .navbar-dark .dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+  }
+}
+
+/* Dropdown toggles are buttons; match the plain nav links. */
+.navbar button.nav-link {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+/* Wrap rather than overflow if the items are ever wider than the bar. */
+.navbar-expand-lg .navbar-nav {
+  flex-wrap: wrap;
+}
+
+/* Bootstrap's 50% white navigation text has only 4.19:1 contrast. */
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.navbar-dark .navbar-nav .nav-link:is(:hover, :focus, .active) {
+  color: #ffffff;
 }

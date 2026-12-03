@@ -37,7 +37,7 @@ permalink: /software/
   <li><strong>Advanced Inference</strong>: Employs the <strong>ITSELF</strong> (Inference-Time Self-Supervised Learning) engine for test-time adaptation, significantly improving inference accuracy.</li>
   <li><strong>Extensible Design</strong>: Built-in factory system for registering custom components</li>
 </ul>
-<p><strong>Supported Tasks:</strong> Most Probable Explanation (MPE), Marginal MAP, Constrained MPE</p>
+<p><strong>Supported Tasks:</strong> Most Probable Explanation (MPE), Marginal MAP (probabilistic circuits)</p>
 <p><strong>Supported Models:</strong> Probabilistic Graphical Models, Probabilistic Circuits, Neural Autoregressive Models</p>
 <p>The library implements award-winning methods from top-tier AI/ML conferences providing both fast single-pass inference and advanced test-time adaptation capabilities for scalable probabilistic reasoning.</p>
 </div>

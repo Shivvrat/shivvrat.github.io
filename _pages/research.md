@@ -27,13 +27,13 @@ Many exact inference tasks in structured probabilistic models, including MPE, co
 
 Rather than committing to a single computational paradigm, my work develops hybrid architectures across the inference hierarchy:
 
-* **Amortized Neural Approximators:** We design neural networks that directly learn the mapping from graphical model structures and observed evidence to high-quality query solutions in one or a few forward passes. By combining structural and parameter-aware graph embeddings with inference-time self-supervised optimization, our models answer complex queries in milliseconds or microseconds.
-* **Neural Augmentation of Algorithmic Solvers:** To maintain rigorous bounding certificates and solution guarantees, we integrate neural guidance directly into classical algorithmic frameworks. Learned components predict valid-by-construction dual warm-starts for linear programming relaxations, learn branching and variable-conditioning heuristics from solver search traces, and guide stochastic local search over high-treewidth models.
+* **Amortized Neural Approximators:** We design neural networks that map queries to high-quality solutions in a single pass (microseconds). SINE also encodes model structure and parameters; ITSELF refines answers at test time (milliseconds).
+* **Neural Augmentation of Algorithmic Solvers:** We integrate neural guidance directly into classical algorithmic frameworks. Learned components predict valid-by-construction dual warm-starts for linear programming relaxations, learn branching and variable-conditioning heuristics from solver search traces, and guide stochastic local search over high-treewidth models.
 * **Optimization-Based Structured Inference & Historical Trajectory:** A foundational thread of my research explores mathematical programming and discrete optimization for structured prediction. In earlier work on multi-label classification across images and videos, I investigated how complex output correlations can be captured via deep dependency networks (DDNs) and resolved using integer linear programming (ILP) and local search. Folding label correlations into explicit dependency structures rather than assuming conditional independence established a key conceptual bridge between discriminative representation learning and combinatorial inference that continues to inform my current work.
 
 **Representative Contributions & Software:**
 * **Learning to Bound (L2B)** (AAAI 2027): Monotonic, calibrated neural upper bounds that amortize bound computation in branch-and-bound search for MPE inference.
-* **Neural Dual Bounds** (NeurIPS 2026 Spotlight): Architectures providing valid-by-construction dual warm-starts for Join Graph Linear Programming (JGLP), accelerating MAP and constrained MAP inference while guaranteeing bounding certificates ([Project](https://aria-research-lab.github.io/projects/neural-dual-bounds/)).
+* **Neural Dual Bounds** (NeurIPS 2026 Spotlight): Architectures providing valid-by-construction dual warm-starts for Join Graph Linear Programming (JGLP), giving deterministic upper bounds and tighter dual gaps for MAP and constrained MAP ([Project](https://aria-research-lab.github.io/projects/neural-dual-bounds/)).
 * **Learning to Condition (L2C)** (NeurIPS 2025): Neural search policies learned from solver traces that guide variable conditioning and branch-and-bound node selection ([Project](https://aria-research-lab.github.io/projects/l2c/); [Code](https://github.com/brijml/L2C)).
 * **SINE** (AISTATS 2025): Structural and parameter-aware neural embeddings for real-time MPE inference in probabilistic graphical models ([Project](https://aria-research-lab.github.io/projects/sine/); [Code](https://github.com/Shivvrat/SINE-Advanced-Embedding-And-Discretization-For-MPE-in-PGMs)).
 * **BEACON** (arXiv 2026): Amortized neural guidance that steers local-search transitions in repeated MPE queries.
@@ -52,7 +52,7 @@ My research in neural combinatorial optimization explores how deep reinforcement
 
 **Representative Contributions:**
 * **LEAP** (CIKM 2026): A deep reinforcement learning framework for amortized fixation maximization under the competitive, reversible positional Moran process, combining fixation-modulated graph representations with selection-pressure message passing to match simulation-based greedy quality at five orders of magnitude faster inference.
-* **RELINK** (CIKM 2025 Oral): A deep reinforcement learning framework that formulates edge-level influence maximization under strict privacy constraints in closed networks as a sequential Markov Decision Process, outperforming traditional heuristic and non-learning baselines.
+* **RELINK** (CIKM 2025 Oral): A deep reinforcement learning framework that formulates edge-level influence maximization under strict privacy constraints in closed networks as a sequential Markov Decision Process, outperforming heuristic baselines in most cases.
 
 ---
 
@@ -65,13 +65,13 @@ Perceptual intelligence in complex environments requires more than mapping senso
 This agenda spans two interconnected threads:
 
 * **Procedural Video Understanding and Activity Reasoning:** Real-world human activities unfold through multi-step workflows with sequential dependencies and potential execution errors. Moving beyond frame-level action recognition, my research develops structured models that capture procedural hierarchies, track user progress, detect execution errors, and provide proactive predictive guidance in physical environments and augmented reality (AR).
-* **Human-Guided Vision-Language Systems:** To ensure multimodal systems remain trustworthy and aligned with user intent, I investigate interactive human-in-the-loop learning. Rather than treating models as static black boxes, this work explores how different granularities of human feedback—from natural language explanations and corrective annotations to lightweight scalar critiques—can calibrate multimodal reasoning, resolve perceptual ambiguities, and adapt models to dynamic deployment contexts.
+* **Human-Guided Vision-Language Systems:** To ensure multimodal systems remain trustworthy and aligned with user intent, I investigate interactive human-in-the-loop learning. Rather than treating models as static black boxes, this work explores how different granularities of human feedback—from natural language explanations and corrective annotations to lightweight yes/no judgments—can calibrate multimodal reasoning, resolve perceptual ambiguities, and adapt models to dynamic deployment contexts.
 
 **Representative Contributions & Datasets:**
 * **CaptainCook4D** (NeurIPS 2024 Datasets and Benchmarks Track): A 94.5-hour egocentric 4D multimodal dataset comprising 384 recordings of complex recipe executions, capturing both successful and errorful trials with fine-grained temporal and procedural step annotations ([Project](https://aria-research-lab.github.io/projects/CaptainCook4D/); [Website](https://captaincook4d.github.io/captain-cook/); [Code](https://github.com/CaptainCook4D/)).
 * **Explainable Video Reasoning** (ACM TiiS 2023): Hybrid architectures combining deep video representations with dynamic cutset networks to enable tractable probabilistic queries and interpretable activity explanations.
-* **Predictive Task Guidance in AR** (IEEE VR 2024): Real-time augmented-reality systems that anticipate user actions and deliver proactive task assistance during complex physical procedures.
-* **Human-in-the-Loop Multimodal Feedback** (ACM TiiS 2026): A comprehensive empirical study comparing textual commentary, word corrections, and scalar feedback mechanisms for steering vision-language model predictions.
+* **Predictive Task Guidance in AR** (IEEE VR Workshops 2024): Augmented-reality systems that track the task, current step, and errors, and update instructions in real time, demonstrated on cooking recipes.
+* **Human-in-the-Loop Multimodal Feedback** (ACM TiiS 2026): A user study comparing four input methods, including yes/no judgments, word-level corrections, and free text, for reviewing and correcting object detection and activity recognition in videos.
 
 ---
 
@@ -84,7 +84,7 @@ Scientific domains are characterized by complex, high-dimensional observations g
 In **computational biology**, my work focuses on structured representation learning for single-cell genomics, transcriptomics, and spatial biology. Rather than analyzing gene expression in isolation, we incorporate intercellular signaling mechanisms, such as cell-cell communication networks derived from ligand-receptor interactions, directly into deep generative models. This allows us to learn cellular representations that preserve organizational structure, resolve cellular heterogeneity, and capture biologically meaningful interactions across tissue microenvironments.
 
 **Representative Contribution:**
-* **CoLa-VAE** (bioRxiv 2026): A cell-cell communication-aware variational autoencoder that regularizes latent cellular representations using dynamic graph Laplacian constraints built from ligand-receptor interactomes, significantly improving cell-type identification and intercellular relationship mapping ([Project](https://aria-research-lab.github.io/projects/cola-vae/); [Code](https://github.com/Yeqing95/CoLa-VAE)).
+* **CoLa-VAE** (bioRxiv 2026): A cell-cell communication-aware variational autoencoder that regularizes latent cellular representations using dynamic graph Laplacian constraints built from ligand-receptor interactomes, improving gene expression denoising, cell-cell communication analysis, and spatial transcriptomic deconvolution ([Project](https://aria-research-lab.github.io/projects/cola-vae/); [Code](https://github.com/Yeqing95/CoLa-VAE)).
 
 ---
 

@@ -14,6 +14,13 @@ If parent workspace documentation is available, refer to:
   bash ./docker-jekyll.sh compile
   ```
 
+## Public Repository
+This repository is public, so every committed file and its Git history are public, also files that Jekyll excludes from the site.
+
+- Never commit an email address, phone number, or other contact detail of a student or teaching assistant, in any file, including syllabus PDFs. Names of teaching assistants are allowed; students contact them through the course site.
+- Never commit secrets, private notes, or unpublished research.
+- Give every stylesheet or script from a CDN a fixed version, an `integrity` hash, and `crossorigin="anonymous"`, unless the provider serves changing files (Google Fonts, Google Analytics).
+
 ## HTML Inside Markdown Pages and Includes
 `_config.yml` sets `kramdown.parse_block_html: true` and `html_to_native: true`, so Kramdown parses lines indented 4 or more spaces inside `_pages/*.md` or Markdown-included `_includes/*.html` files as indented code blocks (`language-plaintext highlighter-rouge`) and escapes HTML tags as literal text.
 
@@ -22,7 +29,7 @@ If parent workspace documentation is available, refer to:
 - After editing any `_pages/*.md`, `_includes/*.html`, or bibliography layout, run `bash ./docker-jekyll.sh compile` (or `docker compose run --rm site bundle exec jekyll build`) and inspect the built `_site/` HTML to confirm no unintended `language-plaintext highlighter-rouge` blocks or escaped tags (`&lt;div`, `&lt;input`, `&lt;button`, `&lt;a`) appear.
 
 ## Visual & Theme Conventions
-This site renders on a light white/navy/royal-blue canvas (`#ffffff`, `#003366`, `#5375e2`, `#f0f4ff`). Preserve a restrained academic look without bright multi-color button borders or mismatched dark surfaces.
+This site renders on a light white/navy/royal-blue canvas (`#ffffff`, `#003366`, `#3f62d8`, `#f0f4ff`). Preserve a restrained academic look without bright multi-color button borders or mismatched dark surfaces.
 
 - **Keep widgets light-only**: Do not add `@media (prefers-color-scheme: dark)` blocks that turn individual controls dark on top of the white page layout. Use explicit light hex colors (`#ffffff`, `#f8f9fa`, `#f0f4ff`, `#2c3e50`, `#dee2e6`) for component surfaces/text and set `color-scheme: light` so widgets remain light-only across browsers.
 - **Share one CSS rule for equivalent components across pages**: Define styles for elements reused across pages (topic tag pills, resource/action buttons, award badges) once in `assets/css/custom.css` using shared selectors instead of duplicating rules in page-specific stylesheets (`bibliography.css`, `research.css`). Set `min-block-size: auto; min-height: auto;` on compact inline `<a>`/`<button>` pills and buttons so `assets/css/responsive.css`'s `44px` `--hit-min` rule never inflates them on pages that load `responsive.css`.
