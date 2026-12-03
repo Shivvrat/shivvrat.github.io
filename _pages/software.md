@@ -1,5 +1,6 @@
 ---
 title: "Software"
+description: "Open-source software from Shivvrat Arya, including the NeuPI library for neural probabilistic inference, and ARIA Lab project pages."
 layout: gridlay
 permalink: /software/
 ---

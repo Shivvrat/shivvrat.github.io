@@ -1,5 +1,6 @@
 ---
 title: "Resources"
+description: "Curated links on academic writing, research, graduate school, software tools, and academic websites."
 layout: gridlay
 permalink: /resources/
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Service"
+description: "Professional service of Shivvrat Arya: journal and conference reviewing, university committees, and student leadership."
 layout: gridlay
 permalink: /service/
 ---

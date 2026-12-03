@@ -1,5 +1,6 @@
 ---
 title: "Teaching"
+description: "Courses taught by Shivvrat Arya at NJIT and The University of Texas at Dallas, with syllabi, course pages, and teaching certificates."
 layout: gridlay
 permalink: /teaching/
 ---

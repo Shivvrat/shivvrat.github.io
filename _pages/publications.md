@@ -1,5 +1,6 @@
 ---
 title: "Publications"
+description: "Publications of Shivvrat Arya: conference and journal papers, preprints, and dissertation, with abstracts, PDFs, code, and BibTeX, filterable by topic."
 layout: gridlay
 permalink: /publications/
 years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]

@@ -1,5 +1,6 @@
 ---
 title: "Research"
+description: "Research of Shivvrat Arya: neuro-symbolic reasoning and probabilistic inference, neural combinatorial optimization, structured and multimodal intelligence, and AI for scientific discovery."
 layout: research_lay
 permalink: /research/
 ---
@@ -69,7 +70,7 @@ This agenda spans two interconnected threads:
 
 **Representative Contributions & Datasets:**
 * **CaptainCook4D** (NeurIPS 2024 Datasets and Benchmarks Track): A 94.5-hour egocentric 4D multimodal dataset comprising 384 recordings of complex recipe executions, capturing both successful and errorful trials with fine-grained temporal and procedural step annotations ([Project](https://aria-research-lab.github.io/projects/CaptainCook4D/); [Website](https://captaincook4d.github.io/captain-cook/); [Code](https://github.com/CaptainCook4D/)).
-* **Explainable Video Reasoning** (ACM TiiS 2023): Hybrid architectures combining deep video representations with dynamic cutset networks to enable tractable probabilistic queries and interpretable activity explanations.
+* **Explainable Video Reasoning** (ACM TiiS 2023): Hybrid architectures combining deep video representations with dynamic conditional cutset networks to enable tractable probabilistic queries and interpretable activity explanations.
 * **Predictive Task Guidance in AR** (IEEE VR Workshops 2024): Augmented-reality systems that track the task, current step, and errors, and update instructions in real time, demonstrated on cooking recipes.
 * **Human-in-the-Loop Multimodal Feedback** (ACM TiiS 2026): A user study comparing four input methods, including yes/no judgments, word-level corrections, and free text, for reviewing and correcting object detection and activity recognition in videos.
 

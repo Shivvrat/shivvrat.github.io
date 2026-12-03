@@ -1,5 +1,6 @@
 ---
 title: "Certifications"
+description: "Teaching and professional-development certificates of Shivvrat Arya from UT Dallas, Coursera, and Udemy."
 layout: gridlay
 permalink: /certifications/
 ---
