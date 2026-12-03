@@ -8,6 +8,7 @@ If parent workspace documentation is available, refer to:
 ## Basic Guidelines
 - Follow existing patterns and styles across `_pages/` and `_data/`.
 - Use the `agents-maintenance` skill before editing `AGENTS.md` or any `AGENTS.override.md`.
+- For a read-only audit of the whole site, use the `audit-personal-website` skill (`.agents/skills/audit-personal-website/SKILL.md`, linked from `.claude/skills` and `.codex/skills`).
 - Test builds locally with Docker before committing:
   ```bash
   bash ./docker-jekyll.sh compile

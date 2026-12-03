@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Personal Website"
+  short_description: "Audit the personal website without editing it"
+  default_prompt: "Use $audit-personal-website to perform a read-only audit of the personal website."
