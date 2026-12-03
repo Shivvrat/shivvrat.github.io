@@ -2,7 +2,7 @@
 current:
 - name: Lambda
   full_name: Lambda Research Grant Program
-  role_label: Principal Investigator
+  role_label: 'Research grant (PI: Arya)'
   programs: Lambda Research Grant Program
   url: https://lambda.com/research
   logo: lambda.svg
@@ -23,6 +23,6 @@ prior:
 - name: AFOSR
   full_name: Air Force Office of Scientific Research
   role_label: Prior Graduate Research Contributions (UT Dallas)
-  programs: FA955021S0001
-  url: ''
+  programs: FA9550-23-1-0239
+  url: https://www.afrl.af.mil/afosr/
   logo: afosr.jpg

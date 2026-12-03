@@ -89,7 +89,7 @@ Before joining NJIT, I contributed as a graduate researcher to several federally
 #### Air Force Defense Research Sciences Program
 
 * **Role:** Graduate Research Assistant
-* **Period:** 2021 - 2025
+* **Period:** 2023 - 2025
 * **Institution:** The University of Texas at Dallas
 * **Research Objective:** Develop human-aware probabilistic logic methods for learning from limited labeled multimodal data while modeling information credibility.
 * **Contribution:** Contributed to probabilistic reasoning methods for reliable multimodal learning under limited supervision.

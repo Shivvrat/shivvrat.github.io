@@ -18,7 +18,7 @@
 - date: 2 December, 2025
   kind: paper
   kind_label: Paper
-  headline: 'Our paper, "<a href=''https://openreview.net/forum?id=otIdC4tsYf'' target=''_blank'' rel=''noopener''>Learning to Condition: A Neural Heuristic for Scalable MPE Inference <i class=''fas fa-external-link-alt''></i></a>," has been accepted for publication in The Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS 2025) as a Poster Presentation. [<a href=''https://github.com/brijml/L2C'' target=''_blank'' rel=''noopener''>Code <i class=''fab fa-github''></i></a>]'
+  headline: 'Our paper, "<a href=''https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf'' target=''_blank'' rel=''noopener''>Learning to Condition: A Neural Heuristic for Scalable MPE Inference <i class=''fas fa-external-link-alt''></i></a>," has been accepted for publication in The Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS 2025) as a Poster Presentation. [<a href=''https://github.com/brijml/L2C'' target=''_blank'' rel=''noopener''>Code <i class=''fab fa-github''></i></a>]'
 - date: 10 November, 2025
   kind: paper_award
   kind_label: Paper Award
