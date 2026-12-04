@@ -173,6 +173,14 @@
       </a>
     {% endif %}
 
+    {% comment %} Set by the hub sync from demos in the lab site's _data/research.yml. {% endcomment %}
+    {% if entry.demo %}
+      <a href="{{ entry.demo }}" target="_blank" rel="noopener" class="btn btn-demo" aria-label="Interactive demo for {{ entry.title | strip_html | escape }} on the ARIA Lab website">
+        <i class="fas fa-play-circle"></i>
+        <span class="btn-text">Demo</span>
+      </a>
+    {% endif %}
+
     {% if entry.poster %}
       {% assign poster_href = entry.poster %}
       {% unless poster_href contains '://' %}
