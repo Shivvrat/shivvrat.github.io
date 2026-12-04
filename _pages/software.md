@@ -45,7 +45,7 @@ permalink: /software/
 
 <div class="section-card" markdown="0">
 <h2>ARIA Lab Project Pages</h2>
-<p>Interactive demos, setup instructions, datasets, and code overviews for our research projects are hosted on <a href="https://aria-research-lab.github.io/projects/" target="_blank" rel="noopener noreferrer">All ARIA Lab Open-Source Projects</a>:</p>
+<p>Interactives, setup instructions, datasets, and code overviews for our research projects are hosted on <a href="https://aria-research-lab.github.io/projects/" target="_blank" rel="noopener noreferrer">All ARIA Lab Open-Source Projects</a>:</p>
 <ul>
   <li><a href="https://aria-research-lab.github.io/projects/neural-dual-bounds/" target="_blank" rel="noopener noreferrer"><strong>Neural Dual Bounds</strong></a> — Valid-by-construction JGLP warm-starts for MAP and constrained MAP inference (NeurIPS 2026 Spotlight), with interactive bound-validity and benchmark explorers.</li>
   <li><a href="https://aria-research-lab.github.io/projects/l2c/" target="_blank" rel="noopener noreferrer"><strong>Learning to Condition (L2C)</strong></a> — Scalable neural conditioning heuristics for MPE inference in high-treewidth PGMs (NeurIPS 2025).</li>
