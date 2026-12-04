@@ -7,15 +7,13 @@ main:
   - title: "About"
     url: /about
   - title: "Research"
-    dropdown:
-      - title: "Research"
-        url: /research
-      - title: "Publications"
-        url: /publications
-      - title: "Software"
-        url: /software
-      - title: "Grants"
-        url: /grants
+    url: /research
+  - title: "Publications"
+    url: /publications
+  - title: "Software"
+    url: /software
+  - title: "Grants"
+    url: /grants
   - title: "Talks"
     url: /talks
   - title: "Teaching"
