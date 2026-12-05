@@ -7,19 +7,25 @@ permalink: /service/
 
 <link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
 
-{% assign journal_service = site.data.academic_service | where_exp: "item", "item.section contains 'Journal'" %}
-{% assign conference_service = site.data.academic_service | where_exp: "item", "item.section contains 'Conference'" %}
-{% assign other_professional_service = site.data.academic_service | where_exp: "item", "item.section != 'Journal Reviewer' and item.section != 'Conference Reviewer' and item.section != 'Conference Program Committee'" %}
+{%- comment -%} Group by venue type: the section name or a conference/journal tag decides. {%- endcomment -%}
+{% assign journal_service = "" | split: "" %}
+{% assign conference_service = "" | split: "" %}
+{% assign other_professional_service = "" | split: "" %}
+{%- for item in site.data.academic_service %}
+{%- if item.section contains 'Journal' or item.tags contains 'journal' %}{% assign journal_service = journal_service | push: item %}
+{%- elsif item.section contains 'Conference' or item.section == 'Area Chair' or item.tags contains 'conference' %}{% assign conference_service = conference_service | push: item %}
+{%- else %}{% assign other_professional_service = other_professional_service | push: item %}{% endif %}
+{%- endfor %}
 {% assign student_service = site.data.organizational_responsibilities | where: "scope", "student" %}
 {% assign community_service = site.data.organizational_responsibilities | where: "scope", "community" %}
 {% assign grouped_organizational = site.data.organizational_responsibilities | where_exp: "item", "item.scope == 'department' or item.scope == 'university'" %}
 
 <div class="stat-strip" markdown="0">
 {%- if journal_service.size > 0 %}
-<a class="stat-tile" href="#professional-service"><span class="stat-value">{{ journal_service.size }}</span><span class="stat-label">Journals</span></a>
+<a class="stat-tile" href="#journal-service"><span class="stat-value">{{ journal_service.size }}</span><span class="stat-label">Journals</span></a>
 {%- endif %}
 {%- if conference_service.size > 0 %}
-<a class="stat-tile" href="#professional-service"><span class="stat-value">{{ conference_service.size }}</span><span class="stat-label">Conference roles</span></a>
+<a class="stat-tile" href="#conference-service"><span class="stat-value">{{ conference_service.size }}</span><span class="stat-label">Conference roles</span></a>
 {%- endif %}
 {%- if grouped_organizational.size > 0 %}
 <a class="stat-tile" href="#university-service"><span class="stat-value">{{ grouped_organizational.size }}</span><span class="stat-label">University committees</span></a>
@@ -33,36 +39,13 @@ permalink: /service/
 <div class="section-card" markdown="0">
 <h2 id="professional-service">Professional Service</h2>
 {% if journal_service.size > 0 or conference_service.size > 0 or other_professional_service.size > 0 %}
+{%- if conference_service.size > 0 %}
+<h3 class="record-group-title" id="conference-service">Conferences</h3>
 <div class="record-grid record-grid--masonry">
-{%- assign journal_roles = journal_service | group_by: "section" %}
-{%- for role_group in journal_roles %}
-<article class="record-card">
-<p class="record-meta"><span class="record-type">Journals</span><span class="record-sep">&mdash;</span><span class="record-date">{{ role_group.items.size }} {% if role_group.items.size == 1 %}venue{% else %}venues{% endif %}</span></p>
-<h3 class="record-title">{{ role_group.name }}</h3>
-<ul class="record-list">
-{%- for item in role_group.items %}
-<li><span>{{ item.display }}</span></li>
-{%- endfor %}
-</ul>
-</article>
-{%- endfor %}
 {%- assign conference_roles = conference_service | group_by: "section" %}
 {%- for role_group in conference_roles %}
 <article class="record-card">
-<p class="record-meta"><span class="record-type">Conferences</span><span class="record-sep">&mdash;</span><span class="record-date">{{ role_group.items.size }} {% if role_group.items.size == 1 %}venue{% else %}venues{% endif %}</span></p>
-<h3 class="record-title">{% if role_group.name == "Conference Program Committee" %}Program Committee Member{% else %}{{ role_group.name }}{% endif %}</h3>
-<ul class="record-list">
-{%- for item in role_group.items %}
-<li><span>{{ item.display }}</span></li>
-{%- endfor %}
-</ul>
-</article>
-{%- endfor %}
-{%- assign other_roles = other_professional_service | group_by: "role" %}
-{%- for role_group in other_roles %}
-<article class="record-card">
-<p class="record-meta"><span class="record-type">Additional Professional Service</span></p>
-<h3 class="record-title">{{ role_group.name }}</h3>
+<h4 class="record-title">{% if role_group.name == "Conference Program Committee" %}Program Committee Member{% else %}{{ role_group.name }}{% endif %}</h4>
 <ul class="record-list">
 {%- for item in role_group.items %}
 <li><span>{{ item.display }}</span></li>
@@ -71,6 +54,39 @@ permalink: /service/
 </article>
 {%- endfor %}
 </div>
+{%- endif %}
+{%- if journal_service.size > 0 %}
+<h3 class="record-group-title" id="journal-service">Journals</h3>
+<div class="record-grid record-grid--masonry">
+{%- assign journal_roles = journal_service | group_by: "section" %}
+{%- for role_group in journal_roles %}
+<article class="record-card">
+<h4 class="record-title">{{ role_group.name }}</h4>
+<ul class="record-list">
+{%- for item in role_group.items %}
+<li><span>{{ item.display }}</span></li>
+{%- endfor %}
+</ul>
+</article>
+{%- endfor %}
+</div>
+{%- endif %}
+{%- if other_professional_service.size > 0 %}
+<h3 class="record-group-title" id="additional-professional-service">Additional Professional Service</h3>
+<div class="record-grid record-grid--masonry">
+{%- assign other_roles = other_professional_service | group_by: "role" %}
+{%- for role_group in other_roles %}
+<article class="record-card">
+<h4 class="record-title">{{ role_group.name }}</h4>
+<ul class="record-list">
+{%- for item in role_group.items %}
+<li><span>{{ item.display }}</span></li>
+{%- endfor %}
+</ul>
+</article>
+{%- endfor %}
+</div>
+{%- endif %}
 {% else %}
 <p><em>Professional service information coming soon.</em></p>
 {% endif %}
