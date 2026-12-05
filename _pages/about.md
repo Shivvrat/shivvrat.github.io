@@ -16,6 +16,29 @@ description: "Biography, research honors, professional recognition, and educatio
 {% endif %}
 </div>
 
+{% if pi_profile.number_educ >= 1 %}
+<div class="section-card" markdown="0">
+<h2>Education</h2>
+<ol class="edu-timeline">
+{%- for i in (1..pi_profile.number_educ) %}
+{%- assign education_key = "education" | append: i %}
+{%- assign degree_key = education_key | append: "degree" %}
+{%- assign institution_key = education_key | append: "institution" %}
+{%- assign degree = pi_profile[degree_key] | strip %}
+<li class="edu-step">
+<span class="edu-dot" aria-hidden="true"></span>
+{%- if degree != "" %}
+<span class="edu-degree">{{ degree }}</span>
+<span class="edu-institution">{{ pi_profile[institution_key] }}</span>
+{%- else %}
+<span class="edu-degree">{{ pi_profile[education_key] | replace: "-", "&#8211;" }}</span>
+{%- endif %}
+</li>
+{%- endfor %}
+</ol>
+</div>
+{% endif %}
+
 <div class="section-card awards-section" markdown="0">
 <h2>Awards &amp; Honors</h2>
 {% assign research_awards = site.data.awards | where: "group", "research" %}

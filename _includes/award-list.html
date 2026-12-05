@@ -1,29 +1,27 @@
-{% assign awards = include.awards %}
-{% if awards.size > 0 %}
+{%- assign awards = include.awards -%}
+{%- if awards.size > 0 -%}
 <div class="awards-group" markdown="0">
-<h3>{{ include.heading }}</h3>
-<ul class="awards-list">
-{% for award in awards %}
-{% assign award_url = award.url | strip %}
-{% assign certificate_url = award.certificate | strip %}
-{% assign award_context = award.context | default: award.event | strip %}
-<li class="award-item">
-<div class="award-header-row">
-<span class="award-title">
-<span class="award-icon">{% if award.group == "research" %}🏅{% elsif award.group == "professional" %}🌟{% else %}🎓{% endif %}</span>
-{% if award_url != "" %}<a href="{{ award_url }}" target="_blank" rel="noopener">{{ award.title }}</a>{% else %}{{ award.title }}{% endif %}
-</span>
-{% if award.year and award.year != "" %}<span class="award-year-pill">{{ award.year }}</span>{% endif %}
+<h3 class="record-group-title">{{ include.heading }}<span class="record-group-count">{{ awards.size }}</span></h3>
+<div class="record-grid">
+{%- for award in awards %}
+{%- assign award_url = award.url | strip %}
+{%- assign certificate_url = award.certificate | strip %}
+{%- assign award_context = award.context | default: award.event | strip %}
+{%- if award.group == "research" %}{% assign award_icon = "fa-medal" %}{% elsif award.group == "professional" %}{% assign award_icon = "fa-star" %}{% else %}{% assign award_icon = "fa-graduation-cap" %}{% endif %}
+<article class="record-card record-card--award">
+<p class="record-meta"><span class="record-type award-meta-icon"><i class="fas {{ award_icon }}" aria-hidden="true"></i></span>{% if award.year and award.year != "" %}<span class="record-date">{{ award.year }}</span>{% endif %}</p>
+<h4 class="record-title">{% if award_url != "" %}<a href="{{ award_url }}" target="_blank" rel="noopener">{{ award.title }}</a>{% else %}{{ award.title }}{% endif %}</h4>
+{%- if award.awarding_body and award.awarding_body != "" %}
+<p class="record-sub">{{ award.awarding_body }}</p>
+{%- endif %}
+{%- if award_context != "" %}
+<p class="record-text">{{ award_context }}</p>
+{%- endif %}
+{%- if certificate_url != "" %}
+<div class="record-actions"><a class="award-badge" href="{{ certificate_url | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-certificate award-icon" aria-hidden="true"></i>View Certificate</a></div>
+{%- endif %}
+</article>
+{%- endfor %}
 </div>
-{% if award.awarding_body and award.awarding_body != "" %}<p class="award-body">{{ award.awarding_body }}</p>{% endif %}
-{% if award_context != "" %}<p class="award-event"><em>{{ award_context }}</em></p>{% endif %}
-{% if certificate_url != "" %}
-<div class="award-actions">
-<a href="{{ certificate_url | relative_url }}" target="_blank" class="btn btn-certificate"><i class="fa fa-certificate" style="margin-right: 6px;"></i>View Certificate</a>
 </div>
-{% endif %}
-</li>
-{% endfor %}
-</ul>
-</div>
-{% endif %}
+{%- endif -%}

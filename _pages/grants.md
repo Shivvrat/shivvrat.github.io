@@ -11,85 +11,120 @@ description: "Sponsored research and funded projects in neurosymbolic AI, probab
 <!-- page css -->
 <span style="display:none"><link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}"></span>
 
+<div class="section-card" markdown="1">
+
 ## Overview
 
-My funded research spans neurosymbolic AI, probabilistic inference, neural optimization, and structured artificial intelligence.
+<p class="section-lede">My funded research spans neurosymbolic AI, probabilistic inference, neural optimization, and structured artificial intelligence.</p>
 
 {% include sponsor-grid.html %}
 
----
+</div>
+
+<div class="section-card" markdown="1">
 
 ## Funded Research as PI / Co-PI
 
-Research grants, sponsored research agreements, and other external support for projects where I serve in an investigator role.
+<p class="section-lede">Research grants, sponsored research agreements, and other external support for projects where I serve in an investigator role.</p>
 
 ### Industry-Sponsored Research and Gifts
 
-#### Lambda Research Grant Program
+<div class="record-grid" markdown="0">
+<article class="record-card">
+<p class="record-meta">
+<span class="record-type">Principal Investigator</span>
+<span class="record-sep">&mdash;</span>
+<span class="record-date">September 2025</span>
+<span class="status-pill">Awarded</span>
+</p>
+<h4 class="record-title">Lambda Research Grant Program</h4>
+<dl class="record-facts">
+<dt>Support</dt><dd>$1,000 in cloud computing credits</dd>
+</dl>
+</article>
+</div>
 
-* **Role:** Principal Investigator
-* **Status:** Awarded
-* **Award Date:** September 2025
-* **Support:** $1,000 in cloud computing credits
+</div>
 
----
+<div class="section-card" markdown="1">
 
 ## Prior Externally Funded Research Contributions
 
-Before joining NJIT, I contributed as a graduate researcher to several federally funded research projects at The University of Texas at Dallas. These projects supported research in neurosymbolic reasoning, probabilistic modeling, explainable AI, multimodal learning, and intelligent task guidance.
+<p class="section-lede">Before joining NJIT, I contributed as a graduate researcher to several federally funded research projects at The University of Texas at Dallas. These projects supported research in neurosymbolic reasoning, probabilistic modeling, explainable AI, multimodal learning, and intelligent task guidance.</p>
 
-### DARPA
+<div class="record-grid" markdown="0">
+<article class="record-card">
+<p class="record-meta">
+<span class="record-type">DARPA</span>
+<span class="record-sep">&mdash;</span>
+<span class="record-date">August 2021 – May 2025</span>
+</p>
+<h4 class="record-title">Perceptually-enabled Task Guidance (PTG)</h4>
+<p class="record-sub">Graduate Research Assistant · Center for Machine Learning, The University of Texas at Dallas</p>
+<p class="record-text">Develop neurosymbolic probabilistic models for structured task representation, reasoning, and real-time guidance in complex physical procedures.</p>
+<p class="record-label">Key contributions</p>
+<ul class="record-bullets">
+<li>Developed structured neurosymbolic models combining deep perception with probabilistic reasoning for multi-step task understanding.</li>
+<li>Built perception, inference, and feedback pipelines for real-time predictive task guidance.</li>
+</ul>
+</article>
+<article class="record-card">
+<p class="record-meta">
+<span class="record-type">DARPA</span>
+<span class="record-sep">&mdash;</span>
+<span class="record-date">August 2020 – August 2021</span>
+</p>
+<h4 class="record-title">Explainable Artificial Intelligence (XAI)</h4>
+<p class="record-sub">Graduate Research Assistant · Center for Machine Learning, The University of Texas at Dallas</p>
+<p class="record-text">Develop interpretable AI systems that preserve predictive performance while producing faithful and human-understandable explanations.</p>
+<p class="record-label">Contribution</p>
+<ul class="record-bullets">
+<li>Contributed to explainable learning methods designed to improve transparency while maintaining predictive performance.</li>
+</ul>
+</article>
+<article class="record-card">
+<p class="record-meta">
+<span class="record-type">DARPA</span>
+<span class="record-sep">&mdash;</span>
+<span class="record-date">August 2023 – May 2025</span>
+</p>
+<h4 class="record-title">Assured Neuro Symbolic Learning and Reasoning (ANSR)</h4>
+<p class="record-sub">Graduate Research Assistant · Center for Machine Learning, The University of Texas at Dallas</p>
+<p class="record-text">Develop secure and reliable neurosymbolic learning and reasoning methods with an emphasis on robustness, assurance, and trustworthy deployment.</p>
+<p class="record-label">Contribution</p>
+<ul class="record-bullets">
+<li>Developed hybrid learning approaches that integrate symbolic reasoning with data-driven models for reliable structured decision-making.</li>
+</ul>
+</article>
+<article class="record-card">
+<p class="record-meta">
+<span class="record-type">National Science Foundation</span>
+<span class="record-sep">&mdash;</span>
+<span class="record-date">2021 – 2025</span>
+</p>
+<h4 class="record-title">NSF IIS-1652835</h4>
+<p class="record-sub">Graduate Research Assistant · Center for Machine Learning, The University of Texas at Dallas</p>
+<p class="record-text">Advance AI and machine learning methods for probabilistic inference and interpretable modeling.</p>
+<p class="record-label">Key contributions</p>
+<ul class="record-bullets">
+<li>Developed algorithms for scalable inference in probabilistic models.</li>
+<li>Supported publications recognized through best paper, spotlight, and oral presentations at NeurIPS, AAAI, and UAI TPM.</li>
+</ul>
+</article>
+<article class="record-card">
+<p class="record-meta">
+<span class="record-type">Air Force Office of Scientific Research</span>
+<span class="record-sep">&mdash;</span>
+<span class="record-date">2023 – 2025</span>
+</p>
+<h4 class="record-title">Air Force Defense Research Sciences Program</h4>
+<p class="record-sub">Graduate Research Assistant · The University of Texas at Dallas</p>
+<p class="record-text">Develop human-aware probabilistic logic methods for learning from limited labeled multimodal data while modeling information credibility.</p>
+<p class="record-label">Contribution</p>
+<ul class="record-bullets">
+<li>Contributed to probabilistic reasoning methods for reliable multimodal learning under limited supervision.</li>
+</ul>
+</article>
+</div>
 
-#### Perceptually-enabled Task Guidance (PTG)
-
-* **Role:** Graduate Research Assistant
-* **Period:** August 2021 - May 2025
-* **Institution:** Center for Machine Learning, The University of Texas at Dallas
-* **Research Objective:** Develop neurosymbolic probabilistic models for structured task representation, reasoning, and real-time guidance in complex physical procedures.
-* **Key Contributions:**
-
-  * Developed structured neurosymbolic models combining deep perception with probabilistic reasoning for multi-step task understanding.
-  * Built perception, inference, and feedback pipelines for real-time predictive task guidance.
-
-#### Explainable Artificial Intelligence (XAI)
-
-* **Role:** Graduate Research Assistant
-* **Period:** August 2020 - August 2021
-* **Institution:** Center for Machine Learning, The University of Texas at Dallas
-* **Research Objective:** Develop interpretable AI systems that preserve predictive performance while producing faithful and human-understandable explanations.
-* **Contribution:** Contributed to explainable learning methods designed to improve transparency while maintaining predictive performance.
-
-#### Assured Neuro Symbolic Learning and Reasoning (ANSR)
-
-* **Role:** Graduate Research Assistant
-* **Period:** August 2023 - May 2025
-* **Institution:** Center for Machine Learning, The University of Texas at Dallas
-* **Research Objective:** Develop secure and reliable neurosymbolic learning and reasoning methods with an emphasis on robustness, assurance, and trustworthy deployment.
-* **Contribution:** Developed hybrid learning approaches that integrate symbolic reasoning with data-driven models for reliable structured decision-making.
-
----
-
-### National Science Foundation
-
-#### NSF IIS-1652835
-
-* **Role:** Graduate Research Assistant
-* **Period:** 2021 - 2025
-* **Institution:** Center for Machine Learning, The University of Texas at Dallas
-* **Research Objective:** Advance AI and machine learning methods for probabilistic inference and interpretable modeling.
-* **Key Contributions:**
-
-  * Developed algorithms for scalable inference in probabilistic models.
-  * Supported publications recognized through best paper, spotlight, and oral presentations at NeurIPS, AAAI, and UAI TPM.
-
----
-
-### Air Force Office of Scientific Research
-
-#### Air Force Defense Research Sciences Program
-
-* **Role:** Graduate Research Assistant
-* **Period:** 2023 - 2025
-* **Institution:** The University of Texas at Dallas
-* **Research Objective:** Develop human-aware probabilistic logic methods for learning from limited labeled multimodal data while modeling information credibility.
-* **Contribution:** Contributed to probabilistic reasoning methods for reliable multimodal learning under limited supervision.
+</div>

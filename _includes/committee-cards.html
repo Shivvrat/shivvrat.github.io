@@ -1,0 +1,16 @@
+{%- comment -%}
+  Committee service cards for /advising/.
+  Params: items (list), label (meta label), when ("date", "year", or blank).
+{%- endcomment -%}
+<div class="record-grid" markdown="0">
+{%- for student in include.items %}
+<article class="record-card">
+<p class="record-meta"><span class="record-type">{{ include.label }}</span>{% if student.university and student.university != "" %}<span class="record-sep">&mdash;</span><span class="record-date">{{ student.university }}</span>{% endif %}{% if include.when == "date" and student.date and student.date != "" %}<span class="record-pill">{{ student.date | date: "%b %Y" }}</span>{% elsif include.when == "year" and student.graduation_year %}<span class="record-pill">{{ student.graduation_year }}</span>{% endif %}</p>
+<h4 class="record-title">{{ student.title }}</h4>
+<dl class="record-facts">
+<dt>Student</dt><dd>{% if student.website %}<a href="{{ student.website }}" target="_blank" rel="noopener">{{ student.name }}</a>{% else %}{{ student.name }}{% endif %}</dd>
+{%- if student.advisor and student.advisor != "" %}<dt>Advisor</dt><dd>{{ student.advisor }}</dd>{% endif %}
+</dl>
+</article>
+{%- endfor %}
+</div>

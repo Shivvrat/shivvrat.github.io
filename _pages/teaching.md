@@ -10,7 +10,7 @@ permalink: /teaching/
 
 <div class="academic-records" markdown="1">
 
-<p class="records-intro">Courses, teaching experience, and teaching certificates.</p>
+<p class="page-lede">Courses, teaching experience, and teaching certificates.</p>
 
 {% comment %}
   Current-semester card: offerings whose class dates (from arya-academic-data via
@@ -27,96 +27,77 @@ permalink: /teaching/
 {% endif %}
 {% endfor %}
 {% if current_courses.size > 0 %}
-<div class="section-card">
-
-## This Semester
-
-{% for course in current_courses %}
-<div class="subsection-card">
-
-### {% if course.page_url != "" %}<a href="{{ course.page_url | relative_url }}">{{ course.course }}{% if course.section != "" %}.{{ course.section }}{% endif %}: {{ course.title }}</a>{% else %}{{ course.course }}{% if course.section != "" %}.{{ course.section }}{% endif %}: {{ course.title }}{% endif %}
-
-<ul class="current-course">
-  <li><strong>Term:</strong> {{ course.term }}</li>
-  {% if course.meeting != "" %}<li><strong>Meets:</strong> {{ course.meeting }}{% if course.room != "" %} · {{ course.room }}{% endif %}</li>{% endif %}
-  {% if course.office_hours != "" %}<li><strong>Office hours:</strong> {{ course.office_hours }}</li>{% endif %}
-  {% if course.teaching_assistants.size > 0 %}<li><strong>Teaching assistant{% if course.teaching_assistants.size > 1 %}s{% endif %}:</strong> {% for ta in course.teaching_assistants %}{{ ta.name }}{% unless forloop.last %}; {% endunless %}{% endfor %}</li>{% endif %}
-  {% if course.syllabus_url != "" %}<li><a href="{{ course.syllabus_url | relative_url }}" target="_blank" rel="noopener">Syllabus (PDF)</a></li>{% endif %}
-</ul>
-
+<div class="section-card" markdown="0">
+<h2 id="this-semester">This Semester</h2>
+<div class="record-grid">
+{%- for course in current_courses %}
+{%- capture course_label %}{{ course.course }}{% if course.section != "" %}.{{ course.section }}{% endif %}: {{ course.title }}{% endcapture %}
+<article class="record-card record-card--current">
+<p class="record-meta"><span class="record-type">{{ course.term }}</span>{% if course.level %}<span class="record-sep">&mdash;</span><span class="record-date">{{ course.level }}</span>{% endif %}<span class="status-pill">Now teaching</span></p>
+<h3 class="record-title">{% if course.page_url != "" %}<a href="{{ course.page_url | relative_url }}">{{ course_label }}</a>{% else %}{{ course_label }}{% endif %}</h3>
+<dl class="record-facts">
+{%- if course.meeting != "" %}<dt>Meets</dt><dd>{{ course.meeting }}{% if course.room != "" %} &middot; {{ course.room }}{% endif %}</dd>{% endif %}
+{%- if course.office_hours != "" %}<dt>Office hours</dt><dd>{{ course.office_hours }}</dd>{% endif %}
+{%- if course.teaching_assistants.size > 0 %}<dt>Teaching assistant{% if course.teaching_assistants.size > 1 %}s{% endif %}</dt><dd>{% for ta in course.teaching_assistants %}{{ ta.name }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>{% endif %}
+</dl>
+<div class="record-actions">
+{%- if course.page_url != "" %}<a class="project-resource-btn" href="{{ course.page_url | relative_url }}"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Course page</a>{% endif %}
+{%- if course.syllabus_url != "" %}<a class="project-resource-btn" href="{{ course.syllabus_url | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>Syllabus (PDF)</a>{% endif %}
 </div>
-{% endfor %}
-
+</article>
+{%- endfor %}
+</div>
 </div>
 {% endif %}
 
-<div class="section-card">
-
-## Academic Teaching Experience
-
-{% assign teaching_by_institution = site.data.academic_teaching | group_by: "institution" %}
-{% for institution_group in teaching_by_institution %}
-{% assign teaching_by_role = institution_group.items | group_by: "role" %}
-{% for role_group in teaching_by_role %}
-<div class="subsection-card">
-
-### {{ institution_group.name }}
-
-{% if role_group.name %}<p class="records-role">{{ role_group.name }}</p>{% endif %}
-
-<div class="table-responsive" tabindex="0" role="region" aria-label="Teaching records">
-<table class="teaching-table">
-  <thead>
-    <tr>
-      <th scope="col">Year/Term</th>
-      <th scope="col">Course No.</th>
-      <th scope="col">Course</th>
-      <th scope="col">Level</th>
-      <th scope="col">Department</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for course in role_group.items %}
-    {% assign course_url = course.url | strip %}
-    {% assign course_number = course.course | strip %}
-    <tr>
-      <td>{{ course.term }}</td>
-      <td>{% if course_url != "" and course_number != "" %}<a href="{{ course_url | relative_url }}">{{ course_number }}</a>{% else %}{{ course_number }}{% endif %}</td>
-      <td>{{ course.title }}</td>
-      <td>{{ course.level }}</td>
-      <td>{{ course.department }}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+<div class="section-card" markdown="0">
+<h2 id="teaching-experience">Academic Teaching Experience</h2>
+{%- assign teaching_by_institution = site.data.academic_teaching | group_by: "institution" %}
+{%- for institution_group in teaching_by_institution %}
+{%- assign teaching_by_role = institution_group.items | group_by: "role" %}
+{%- for role_group in teaching_by_role %}
+<h3 class="record-group-title">{{ institution_group.name }}<span class="record-group-count">{{ role_group.name }}</span></h3>
+<div class="record-grid">
+{%- for course in role_group.items %}
+{%- assign course_url = course.url | strip %}
+{%- assign course_number = course.course | strip %}
+<article class="record-card">
+<p class="record-meta"><span class="record-type">{{ course.term | replace: " - ", " &ndash; " }}</span>{% if course.level and course.level != "" %}<span class="record-sep">&mdash;</span><span class="record-date">{{ course.level }}</span>{% endif %}</p>
+<h4 class="record-title">{% if course_number != "" %}{% if course_url != "" %}<a href="{{ course_url | relative_url }}">{{ course_number }}</a>{% else %}{{ course_number }}{% endif %} &middot; {% endif %}{{ course.title }}</h4>
+{%- if course.department and course.department != "" %}
+<p class="record-sub">{{ course.department }}</p>
+{%- endif %}
+</article>
+{%- endfor %}
 </div>
+{%- endfor %}
+{%- endfor %}
 
-</div>
-{% endfor %}
-{% endfor %}
-
-{% if site.data.academic_teaching.size == 0 %}
+{%- if site.data.academic_teaching.size == 0 %}
 <p><em>Teaching information coming soon.</em></p>
-{% endif %}
+{%- endif %}
+</div>
 
 {% assign teaching_certificates = site.data.certifications | where: "teaching_section", true %}
 {% if teaching_certificates.size > 0 %}
-<div class="subsection-card">
-
-### Certificates
-
-{% for certificate in teaching_certificates %}
-<div class="certificate-entry">
-  <span><strong>{{ certificate.title }}</strong>{% if certificate.provider %} — {{ certificate.provider }}{% endif %}</span>
-  {% if certificate.url %}<a class="btn btn-primary btn-sm" href="{{ certificate.url | relative_url }}" target="_blank" rel="noopener">View Certificate</a>{% endif %}
+<div class="section-card" markdown="0">
+<h2 id="teaching-certificates">Certificates</h2>
+<div class="record-grid">
+{%- for certificate in teaching_certificates %}
+<article class="record-card record-card--award">
+<p class="record-meta"><span class="record-type award-meta-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span>{% if certificate.year %}<span class="record-date">{{ certificate.year }}</span>{% endif %}</p>
+<h4 class="record-title">{{ certificate.title }}</h4>
+{%- if certificate.provider %}
+<p class="record-sub">{{ certificate.provider }}</p>
+{%- endif %}
+{%- if certificate.url %}
+<div class="record-actions"><a class="award-badge" href="{{ certificate.url | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-certificate award-icon" aria-hidden="true"></i>View Certificate</a></div>
+{%- endif %}
+</article>
+{%- endfor %}
 </div>
-{% endfor %}
-
-<p><a href="{{ '/certifications/' | relative_url }}">All certifications and professional development &rarr;</a></p>
-
+<p class="records-more"><a href="{{ '/certifications/' | relative_url }}">All certifications and professional development &rarr;</a></p>
 </div>
 {% endif %}
-
-</div>
 
 </div>
