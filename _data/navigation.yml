@@ -22,7 +22,7 @@ main:
     url: /service
   - title: "Students"
     dropdown:
-      - title: "Hiring"
+      - title: "Join the Lab"
         url: /hiring/
       - title: "Advising"
         url: /advising
