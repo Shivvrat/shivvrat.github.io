@@ -18,6 +18,31 @@
   scroll-margin-top: 2rem;
 }
 
+.academic-records h3.record-group-title {
+  scroll-margin-top: 2rem;
+}
+
+.academic-records h4.record-subgroup-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  scroll-margin-top: 2rem;
+}
+
+.academic-records h3.record-group-title + h4.record-subgroup-title {
+  margin-top: 0.45rem;
+}
+
+.academic-records .committee-group-divider {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-light);
+}
+
 @media (max-width: 640px) {
   .academic-records .section-card {
     padding: 1rem;

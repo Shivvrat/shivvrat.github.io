@@ -42,7 +42,8 @@ dissertation_committee:
   advisor: Dr. Zhi Wei and Dr. Bharat Biswal
   research: 'Deep Learning-Based Gaze Decoding from Functional MRI: Generalizability
     and Temporal Dynamics'
-  status: current
+  committee_type: dissertation_defense
+  status: completed
   date: '2026-12-16'
 - name: Hanzhang Fang
   title: Generative Spatial Deconvolution via Disentangled Latent Factors and Domain-Adaptive
@@ -51,6 +52,7 @@ dissertation_committee:
   advisor: Dr. Zhi Wei
   research: Generative Spatial Deconvolution via Disentangled Latent Factors and Domain-Adaptive
     Decoder Transfer
+  committee_type: dissertation_proposal
   status: current
   date: '2026-01-08'
 - name: Yeqing Chen
@@ -60,6 +62,7 @@ dissertation_committee:
   advisor: Dr. Zhi Wei
   research: Cell-Cell Communication-aware Variational Autoencoder with Dynamic Graph
     Laplacian Constraints
+  committee_type: dissertation_proposal
   status: current
   date: '2025-12-12'
 - name: Yuanjie Zou
@@ -67,6 +70,7 @@ dissertation_committee:
   university: NJIT
   advisor: Dr. Zhi Wei
   research: Towards Better Representations in Single-Cell Foundation Models
+  committee_type: dissertation_proposal
   status: current
   date: '2026-08-31'
 qualifying_exam_committee:
@@ -77,6 +81,7 @@ qualifying_exam_committee:
   advisor: Dr. Margarita Vinnikov
   research: 'Spatially-Indexed Persistent Memory: A 3D-Indexed Latent Memory Module
     for Unsupervised Egocentric World Models'
+  committee_type: qualifying_exam
   status: completed
   date: '2026-05-15'
 - name: Shameen Shrestha
@@ -84,6 +89,7 @@ qualifying_exam_committee:
   university: NJIT
   advisor: Dr. Kieran Murphy
   research: The Attribution Jacobian for decomposition of evidence in an image
+  committee_type: qualifying_exam
   status: completed
   date: '2026-08-21'
 - name: Xiaoliang Wu
@@ -93,6 +99,7 @@ qualifying_exam_committee:
   advisor: Dr. Jing Li
   research: Evaluating Reasoning-Intensive Retrieval through Information-Seeking and
     Causal Attribution in Stock Price Dynamics
+  committee_type: qualifying_exam
   status: completed
   date: '2026-03-12'
 - name: Xun Song
@@ -102,6 +109,7 @@ qualifying_exam_committee:
   advisor: Dr. Zhi Wei
   research: 'MarkAug: Out-of-Distribution Detection in Single-Cell Annotation via
     Marker-Gene Augmentation'
+  committee_type: qualifying_exam
   status: completed
   date: '2026-06-15'
 thesis_committee:
@@ -110,12 +118,14 @@ thesis_committee:
   university: NJIT
   advisor: Dr. Ioannis Koutis
   research: Edge Co-occurrence Regularization for Node Classification
-  status: current
+  committee_type: ms_thesis_defense
+  status: completed
   date: '2026-04-30'
 - name: Sabdha Ambati
   title: Benchmarking AI Understanding of Adolescent Digital Language
   university: NJIT
   advisor: Dr. Guiling Wang
   research: Benchmarking AI Understanding of Adolescent Digital Language
-  status: current
+  committee_type: ms_thesis_defense
+  status: completed
   date: '2026-04-28'

@@ -14,12 +14,13 @@ description: "Student research mentoring, master's and undergraduate project adv
 <p class="page-lede">Student research mentoring and dissertation, qualifying examination, and thesis committee service.</p>
 
 {% assign adv = site.data.advising %}
+{% assign doctoral_committee_count = adv.dissertation_committee.size | plus: adv.qualifying_exam_committee.size %}
+{% assign ms_committee_count = adv.thesis_committee.size %}
 <nav class="chip-nav" aria-label="Advising sections" markdown="0">
 {%- if adv.current_advisees.size > 0 %}<a href="#student-research-mentoring">Student Research Mentoring <span class="chip-count">{{ adv.current_advisees.size }}</span></a>{% endif %}
 {%- if adv.graduated_advisees.size > 0 %}<a href="#former-advisees">Former Advisees <span class="chip-count">{{ adv.graduated_advisees.size }}</span></a>{% endif %}
-{%- if adv.dissertation_committee.size > 0 %}<a href="#dissertation-committees">Dissertation Committees <span class="chip-count">{{ adv.dissertation_committee.size }}</span></a>{% endif %}
-{%- if adv.qualifying_exam_committee.size > 0 %}<a href="#qualifying-examination-committees">Qualifying Examination Committees <span class="chip-count">{{ adv.qualifying_exam_committee.size }}</span></a>{% endif %}
-{%- if adv.thesis_committee.size > 0 %}<a href="#thesis-committees">Thesis Committees <span class="chip-count">{{ adv.thesis_committee.size }}</span></a>{% endif %}
+{%- if doctoral_committee_count > 0 %}<a href="#doctoral-committees">Doctoral Committees <span class="chip-count">{{ doctoral_committee_count }}</span></a>{% endif %}
+{%- if ms_committee_count > 0 %}<a href="#ms-committees">MS Committees <span class="chip-count">{{ ms_committee_count }}</span></a>{% endif %}
 </nav>
 
 {% assign advising_levels = "PhD|MS|BS" | split: "|" %}
@@ -73,46 +74,63 @@ description: "Student research mentoring, master's and undergraduate project adv
 </div>
 {% endif %}
 
+{% if doctoral_committee_count > 0 %}
+<div class="section-card" markdown="0">
+<h2 id="doctoral-committees">Doctoral Committees</h2>
 {% if adv.dissertation_committee.size > 0 %}
-{% assign current_diss = adv.dissertation_committee | where: "status", "current" %}
-{% assign graduated_diss = adv.dissertation_committee | where: "status", "graduated" %}
-<div class="section-card" markdown="0">
-<h2 id="dissertation-committees">Dissertation Committees</h2>
-{%- if current_diss.size > 0 %}
-<h3 class="record-group-title">Current<span class="record-group-count">{{ current_diss.size }}</span></h3>
-{% include committee-cards.html items=current_diss label="Ph.D. Dissertation" %}
+<h3 class="record-group-title" id="dissertation-committees">Dissertation Committees<span class="record-group-count">{{ adv.dissertation_committee.size }}</span></h3>
+{%- assign diss_defenses = adv.dissertation_committee | where: "committee_type", "dissertation_defense" -%}
+{%- assign diss_defenses_completed = diss_defenses | where_exp: "item", "item.status == 'completed' or item.status == 'graduated'" -%}
+{%- assign diss_defenses_current = diss_defenses | where_exp: "item", "item.status != 'completed' and item.status != 'graduated'" -%}
+{%- assign diss_proposals = adv.dissertation_committee | where: "committee_type", "dissertation_proposal" -%}
+{%- assign diss_proposals_current = diss_proposals | where_exp: "item", "item.status != 'completed' and item.status != 'graduated'" -%}
+{%- assign diss_proposals_completed = diss_proposals | where_exp: "item", "item.status == 'completed' or item.status == 'graduated'" -%}
+{%- assign diss_other = adv.dissertation_committee | where_exp: "item", "item.committee_type != 'dissertation_defense' and item.committee_type != 'dissertation_proposal'" -%}
+{%- if diss_defenses_completed.size > 0 %}
+<h4 class="record-subgroup-title" id="dissertation-defenses">Dissertation Defense &mdash; Completed<span class="record-group-count">{{ diss_defenses_completed.size }}</span></h4>
+{% include committee-cards.html items=diss_defenses_completed label="Ph.D. Dissertation Defense" when="date" heading="h5" %}
 {%- endif %}
-{%- if graduated_diss.size > 0 %}
-<h3 class="record-group-title">Completed<span class="record-group-count">{{ graduated_diss.size }}</span></h3>
-{% include committee-cards.html items=graduated_diss label="Ph.D. Dissertation" when="year" %}
+{%- if diss_defenses_current.size > 0 %}
+<h4 class="record-subgroup-title">Dissertation Defense &mdash; Current<span class="record-group-count">{{ diss_defenses_current.size }}</span></h4>
+{% include committee-cards.html items=diss_defenses_current label="Ph.D. Dissertation Defense" when="date" heading="h5" %}
 {%- endif %}
-</div>
+{%- if diss_proposals_current.size > 0 %}
+<h4 class="record-subgroup-title" id="dissertation-proposals">Dissertation Proposal{% if diss_proposals_completed.size > 0 %} &mdash; Current{% endif %}<span class="record-group-count">{{ diss_proposals_current.size }}</span></h4>
+{% include committee-cards.html items=diss_proposals_current label="Ph.D. Dissertation Proposal" when="date" heading="h5" %}
+{%- endif %}
+{%- if diss_proposals_completed.size > 0 %}
+<h4 class="record-subgroup-title">Dissertation Proposal &mdash; Completed<span class="record-group-count">{{ diss_proposals_completed.size }}</span></h4>
+{% include committee-cards.html items=diss_proposals_completed label="Ph.D. Dissertation Proposal" when="date" heading="h5" %}
+{%- endif %}
+{%- if diss_other.size > 0 %}
+{% include committee-cards.html items=diss_other label="Ph.D. Dissertation" when="date" heading="h4" %}
+{%- endif %}
 {% endif %}
-
 {% if adv.qualifying_exam_committee.size > 0 %}
-<div class="section-card" markdown="0">
-<h2 id="qualifying-examination-committees">Qualifying Examination Committees</h2>
-{% include committee-cards.html items=adv.qualifying_exam_committee label="Qualifying Exam" when="date" %}
+<h3 class="record-group-title{% if adv.dissertation_committee.size > 0 %} committee-group-divider{% endif %}" id="qualifying-examination-committees">Qualifying Examination Committees<span class="record-group-count">{{ adv.qualifying_exam_committee.size }}</span></h3>
+{% include committee-cards.html items=adv.qualifying_exam_committee label="Qualifying Exam" when="date" heading="h4" %}
+{% endif %}
 </div>
 {% endif %}
 
-{% if adv.thesis_committee.size > 0 %}
-{% assign current_thesis = adv.thesis_committee | where: "status", "current" %}
-{% assign graduated_thesis = adv.thesis_committee | where: "status", "graduated" %}
+{% if ms_committee_count > 0 %}
 <div class="section-card" markdown="0">
-<h2 id="thesis-committees">Thesis Committees</h2>
+<h2 id="ms-committees">MS Committees</h2>
+<h3 class="record-group-title" id="thesis-committees">Thesis Committees<span class="record-group-count">{{ adv.thesis_committee.size }}</span></h3>
+{%- assign completed_thesis = adv.thesis_committee | where_exp: "item", "item.status == 'completed' or item.status == 'graduated'" -%}
+{%- assign current_thesis = adv.thesis_committee | where_exp: "item", "item.status != 'completed' and item.status != 'graduated'" -%}
+{%- if completed_thesis.size > 0 %}
+<h4 class="record-subgroup-title">Completed<span class="record-group-count">{{ completed_thesis.size }}</span></h4>
+{% include committee-cards.html items=completed_thesis label="M.S. Thesis Defense" when="date" heading="h5" %}
+{%- endif %}
 {%- if current_thesis.size > 0 %}
-<h3 class="record-group-title">Current<span class="record-group-count">{{ current_thesis.size }}</span></h3>
-{% include committee-cards.html items=current_thesis label="Thesis" %}
-{%- endif %}
-{%- if graduated_thesis.size > 0 %}
-<h3 class="record-group-title">Completed<span class="record-group-count">{{ graduated_thesis.size }}</span></h3>
-{% include committee-cards.html items=graduated_thesis label="Thesis" when="year" %}
+<h4 class="record-subgroup-title">Current<span class="record-group-count">{{ current_thesis.size }}</span></h4>
+{% include committee-cards.html items=current_thesis label="M.S. Thesis" when="date" heading="h5" %}
 {%- endif %}
 </div>
 {% endif %}
 
-{% if adv.current_advisees.size == 0 and adv.graduated_advisees.size == 0 and adv.dissertation_committee.size == 0 and adv.qualifying_exam_committee.size == 0 and adv.thesis_committee.size == 0 %}
+{% if adv.current_advisees.size == 0 and adv.graduated_advisees.size == 0 and doctoral_committee_count == 0 and ms_committee_count == 0 %}
 <div class="section-card">
 <p><em>Advising information coming soon.</em></p>
 </div>
