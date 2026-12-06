@@ -26,6 +26,25 @@ layout: default
         width: 95%; /* Full width on mobile */
         padding: 0 25px;
     }
+
+    /* Profile first on phones: photo, name, title, and links, then the
+       page text, then news. The sidebar wrappers step aside so their two
+       parts can be ordered around the main column. */
+    #newsid, #newsid > .sidebar-container {
+        display: contents;
+    }
+
+    #newsid .profile-section {
+        order: -1;
+        margin: 1rem auto 1.5rem;
+    }
+
+    #newsid .news-container {
+        order: 1;
+        width: 95%;
+        margin: 2rem auto 0;
+        padding: 0 25px;
+    }
 }
 </style>
 

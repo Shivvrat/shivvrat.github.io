@@ -276,7 +276,7 @@
 }
 
 .sidebar-title {
-  font-family: 'Crimson Text', 'Garamond', 'Georgia', serif;
+  font-family: Georgia, 'Times New Roman', serif;
   color: var(--primary-navy);
   font-size: 1.1rem;
   font-weight: 600;

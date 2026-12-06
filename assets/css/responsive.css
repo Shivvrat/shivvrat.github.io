@@ -503,8 +503,15 @@
   padding-inline: var(--space-4);
 }
 
-@media (min-width: 640px) { 
-  .container { 
+/* A container nested in the page's main row (home, archive) fills that row
+   instead of 92% of the viewport, which made it wider than the row and
+   scrolled the page sideways between about 990 and 1100 px. */
+#main-content > .row > .container {
+  inline-size: min(1100px, 100%);
+}
+
+@media (min-width: 640px) {
+  .container {
     padding-inline: var(--space-5); 
   } 
 }

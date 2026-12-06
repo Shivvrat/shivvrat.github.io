@@ -19,9 +19,6 @@ description: "Assistant Professor of Computer Science at NJIT and Director of th
 </div> -->
 
 
-<div class="alert" style="background-color: #FEF3E2; border: 1px solid #F5DEB3; border-radius: 12px; color: #333; padding: 4px 6px; margin-bottom: 12px;">
-📢 Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. <a href="{{ site.data.recruiting.phd_application_deadlines_url }}" target="_blank" rel="noopener">NJIT Ph.D. application deadlines</a>: {{ site.data.recruiting.phd_application_deadlines_text }}. For more details, please see the <a href="{{ site.baseurl }}/hiring" target="_blank">hiring page</a>.
-</div>
 
 ## Biography
 
@@ -91,6 +88,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 </script>
+
+<div class="alert" style="background-color: #FEF3E2; border: 1px solid #F5DEB3; border-radius: 12px; color: #333; padding: 4px 6px; margin-bottom: 12px;">
+📢 Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. <a href="{{ site.data.recruiting.phd_application_deadlines_url }}" target="_blank" rel="noopener">NJIT Ph.D. application deadlines</a>: {{ site.data.recruiting.phd_application_deadlines_text }}. For more details, please see the <a href="{{ site.baseurl }}/hiring" target="_blank">hiring page</a>.
+</div>
 
 <div class="alert" style="background-color: #FEF3E2; border: 1px solid #F5DEB3; border-radius: 12px; color: #333; padding: 4px 6px; margin-bottom: 12px;">
 For current projects and research activity, visit the <a href="https://aria-research-lab.github.io/">ARIA Lab website</a> and <a href="https://aria-research-lab.github.io/projects/">open-source project pages</a>.
