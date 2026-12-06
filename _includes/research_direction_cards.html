@@ -1,0 +1,53 @@
+{%- comment -%}
+Research direction cards for /research/. Data: `directions` in _pages/research.md front matter.
+Topic pills come from _data/publication_tags.yml entries whose research_pillar matches the card.
+Included from a Markdown page: keep markdown="0" and never indent a line by 4 or more spaces.
+{%- endcomment -%}
+<div class="ra-grid" markdown="0">
+{%- for d in page.directions %}
+{%- assign card_id = d.pillar | replace: '&', 'and' | slugify %}
+<section class="ra-card" id="{{ card_id }}" aria-labelledby="{{ card_id }}-title">
+<div class="ra-card-head">
+<span class="ra-card-icon" aria-hidden="true"><i class="{{ d.icon }}"></i></span>
+<div>
+<span class="ra-card-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+<h2 class="ra-card-title" id="{{ card_id }}-title">{{ d.pillar }}</h2>
+</div>
+</div>
+<p class="ra-question">{{ d.question }}</p>
+<p class="ra-approach">{{ d.approach }}</p>
+<div class="ra-work">
+<span class="ra-label">Key work</span>
+<ul class="ra-work-list">
+{%- for w in d.work %}
+<li><a href="{{ w.url }}" target="_blank" rel="noopener noreferrer">{{ w.name }}</a>
+{%- for a in w.awards -%}
+{%- if a[2] %} <a href="{{ a[2] }}" target="_blank" rel="noopener noreferrer" class="award-badge"><i class="{{ a[1] }} award-icon" aria-hidden="true"></i> {{ a[0] }}</a>
+{%- else %} <span class="award-badge"><i class="{{ a[1] }} award-icon" aria-hidden="true"></i> {{ a[0] }}</span>
+{%- endif -%}
+{%- endfor -%}
+</li>
+{%- endfor %}
+</ul>
+{%- if d.tools %}
+<div class="ra-tools">
+{%- for t in d.tools %}
+<a href="{{ t[1] }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="{{ t[2] }}" aria-hidden="true"></i> {{ t[0] }}</a>
+{%- endfor %}
+</div>
+{%- endif %}
+</div>
+<div class="ra-card-foot">
+<div class="ra-topics" aria-label="Publications by topic">
+{%- for pair in site.data.publication_tags -%}
+{%- if pair[1].research_pillar == d.pillar -%}
+{%- assign tag_slug = pair[0] | replace: '&', 'and' | slugify %}
+<a href="{{ '/publications/?tag=' | append: tag_slug | relative_url }}" class="pillar-tag-pill" title="Filter publications by {{ pair[0] | escape }}">{{ pair[0] }}</a>
+{%- endif -%}
+{%- endfor %}
+</div>
+<a class="ra-more" href="{{ d.lab }}" target="_blank" rel="noopener noreferrer">Details at ARIA Lab <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+</section>
+{%- endfor %}
+</div>
