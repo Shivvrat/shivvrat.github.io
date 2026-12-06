@@ -31,10 +31,12 @@ For research publications from the ARIA Research Lab, please visit the <a href="
 
 <div class="jumbotron">
   <h2 class="bib-subsection-title">Papers &amp; Preprints</h2>
+  <nav id="pub-year-nav" class="pub-year-nav" aria-label="Jump to a year" markdown="0" hidden></nav>
   {% bibliography --query !@phdthesis[year!=0] --group_by year %}
 </div>
 
 <script src="{{ '/assets/js/pub-filters.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/pub-previews.js' | relative_url }}" defer></script>
 
 
 

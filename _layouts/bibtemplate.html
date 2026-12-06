@@ -16,7 +16,27 @@
   {% endunless %}
 {% endif %}
 
-<div class="bib-entry{% if paper_award %} award-paper award-paper-highlight{% endif %}" data-venue="{{ entry.abbr | default: '' | escape }}" data-tags="{{ entry.tags | default: '' | escape }}">
+{%- comment -%}
+  Preview thumbnail: `preview` in publications.bib names a file that `sync --write` copies from
+  arya-academic-data/20-research/bibliography/previews/ to images/publication_preview/. Video previews and URLs are skipped.
+{%- endcomment -%}
+{% assign preview_src = nil %}
+{% if entry.preview and entry.preview != "" %}
+  {% assign preview_ext = entry.preview | split: '.' | last | split: '?' | first | downcase %}
+  {% assign preview_video_exts = 'mp4,webm,ogg,mov' | split: ',' %}
+  {% unless preview_video_exts contains preview_ext or entry.preview contains '://' %}
+    {% assign preview_src = entry.preview | prepend: '/images/publication_preview/' | relative_url %}
+  {% endunless %}
+{% endif %}
+{% assign entry_title_text = entry.title | strip_html | remove: '{' | remove: '}' | strip | escape %}
+
+<div class="bib-entry{% if paper_award %} award-paper award-paper-highlight{% endif %}{% if preview_src %} has-preview{% endif %}" data-venue="{{ entry.abbr | default: '' | escape }}" data-tags="{{ entry.tags | default: '' | escape }}">
+  {% if preview_src %}
+  <button type="button" class="pub-thumb" data-preview-src="{{ preview_src }}" data-preview-caption="{{ entry_title_text }}" aria-label="Enlarge figure from {{ entry_title_text }}">
+    <img src="{{ preview_src }}" alt="Figure from {{ entry_title_text }}" loading="lazy" decoding="async">
+  </button>
+  {% endif %}
+  <div class="bib-body">
   <!-- Paper Header -->
   <div class="paper-header">
     <div class="paper-title">
@@ -304,6 +324,7 @@
       <pre>{{entry.abstract}}</pre>
     </div>
   {% endif %}
+  </div>
 </div>
 
 <script>

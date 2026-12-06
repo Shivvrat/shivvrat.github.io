@@ -1390,3 +1390,199 @@ a.pub-venue-badge:hover {
 .pub-section-hidden {
   display: none !important;
 }
+/* Year jump bar on /publications/ (#pub-year-nav, filled by assets/js/pub-filters.js). Light-only. */
+.pub-year-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.25rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+  color-scheme: light;
+}
+
+.pub-year-nav[hidden] {
+  display: none;
+}
+
+.pub-year-nav-label {
+  margin-right: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+a.pub-year-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-block-size: auto;
+  min-height: auto;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--primary-navy, #003366);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.pub-year-chip:hover,
+a.pub-year-chip:focus-visible {
+  background: #f0f4ff;
+  border-color: #c7d7f8;
+  color: var(--primary-navy, #003366);
+  text-decoration: none;
+}
+
+.pub-year-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+a.pub-year-chip.is-empty {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Keep year headings clear of the sticky bar when jumped to. */
+.jumbotron h2.bibliography {
+  scroll-margin-top: 3.5rem;
+}
+
+/* Publication preview thumbnails (bibtemplate.html `has-preview`) and the enlarge dialog (assets/js/pub-previews.js). Light-only. */
+.bib-entry.has-preview {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  column-gap: 1.35rem;
+  align-items: start;
+}
+
+.bib-body {
+  min-width: 0;
+}
+
+button.pub-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-block-size: auto;
+  min-height: auto;
+  margin: 0.15rem 0 0;
+  padding: 6px;
+  overflow: hidden;
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: zoom-in;
+  color-scheme: light;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.pub-thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+button.pub-thumb:hover {
+  border-color: #c7d7f8;
+  box-shadow: 0 2px 8px rgba(0, 51, 102, 0.1);
+}
+
+button.pub-thumb:focus-visible {
+  outline: 2px solid var(--secondary-blue, #3f62d8);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .bib-entry.has-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  button.pub-thumb {
+    aspect-ratio: 16 / 9;
+    max-height: 190px;
+    margin-bottom: 0.9rem;
+  }
+}
+
+dialog.pub-preview-dialog {
+  max-width: min(92vw, 1100px);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2c3e50;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  color-scheme: light;
+}
+
+dialog.pub-preview-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.pub-preview-figure {
+  margin: 0;
+  padding: 1rem 1rem 0.85rem;
+}
+
+.pub-preview-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 6rem);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.pub-preview-figure figcaption {
+  margin-top: 0.7rem;
+  padding-right: 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-navy, #003366);
+}
+
+button.pub-preview-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  min-block-size: auto;
+  min-height: auto;
+  padding: 0;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+button.pub-preview-close:hover,
+button.pub-preview-close:focus-visible {
+  background: #f0f4ff;
+  border-color: #c7d7f8;
+}
