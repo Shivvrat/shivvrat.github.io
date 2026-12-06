@@ -7,7 +7,7 @@ permalink: /service/
 
 <link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
 
-{%- comment -%} Group by venue type: the section name or a conference/journal tag decides. {%- endcomment -%}
+{%- comment -%} Group by venue type (the section name or a conference/journal tag decides), then by role, most senior first (_includes/service-role-cards.html). {%- endcomment -%}
 {% assign journal_service = "" | split: "" %}
 {% assign conference_service = "" | split: "" %}
 {% assign other_professional_service = "" | split: "" %}
@@ -41,51 +41,15 @@ permalink: /service/
 {% if journal_service.size > 0 or conference_service.size > 0 or other_professional_service.size > 0 %}
 {%- if conference_service.size > 0 %}
 <h3 class="record-group-title" id="conference-service">Conferences</h3>
-<div class="record-grid record-grid--masonry">
-{%- assign conference_roles = conference_service | group_by: "section" %}
-{%- for role_group in conference_roles %}
-<article class="record-card">
-<h4 class="record-title">{% if role_group.name == "Conference Program Committee" %}Program Committee Member{% else %}{{ role_group.name }}{% endif %}</h4>
-<ul class="record-list">
-{%- for item in role_group.items %}
-<li><span>{{ item.display }}</span></li>
-{%- endfor %}
-</ul>
-</article>
-{%- endfor %}
-</div>
+{% include service-role-cards.html items=conference_service %}
 {%- endif %}
 {%- if journal_service.size > 0 %}
 <h3 class="record-group-title" id="journal-service">Journals</h3>
-<div class="record-grid record-grid--masonry">
-{%- assign journal_roles = journal_service | group_by: "section" %}
-{%- for role_group in journal_roles %}
-<article class="record-card">
-<h4 class="record-title">{{ role_group.name }}</h4>
-<ul class="record-list">
-{%- for item in role_group.items %}
-<li><span>{{ item.display }}</span></li>
-{%- endfor %}
-</ul>
-</article>
-{%- endfor %}
-</div>
+{% include service-role-cards.html items=journal_service %}
 {%- endif %}
 {%- if other_professional_service.size > 0 %}
 <h3 class="record-group-title" id="additional-professional-service">Additional Professional Service</h3>
-<div class="record-grid record-grid--masonry">
-{%- assign other_roles = other_professional_service | group_by: "role" %}
-{%- for role_group in other_roles %}
-<article class="record-card">
-<h4 class="record-title">{{ role_group.name }}</h4>
-<ul class="record-list">
-{%- for item in role_group.items %}
-<li><span>{{ item.display }}</span></li>
-{%- endfor %}
-</ul>
-</article>
-{%- endfor %}
-</div>
+{% include service-role-cards.html items=other_professional_service %}
 {%- endif %}
 {% else %}
 <p><em>Professional service information coming soon.</em></p>

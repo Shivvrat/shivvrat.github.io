@@ -1,0 +1,28 @@
+{%- comment -%}
+One card per service role, most senior role first. Used by _pages/service.md for the Conferences and Journals groups.
+  items:  service records from site.data.academic_service (each has `role`)
+Roles not in role_order follow in data order. Included from a Markdown page: keep markdown="0" on the caller's wrapper and
+never indent a line by 4 or more spaces.
+{%- endcomment -%}
+{%- assign role_order = "Organizer|General Chair|Program Chair|Senior Area Chair|Area Chair|Senior Program Committee|Program Committee|Reviewer" | split: "|" -%}
+{%- assign role_groups = include.items | group_by: "role" -%}
+{%- assign ordered_groups = "" | split: "" -%}
+{%- for role in role_order -%}
+{%- assign match = role_groups | where: "name", role | first -%}
+{%- if match -%}{%- assign ordered_groups = ordered_groups | push: match -%}{%- endif -%}
+{%- endfor -%}
+{%- for group in role_groups -%}
+{%- unless role_order contains group.name -%}{%- assign ordered_groups = ordered_groups | push: group -%}{%- endunless -%}
+{%- endfor -%}
+<div class="record-grid record-grid--masonry">
+{%- for role_group in ordered_groups %}
+<article class="record-card">
+<h4 class="record-title">{% if role_group.name == "Program Committee" %}Program Committee Member{% else %}{{ role_group.name }}{% endif %}</h4>
+<ul class="record-list">
+{%- for item in role_group.items %}
+<li><span>{{ item.display }}</span></li>
+{%- endfor %}
+</ul>
+</article>
+{%- endfor %}
+</div>
