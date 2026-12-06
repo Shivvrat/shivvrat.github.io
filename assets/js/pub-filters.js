@@ -145,7 +145,63 @@
       });
     });
 
+    // Year jump bar (#pub-year-nav): one chip per year heading of the grouped list, with its visible count.
+    var yearNav = document.getElementById("pub-year-nav");
+    var yearLinks = [];
+    if (yearNav) {
+      var yearSection = yearNav.closest(".jumbotron");
+      var headings = yearSection
+        ? Array.from(yearSection.querySelectorAll("h2.bibliography"))
+        : [];
+      var label = document.createElement("span");
+      label.className = "pub-year-nav-label";
+      label.textContent = "Jump to";
+      yearNav.appendChild(label);
+      headings.forEach(function (heading) {
+        var match = (heading.textContent || "").match(/\d{4}/);
+        var list = heading.nextElementSibling;
+        if (!match || !list || list.tagName !== "OL") return;
+        var year = match[0];
+        if (!heading.id) heading.id = "year-" + year;
+        var link = document.createElement("a");
+        link.className = "pub-year-chip";
+        link.href = "#" + heading.id;
+        var yearSpan = document.createElement("span");
+        yearSpan.textContent = year;
+        var countSpan = document.createElement("span");
+        countSpan.className = "pub-year-count";
+        link.appendChild(yearSpan);
+        link.appendChild(countSpan);
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (link.getAttribute("aria-disabled") === "true") return;
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          heading.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search + "#" + heading.id);
+          }
+        });
+        yearNav.appendChild(link);
+        yearLinks.push({ link: link, list: list, count: countSpan });
+      });
+      yearNav.hidden = yearLinks.length < 2;
+    }
+
+    function syncYearNav() {
+      yearLinks.forEach(function (entry) {
+        var visible = entry.list.querySelectorAll(":scope > li:not(.pub-filter-hidden)").length;
+        entry.count.textContent = String(visible);
+        entry.link.classList.toggle("is-empty", visible === 0);
+        entry.link.setAttribute("aria-disabled", visible === 0 ? "true" : "false");
+        entry.link.setAttribute(
+          "aria-label",
+          entry.link.firstChild.textContent + ": " + visible + (visible === 1 ? " paper" : " papers")
+        );
+      });
+    }
+
     function syncYearVisibility() {
+      syncYearNav();
       document.querySelectorAll(".jumbotron ol.bibliography").forEach(function (ol) {
         var listItems = Array.from(ol.querySelectorAll(":scope > li"));
         if (!listItems.length) return;
