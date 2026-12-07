@@ -1,0 +1,33 @@
+---
+---
+{%- comment -%}
+Compact publication row for the home page's Recent Papers list (R26): venue badge, title link, venue and year,
+and any award. Used through `{% bibliography --template bibtemplate_home --max 3 %}` in _pages/home.md.
+The full publication card is _layouts/bibtemplate.html.
+{%- endcomment -%}
+{%- assign paper_award = nil -%}
+{%- if entry.award and entry.award != "" -%}
+{%- assign paper_award = entry.award -%}
+{%- elsif entry.annotation and entry.annotation != "" -%}
+{%- unless entry.annotation contains "Dissertation" or entry.type == "phdthesis" -%}
+{%- assign paper_award = entry.annotation -%}
+{%- endunless -%}
+{%- endif -%}
+{%- if entry.url -%}
+{%- assign paper_link = entry.url -%}
+{%- elsif entry.doi -%}
+{%- assign paper_link = entry.doi | prepend: 'https://doi.org/' -%}
+{%- else -%}
+{%- assign paper_link = nil -%}
+{%- endif -%}
+{%- assign venue_info = nil -%}
+{%- if entry.abbr -%}{%- assign venue_info = site.data.venues[entry.abbr] -%}{%- endif -%}
+<div class="home-paper">
+{%- if entry.abbr %}
+<span class="pub-venue-badge venue-cat-{{ venue_info.category | default: 'conference' }}" title="{{ venue_info.full_name | default: entry.abbr | escape }}">{{ entry.abbr }}</span>
+{%- endif %}
+<div class="home-paper-body">
+<p class="home-paper-title">{% if paper_link %}<a href="{{ paper_link }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</p>
+<p class="home-paper-venue">{% if entry.journal %}{{ entry.journal }}{% elsif entry.booktitle %}{{ entry.booktitle }}{% elsif entry.publisher %}{{ entry.publisher }}{% endif %}, {{ entry.year }}{% if paper_award %} <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> {{ paper_award }}</span>{% endif %}</p>
+</div>
+</div>

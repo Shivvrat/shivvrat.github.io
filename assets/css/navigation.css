@@ -1,0 +1,75 @@
+/* Main menu (_includes/header.html), loaded after custom.css on every page (S16).
+   One sticky row from 1200px up; below 1200px the menu folds into the toggle button
+   (Bootstrap navbar-expand-xl). Dropdown colors and items stay in custom.css. */
+
+/* Section links land below the sticky menu instead of under it. */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* responsive.css (@layer resets) fixes body at 100% of the screen, which would stop the sticky
+   menu after one screen; this unlayered rule lets the body grow with the page. */
+body {
+  height: auto;
+  min-height: 100%;
+}
+
+nav.navbar.site-navbar {
+  position: sticky !important;
+  top: 0;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* The site-wide list-item margin would add 9px above and below every menu item. */
+.site-navbar .navbar-nav > li {
+  margin: 0;
+}
+
+@media (min-width: 1200px) {
+  .site-navbar .navbar-nav {
+    flex-wrap: nowrap;
+  }
+
+  .navbar-dark.site-navbar .navbar-nav .nav-link,
+  .site-navbar button.nav-link {
+    padding: 0.4rem 0.5rem;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+}
+
+/* Folded menu: custom.css styles dropdowns for this only up to 991.98px, so repeat it
+   up to 1199.98px, and let a long open menu scroll inside the screen. */
+@media (max-width: 1199.98px) {
+  .site-navbar .navbar-collapse {
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+
+  nav.navbar.site-navbar .dropdown-menu {
+    position: static !important;
+    float: none !important;
+    width: auto !important;
+    margin-top: 0 !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .navbar-dark.site-navbar .dropdown-item {
+    padding-left: 2rem !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  .navbar-dark.site-navbar .dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+  }
+}
+
+/* In the folded menu, dropdowns open on click only (custom.css opens them on hover from 992px). */
+@media (min-width: 992px) and (max-width: 1199.98px) and (hover: hover) {
+  nav.navbar.site-navbar .dropdown:hover > .dropdown-menu:not(.show) {
+    display: none !important;
+  }
+}

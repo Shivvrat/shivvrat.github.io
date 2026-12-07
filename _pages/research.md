@@ -4,6 +4,7 @@ description: "Research of Shivvrat Arya: neuro-symbolic reasoning and probabilis
 layout: research_lay
 permalink: /research/
 # One card per research direction, rendered by _includes/research_direction_cards.html.
+# The home page (_pages/home.md, Research Focus) also shows each direction's pillar, icon, and question.
 # Keep this page a short agenda: details, figures, demos, and full paper lists live on the ARIA Lab direction pages (`lab`).
 #   pillar:  research pillar name from _data/publication_tags.yml (drives the topic pills)
 #   work:    2-4 key works; link the ARIA Lab project page when one exists, else the publisher or arXiv page.

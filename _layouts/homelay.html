@@ -3,21 +3,13 @@ layout: default
 ---
 
 <style>
-#newsid {
-    top: 7rem;
-    height: calc(100vh - 7rem);
-    overflow-y: auto;
-}
-
+/* The profile and news column scrolls with the page: no sticky box and no
+   inner scrollbar, so news sits right below the profile (S11). */
 @media (max-width: 768px) {
     #newsid {
-        position: relative !important; /* Override sticky positioning */
-        top: 0;
-        height: auto; /* Allow natural height */
         margin-top: 2rem;
-        overflow-y: visible;
     }
-    
+
     .row {
         flex-direction: column;
     }
@@ -54,7 +46,7 @@ layout: default
       {% include page-title.html hidden=true %}
       {{ content }}
     </div>
-    <div id="newsid" class="col-sm-4 col-xs-12 position-sticky">
+    <div id="newsid" class="col-sm-4 col-xs-12">
       {% include sidebar.html %}
     </div>
   </div>

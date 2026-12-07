@@ -9,6 +9,10 @@ description: "Assistant Professor of Computer Science at NJIT and Director of th
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+
+<p class="home-lead" markdown="0">Structured, interpretable, and efficient AI that integrates learning, reasoning, and optimization.</p>
 
 <!-- <div class="alert alert-info">
 🎓 I am currently on the academic job market! 
@@ -89,54 +93,75 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<div class="alert" style="background-color: #FEF3E2; border: 1px solid #F5DEB3; border-radius: 12px; color: #333; padding: 4px 6px; margin-bottom: 12px;">
-📢 Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. <a href="{{ site.data.recruiting.phd_application_deadlines_url }}" target="_blank" rel="noopener">NJIT Ph.D. application deadlines</a>: {{ site.data.recruiting.phd_application_deadlines_text }}. For more details, please see the <a href="{{ site.baseurl }}/hiring" target="_blank">Join the Lab page</a>.
-</div>
-
-<div class="alert" style="background-color: #FEF3E2; border: 1px solid #F5DEB3; border-radius: 12px; color: #333; padding: 4px 6px; margin-bottom: 12px;">
-For current projects and research activity, visit the <a href="https://aria-research-lab.github.io/">ARIA Lab website</a> and <a href="https://aria-research-lab.github.io/projects/">open-source project pages</a>.
-</div>
----
+<div class="note-callout home-recruiting" markdown="0"><span class="note-callout-title">Recruiting</span>Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. <a href="{{ site.data.recruiting.phd_application_deadlines_url }}" target="_blank" rel="noopener">NJIT Ph.D. application deadlines</a>: {{ site.data.recruiting.phd_application_deadlines_text }}. For more details, please see the <a href="{{ site.baseurl }}/hiring/">Join the Lab page</a>.</div>
 
 ## Research Focus  
 
-<ul class="research-focus-list">
-<li><a href="{{ '/research/#neuro-symbolic-reasoning-and-probabilistic-inference' | relative_url }}">Neuro-Symbolic and Probabilistic Reasoning:</a> Integrating deep learning with probabilistic graphical models, circuits, and classical solvers to enable scalable, real-time inference under uncertainty and constraints.</li>
-<li><a href="{{ '/research/#neural-combinatorial-optimization' | relative_url }}">Neural Combinatorial Optimization:</a> Developing deep reinforcement learning and graph representation learning methods to learn adaptive, structure-aware decision policies for complex combinatorial and network optimization problems.</li>
-<li><a href="{{ '/research/#structured-and-multimodal-intelligence' | relative_url }}">Structured and Multimodal Intelligence:</a> Bridging high-dimensional perception with procedural workflows, temporal reasoning, and human-in-the-loop guidance for procedural video understanding and trustworthy multimodal systems.</li>
-<li><a href="{{ '/research/#ai-for-scientific-discovery' | relative_url }}">AI for Scientific Discovery:</a> Incorporating domain priors, biological networks, and mechanistic constraints into deep generative models for structured scientific discovery, with an emphasis on single-cell genomics and computational biology.</li>
-</ul>
+{%- assign research_page = site.pages | where: "permalink", "/research/" | first %}
+<div class="home-focus-grid" markdown="0">
+{%- for d in research_page.directions %}
+{%- assign card_id = d.pillar | replace: '&', 'and' | slugify %}
+<a class="home-focus-card" href="{{ '/research/' | relative_url }}#{{ card_id }}">
+<span class="home-focus-icon" aria-hidden="true"><i class="{{ d.icon }}"></i></span>
+<span class="home-focus-title">{{ d.pillar }}</span>
+<span class="home-focus-question">{{ d.question }}</span>
+</a>
+{%- endfor %}
+</div>
 
----
+## Recent Papers
+
+<div class="home-recent-papers" markdown="0">
+{% bibliography --template bibtemplate_home --max 3 --query !@phdthesis[year!=0] %}
+<p class="home-more-link"><a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">&rarr;</span></a></p>
+</div>
 
 ## Selected Projects & Highlights
 
-- **Real-Time Neural Inference Engine — NeuPI**<br>
-  An open-source PyTorch library for self-supervised neural probabilistic inference, combining single-pass neural approximators and test-time optimization to accelerate inference from minutes to microseconds.<br>
-  **Publications:** [ITSELF (NeurIPS 2024)](https://proceedings.neurips.cc/paper_files/paper/2024/file/3ae2d3297891cad0c56dd12d60ff7dde-Paper-Conference.pdf) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 2%)</span> <a href="https://shivvrat.github.io/certificates/tpm_certificate.jpg" target="_blank" rel="noopener noreferrer" class="award-badge"><i class="fa-solid fa-trophy award-icon" aria-hidden="true"></i> Best Paper Award (UAI TPM 2024)</a>, [SSMP (AAAI 2024)](https://ojs.aaai.org/index.php/AAAI/article/view/28966) <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> Oral (Top 3%)</span>, [SS-CMPE (AISTATS 2024)](https://proceedings.mlr.press/v238/arya24b.html), [SINE (AISTATS 2025)](https://proceedings.mlr.press/v258/arya25a.html)
-  <span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/neupi/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/Shivvrat/NeuPI" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a><a href="https://neupi.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-book" aria-hidden="true"></i> Documentation</a></span>
+<p class="home-section-note" markdown="0">More projects and current research activity are on the <a href="https://aria-research-lab.github.io/">ARIA Lab website</a> and its <a href="https://aria-research-lab.github.io/projects/">open-source project pages</a>.</p>
 
-- **Neural-Augmented Classical Solvers**<br>
-  Integrating learned heuristics, valid-by-construction dual bounds, and search policies into classical probabilistic inference algorithms to accelerate convergence and reduce search complexity.<br>
-  **Publications:** [Learning to Bound / L2B (AAAI 2027)](https://arxiv.org/abs/2610.39305), [Neural Dual Bounds (NeurIPS 2026)](https://openreview.net/forum?id=fdwZvjybdN) <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 1%)</span>, [Learning to Condition / L2C (NeurIPS 2025)](https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf)
-  <span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/neural-dual-bounds/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project (Neural Dual Bounds)</a><a href="https://aria-research-lab.github.io/projects/l2c/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project (L2C)</a><a href="https://github.com/brijml/L2C" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code (L2C)</a></span>
-  <br>**Ongoing work:** [BEACON (arXiv 2026)](https://arxiv.org/abs/2602.01475), a neural method that guides local search when many MPE queries are answered on the same graphical model.
-
-- **Deep RL for Network Diffusion & Optimization**<br>
-  Reinforcement learning policies that amortize combinatorial search over complex networks for influence and fixation maximization—achieving multiple orders of magnitude faster inference than simulation-based methods.<br>
-  **Publications:** [RELINK (CIKM 2025)](https://dl.acm.org/doi/10.1145/3746252.3761006) <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> Oral</span>, [LEAP (CIKM 2026)](https://doi.org/10.1145/3799682.3840796)
-
-- **Procedural Activity Understanding & Task Guidance — CaptainCook4D**<br>
-  A 94.5-hour egocentric 4D dataset and benchmark for procedural activity understanding, error recognition, and procedure learning, complementing broader work on explainable activity recognition, AR task guidance, and vision-language models.<br>
-  **Publications:** [CaptainCook4D (NeurIPS 2024 Datasets & Benchmarks)](https://doi.org/10.52202/079017-4307), [Predictive Task Guidance (IEEE VR Workshops 2024)](https://doi.org/10.1109/VRW62533.2024.00283), [Explainable Activity Recognition (ACM TiiS 2023)](https://doi.org/10.1145/3626961), [Human-in-the-Loop Feedback (ACM TiiS 2026)](https://doi.org/10.1145/3816700)
-  <span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Lab Page</a><a href="https://captaincook4d.github.io/captain-cook/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
-
-- **Communication-Aware Single-Cell Genomics**<br>
-  A knowledge-guided variational autoencoder (CoLa-VAE) incorporating cell-cell communication networks to improve single-cell gene expression denoising, communication analysis, and spatial transcriptomic deconvolution.<br>
-  **Preprint:** [CoLa-VAE (bioRxiv 2026)](https://doi.org/10.64898/2026.03.28.715052)
-  <span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/cola-vae/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/Yeqing95/CoLa-VAE" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
-
----
+<div class="home-project-list" markdown="0">
+<article class="record-card home-project">
+<div class="home-project-body">
+<h3 class="home-project-title">Real-Time Neural Inference Engine — NeuPI</h3>
+<p class="home-project-text">An open-source PyTorch library for self-supervised neural probabilistic inference, combining single-pass neural approximators and test-time optimization to accelerate inference from minutes to microseconds.</p>
+<p class="home-project-papers"><span class="home-project-label">Publications</span> <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3ae2d3297891cad0c56dd12d60ff7dde-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">ITSELF (NeurIPS 2024)</a> <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 2%)</span> <a href="https://shivvrat.github.io/certificates/tpm_certificate.jpg" target="_blank" rel="noopener noreferrer" class="award-badge"><i class="fa-solid fa-trophy award-icon" aria-hidden="true"></i> Best Paper Award (UAI TPM 2024)</a>, <a href="https://ojs.aaai.org/index.php/AAAI/article/view/28966" target="_blank" rel="noopener noreferrer">SSMP (AAAI 2024)</a> <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> Oral (Top 3%)</span>, <a href="https://proceedings.mlr.press/v238/arya24b.html" target="_blank" rel="noopener noreferrer">SS-CMPE (AISTATS 2024)</a>, <a href="https://proceedings.mlr.press/v258/arya25a.html" target="_blank" rel="noopener noreferrer">SINE (AISTATS 2025)</a></p>
+<span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/neupi/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/Shivvrat/NeuPI" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a><a href="https://neupi.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-book" aria-hidden="true"></i> Documentation</a></span>
+</div>
+</article>
+<article class="record-card home-project">
+<div class="home-project-body">
+<h3 class="home-project-title">Neural-Augmented Classical Solvers</h3>
+<p class="home-project-text">Integrating learned heuristics, valid-by-construction dual bounds, and search policies into classical probabilistic inference algorithms to accelerate convergence and reduce search complexity.</p>
+<p class="home-project-papers"><span class="home-project-label">Publications</span> <a href="https://arxiv.org/abs/2610.39305" target="_blank" rel="noopener noreferrer">Learning to Bound / L2B (AAAI 2027)</a>, <a href="https://openreview.net/forum?id=fdwZvjybdN" target="_blank" rel="noopener noreferrer">Neural Dual Bounds (NeurIPS 2026)</a> <span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> Spotlight (Top 1%)</span>, <a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/af80ce1011eb35fe1023c320158c2ad9-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">Learning to Condition / L2C (NeurIPS 2025)</a></p>
+<p class="home-project-papers"><span class="home-project-label">Ongoing work</span> <a href="https://arxiv.org/abs/2602.01475" target="_blank" rel="noopener noreferrer">BEACON (arXiv 2026)</a>, a neural method that guides local search when many MPE queries are answered on the same graphical model.</p>
+<span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/neural-dual-bounds/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project (Neural Dual Bounds)</a><a href="https://aria-research-lab.github.io/projects/l2c/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project (L2C)</a><a href="https://github.com/brijml/L2C" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code (L2C)</a></span>
+</div>
+</article>
+<article class="record-card home-project">
+<div class="home-project-body">
+<h3 class="home-project-title">Deep RL for Network Diffusion & Optimization</h3>
+<p class="home-project-text">Reinforcement learning policies that amortize combinatorial search over complex networks for influence and fixation maximization—achieving multiple orders of magnitude faster inference than simulation-based methods.</p>
+<p class="home-project-papers"><span class="home-project-label">Publications</span> <a href="https://dl.acm.org/doi/10.1145/3746252.3761006" target="_blank" rel="noopener noreferrer">RELINK (CIKM 2025)</a> <span class="award-badge"><i class="fa-solid fa-bullhorn award-icon" aria-hidden="true"></i> Oral</span>, <a href="https://doi.org/10.1145/3799682.3840796" target="_blank" rel="noopener noreferrer">LEAP (CIKM 2026)</a></p>
+</div>
+</article>
+<article class="record-card home-project">
+<div class="home-project-body">
+<h3 class="home-project-title">Procedural Activity Understanding & Task Guidance — CaptainCook4D</h3>
+<p class="home-project-text">A 94.5-hour egocentric 4D dataset and benchmark for procedural activity understanding, error recognition, and procedure learning, complementing broader work on explainable activity recognition, AR task guidance, and vision-language models.</p>
+<p class="home-project-papers"><span class="home-project-label">Publications</span> <a href="https://doi.org/10.52202/079017-4307" target="_blank" rel="noopener noreferrer">CaptainCook4D (NeurIPS 2024 Datasets & Benchmarks)</a>, <a href="https://doi.org/10.1109/VRW62533.2024.00283" target="_blank" rel="noopener noreferrer">Predictive Task Guidance (IEEE VR Workshops 2024)</a>, <a href="https://doi.org/10.1145/3626961" target="_blank" rel="noopener noreferrer">Explainable Activity Recognition (ACM TiiS 2023)</a>, <a href="https://doi.org/10.1145/3816700" target="_blank" rel="noopener noreferrer">Human-in-the-Loop Feedback (ACM TiiS 2026)</a></p>
+<span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Lab Page</a><a href="https://captaincook4d.github.io/captain-cook/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/CaptainCook4D/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
+</div>
+</article>
+<article class="record-card home-project">
+<div class="home-project-body">
+<h3 class="home-project-title">Communication-Aware Single-Cell Genomics</h3>
+<p class="home-project-text">A knowledge-guided variational autoencoder (CoLa-VAE) incorporating cell-cell communication networks to improve single-cell gene expression denoising, communication analysis, and spatial transcriptomic deconvolution.</p>
+<p class="home-project-papers"><span class="home-project-label">Preprint</span> <a href="https://doi.org/10.64898/2026.03.28.715052" target="_blank" rel="noopener noreferrer">CoLa-VAE (bioRxiv 2026)</a></p>
+<span class="project-resource-links"><a href="https://aria-research-lab.github.io/projects/cola-vae/" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project</a><a href="https://github.com/Yeqing95/CoLa-VAE" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a></span>
+</div>
+</article>
+</div>
 
 For earlier externally funded research contributions, including work supported through DARPA, NSF, and AFOSR projects, see [Funded Projects](/grants/).
 
