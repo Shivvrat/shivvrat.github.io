@@ -145,7 +145,7 @@
       });
     });
 
-    // Year jump bar (#pub-year-nav): one chip per year heading of the grouped list, with its visible count.
+    // Year jump bar (#pub-year-nav): one chip per year heading of the grouped list.
     var yearNav = document.getElementById("pub-year-nav");
     var yearLinks = [];
     if (yearNav) {
@@ -166,12 +166,7 @@
         var link = document.createElement("a");
         link.className = "pub-year-chip";
         link.href = "#" + heading.id;
-        var yearSpan = document.createElement("span");
-        yearSpan.textContent = year;
-        var countSpan = document.createElement("span");
-        countSpan.className = "pub-year-count";
-        link.appendChild(yearSpan);
-        link.appendChild(countSpan);
+        link.textContent = year;
         link.addEventListener("click", function (event) {
           event.preventDefault();
           if (link.getAttribute("aria-disabled") === "true") return;
@@ -182,7 +177,7 @@
           }
         });
         yearNav.appendChild(link);
-        yearLinks.push({ link: link, list: list, count: countSpan });
+        yearLinks.push({ link: link, list: list });
       });
       yearNav.hidden = yearLinks.length < 2;
     }
@@ -190,13 +185,8 @@
     function syncYearNav() {
       yearLinks.forEach(function (entry) {
         var visible = entry.list.querySelectorAll(":scope > li:not(.pub-filter-hidden)").length;
-        entry.count.textContent = String(visible);
         entry.link.classList.toggle("is-empty", visible === 0);
         entry.link.setAttribute("aria-disabled", visible === 0 ? "true" : "false");
-        entry.link.setAttribute(
-          "aria-label",
-          entry.link.firstChild.textContent + ": " + visible + (visible === 1 ? " paper" : " papers")
-        );
       });
     }
 
