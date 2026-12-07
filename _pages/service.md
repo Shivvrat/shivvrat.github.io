@@ -20,21 +20,13 @@ permalink: /service/
 {% assign community_service = site.data.organizational_responsibilities | where: "scope", "community" %}
 {% assign grouped_organizational = site.data.organizational_responsibilities | where_exp: "item", "item.scope == 'department' or item.scope == 'university'" %}
 
-<div class="stat-strip" markdown="0">
-{%- if journal_service.size > 0 %}
-<a class="stat-tile" href="#journal-service"><span class="stat-value">{{ journal_service.size }}</span><span class="stat-label">Journals</span></a>
-{%- endif %}
-{%- if conference_service.size > 0 %}
-<a class="stat-tile" href="#conference-service"><span class="stat-value">{{ conference_service.size }}</span><span class="stat-label">Conference roles</span></a>
-{%- endif %}
-{%- if grouped_organizational.size > 0 %}
-<a class="stat-tile" href="#university-service"><span class="stat-value">{{ grouped_organizational.size }}</span><span class="stat-label">University committees</span></a>
-{%- endif %}
-{%- assign leadership_count = student_service.size | plus: community_service.size %}
-{%- if leadership_count > 0 %}
-<a class="stat-tile" href="#student-leadership"><span class="stat-value">{{ leadership_count }}</span><span class="stat-label">Student leadership</span></a>
-{%- endif %}
-</div>
+<nav class="chip-nav" aria-label="Service sections" markdown="0">
+{%- if conference_service.size > 0 %}<a href="#conference-service">Conferences</a>{% endif %}
+{%- if journal_service.size > 0 %}<a href="#journal-service">Journals</a>{% endif %}
+{%- if other_professional_service.size > 0 %}<a href="#additional-professional-service">Additional Professional Service</a>{% endif %}
+{%- if grouped_organizational.size > 0 %}<a href="#university-service">University Service</a>{% endif %}
+{%- if student_service.size > 0 or community_service.size > 0 %}<a href="#student-leadership">Student Leadership</a>{% endif %}
+</nav>
 
 <div class="section-card" markdown="0">
 <h2 id="professional-service">Professional Service</h2>
@@ -70,7 +62,7 @@ permalink: /service/
 {%- assign scope_roles = scope_items | group_by: "role" %}
 {%- for role_group in scope_roles %}
 <article class="record-card">
-<p class="record-meta"><span class="record-type">{% if scope == "department" %}Department Service{% else %}University Service{% endif %}</span><span class="record-sep">&mdash;</span><span class="record-date">{{ role_group.items.size }} {% if role_group.items.size == 1 %}committee{% else %}committees{% endif %}</span></p>
+<p class="record-meta"><span class="record-type">{% if scope == "department" %}Department Service{% else %}University Service{% endif %}</span></p>
 <h3 class="record-title">{{ institution.name }}</h3>
 <p class="record-sub">{{ role_group.name }}</p>
 <ul class="record-list">

@@ -31,19 +31,32 @@ permalink: /teaching/
 <h2 id="this-semester">This Semester</h2>
 <div class="record-grid">
 {%- for course in current_courses %}
+{%- assign cur_url = course.url | default: "" | strip %}
+{%- assign cur_url_lower = cur_url | downcase %}
+{%- assign cur_page_url = course.page_url | default: "" | strip %}
+{%- assign cur_syllabus_url = course.syllabus_url | default: "" | strip %}
+{%- if cur_url != "" %}
+{%- if cur_url_lower contains ".pdf" or cur_url_lower contains "/syllabus/" %}
+{%- if cur_syllabus_url == "" %}{% assign cur_syllabus_url = cur_url %}{% endif %}
+{%- elsif cur_page_url == "" %}
+{%- assign cur_page_url = cur_url %}
+{%- endif %}
+{%- endif %}
 {%- capture course_label %}{{ course.course }}{% if course.section != "" %}.{{ course.section }}{% endif %}: {{ course.title }}{% endcapture %}
 <article class="record-card record-card--current">
 <p class="record-meta"><span class="record-type">{{ course.term }}</span>{% if course.level %}<span class="record-sep">&mdash;</span><span class="record-date">{{ course.level }}</span>{% endif %}<span class="status-pill">Now teaching</span></p>
-<h3 class="record-title">{% if course.page_url != "" %}<a href="{{ course.page_url | relative_url }}">{{ course_label }}</a>{% else %}{{ course_label }}{% endif %}</h3>
+<h3 class="record-title">{% if cur_page_url != "" %}<a href="{{ cur_page_url | relative_url }}">{{ course_label }}</a>{% elsif cur_syllabus_url != "" %}<a href="{{ cur_syllabus_url | relative_url }}" target="_blank" rel="noopener">{{ course_label }}</a>{% else %}{{ course_label }}{% endif %}</h3>
 <dl class="record-facts">
 {%- if course.meeting != "" %}<dt>Meets</dt><dd>{{ course.meeting }}{% if course.room != "" %} &middot; {{ course.room }}{% endif %}</dd>{% endif %}
 {%- if course.office_hours != "" %}<dt>Office hours</dt><dd>{{ course.office_hours }}</dd>{% endif %}
 {%- if course.teaching_assistants.size > 0 %}<dt>Teaching assistant{% if course.teaching_assistants.size > 1 %}s{% endif %}</dt><dd>{% for ta in course.teaching_assistants %}{{ ta.name }}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>{% endif %}
 </dl>
+{%- if cur_page_url != "" or cur_syllabus_url != "" %}
 <div class="record-actions">
-{%- if course.page_url != "" %}<a class="project-resource-btn" href="{{ course.page_url | relative_url }}"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Course page</a>{% endif %}
-{%- if course.syllabus_url != "" %}<a class="project-resource-btn" href="{{ course.syllabus_url | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>Syllabus (PDF)</a>{% endif %}
+{%- if cur_page_url != "" %}<a class="project-resource-btn" href="{{ cur_page_url | relative_url }}"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Course page</a>{% endif %}
+{%- if cur_syllabus_url != "" %}<a class="project-resource-btn" href="{{ cur_syllabus_url | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>Syllabus (PDF)</a>{% endif %}
 </div>
+{%- endif %}
 </article>
 {%- endfor %}
 </div>
@@ -59,13 +72,29 @@ permalink: /teaching/
 <h3 class="record-group-title">{{ institution_group.name }}<span class="record-group-count">{{ role_group.name }}</span></h3>
 <div class="record-grid">
 {%- for course in role_group.items %}
-{%- assign course_url = course.url | strip %}
-{%- assign course_number = course.course | strip %}
+{%- assign course_url = course.url | default: "" | strip %}
+{%- assign course_url_lower = course_url | downcase %}
+{%- assign course_number = course.course | default: "" | strip %}
+{%- assign course_page_url = course.page_url | default: "" | strip %}
+{%- assign course_syllabus_url = course.syllabus_url | default: "" | strip %}
+{%- if course_url != "" %}
+{%- if course_url_lower contains ".pdf" or course_url_lower contains "/syllabus/" %}
+{%- if course_syllabus_url == "" %}{% assign course_syllabus_url = course_url %}{% endif %}
+{%- elsif course_page_url == "" %}
+{%- assign course_page_url = course_url %}
+{%- endif %}
+{%- endif %}
 <article class="record-card">
 <p class="record-meta"><span class="record-type">{{ course.term | replace: " - ", " &ndash; " }}</span>{% if course.level and course.level != "" %}<span class="record-sep">&mdash;</span><span class="record-date">{{ course.level }}</span>{% endif %}</p>
-<h4 class="record-title">{% if course_number != "" %}{% if course_url != "" %}<a href="{{ course_url | relative_url }}">{{ course_number }}</a>{% else %}{{ course_number }}{% endif %} &middot; {% endif %}{{ course.title }}</h4>
+<h4 class="record-title">{% if course_number != "" %}{% if course_url != "" %}<a href="{{ course_url | relative_url }}"{% if course_url == course_syllabus_url %} target="_blank" rel="noopener"{% endif %}>{{ course_number }}</a>{% else %}{{ course_number }}{% endif %} &middot; {% endif %}{{ course.title }}</h4>
 {%- if course.department and course.department != "" %}
 <p class="record-sub">{{ course.department }}</p>
+{%- endif %}
+{%- if course_page_url != "" or course_syllabus_url != "" %}
+<div class="record-actions">
+{%- if course_page_url != "" %}<a class="project-resource-btn" href="{{ course_page_url | relative_url }}"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Course page</a>{% endif %}
+{%- if course_syllabus_url != "" %}<a class="project-resource-btn" href="{{ course_syllabus_url | relative_url }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i>Syllabus (PDF)</a>{% endif %}
+</div>
 {%- endif %}
 </article>
 {%- endfor %}

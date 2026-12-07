@@ -1421,8 +1421,7 @@ a.pub-venue-badge:hover {
 
 a.pub-year-chip {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
+  align-items: center;
   min-block-size: auto;
   min-height: auto;
   padding: 0.18rem 0.55rem;
@@ -1443,12 +1442,6 @@ a.pub-year-chip:focus-visible {
   border-color: #c7d7f8;
   color: var(--primary-navy, #003366);
   text-decoration: none;
-}
-
-.pub-year-count {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #64748b;
 }
 
 a.pub-year-chip.is-empty {

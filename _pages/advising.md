@@ -17,10 +17,10 @@ description: "Student research mentoring, master's and undergraduate project adv
 {% assign doctoral_committee_count = adv.dissertation_committee.size | plus: adv.qualifying_exam_committee.size %}
 {% assign ms_committee_count = adv.thesis_committee.size %}
 <nav class="chip-nav" aria-label="Advising sections" markdown="0">
-{%- if adv.current_advisees.size > 0 %}<a href="#student-research-mentoring">Student Research Mentoring <span class="chip-count">{{ adv.current_advisees.size }}</span></a>{% endif %}
-{%- if adv.graduated_advisees.size > 0 %}<a href="#former-advisees">Former Advisees <span class="chip-count">{{ adv.graduated_advisees.size }}</span></a>{% endif %}
-{%- if doctoral_committee_count > 0 %}<a href="#doctoral-committees">Doctoral Committees <span class="chip-count">{{ doctoral_committee_count }}</span></a>{% endif %}
-{%- if ms_committee_count > 0 %}<a href="#ms-committees">MS Committees <span class="chip-count">{{ ms_committee_count }}</span></a>{% endif %}
+{%- if adv.current_advisees.size > 0 %}<a href="#student-research-mentoring">Student Research Mentoring</a>{% endif %}
+{%- if adv.graduated_advisees.size > 0 %}<a href="#former-advisees">Former Advisees</a>{% endif %}
+{%- if doctoral_committee_count > 0 %}<a href="#doctoral-committees">Doctoral Committees</a>{% endif %}
+{%- if ms_committee_count > 0 %}<a href="#ms-committees">MS Committees</a>{% endif %}
 </nav>
 
 {% assign advising_levels = "PhD|MS|BS" | split: "|" %}
