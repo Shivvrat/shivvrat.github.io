@@ -1,0 +1,3 @@
+# Demo names left by the site template
+# One name or phrase per line (people, sample posts, placeholder text) that the template shipped with.
+# sa-site-template-bootstrap fills it; sa-site-publish-safety fails a publish while any of them remains.
