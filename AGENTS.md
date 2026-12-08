@@ -38,3 +38,9 @@ This site renders on a light white/navy/royal-blue canvas (`#ffffff`, `#003366`,
   - **Action buttons (`.btn-pdf`, `.btn-arxiv`, `.btn-doi`, `.btn-code`, `.btn-poster`, `.btn-slides`, `.btn-library`, `.btn-website`, `.btn-bib`, `.btn-abstract`, `a.project-resource-btn`)**: One uniform soft-blue rectangular button style (`6px` radius, `#f0f4ff` fill, `var(--primary-navy)` text, `1px solid #c7d7f8` border; hover `var(--light-blue)` / `var(--secondary-blue)`).
   - **Topic tag pills (`button.pub-tag-pill`, `a.pillar-tag-pill`)**: Quiet full-rounded cool-gray pills (`9999px` radius, `#f1f5f9` fill, `#475569` text, `1px solid #e2e8f0`; hover `#e6f0ff` / `var(--primary-navy)`).
   - **Awards & distinctions (`.paper-award`, `.award-badge`, `.btn-award`, `.btn-certificate`)**: Reserve warm amber/gold exclusively for honors and distinctions.
+
+## Toolkit profile: academic-web-presence
+
+Also follow the `academic-web-presence` profile instructions in [AGENTS.academic-web-presence.md](AGENTS.academic-web-presence.md).
+
+@AGENTS.academic-web-presence.md
