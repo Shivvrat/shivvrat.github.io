@@ -109,16 +109,16 @@
         {%- endif -%}
       </span>
     </div>
-    {% if entry.journal or entry.booktitle or entry.school %}
+    {%- capture venue_text -%}
+      {%- if entry.journal -%}{{ entry.journal }}, {{ entry.year }}
+      {%- elsif entry.booktitle -%}{{ entry.booktitle }}, {{ entry.year }}
+      {%- elsif entry.school -%}{{ entry.school }}, {{ entry.year }}
+      {%- endif -%}
+    {%- endcapture -%}
+    {% if venue_text != "" and entry.abbr == nil %}
       <div class="paper-venue">
         <i class="fas fa-book"></i>
-        {% if entry.journal %}
-          <span class="journal">{{ entry.journal }}, {{ entry.year }}</span>
-        {% elsif entry.booktitle %}
-          <span class="journal">{{ entry.booktitle }}, {{ entry.year }}</span>
-        {% elsif entry.school %}
-          <span class="journal">{{ entry.school }}, {{ entry.year }}</span>
-        {% endif %}
+        <span class="journal">{{ venue_text }}</span>
       </div>
     {% endif %}
     {% if entry.abbr %}
@@ -131,19 +131,62 @@
           <span class="pub-venue-badge venue-cat-{{ venue_cat }}" title="{{ venue_info.full_name | default: entry.abbr | escape }}">{{ entry.abbr }}</span>
         {% endif %}
         {% include venue_rank_badges.html venue=venue_info %}
+        {% if venue_text != "" %}<span class="paper-venue"><span class="journal">{{ venue_text }}</span></span>{% endif %}
       </div>
     {% endif %}
   </div>
 
-  {% if entry.tldr and entry.tldr != "" %}
-    <p class="pub-tldr"><span class="pub-tldr-label">TL;DR:</span> {{ entry.tldr }}</p>
+  <!-- Awards and Certificates -->
+  {% if paper_award or entry.certificate %}
+    <div class="paper-highlights">
+      {% if paper_award %}
+        {% assign award_items = paper_award | split: ";" %}
+        {% for a_item in award_items %}
+          {% assign a_item_clean = a_item | strip %}
+          {% if a_item_clean != "" %}
+            <div class="paper-award">
+              {% if a_item_clean contains 'Best' or a_item_clean contains 'Award' or a_item_clean contains 'award' %}
+                <i class="fas fa-trophy"></i>
+              {% elsif a_item_clean contains 'Spotlight' or a_item_clean contains 'spotlight' %}
+                <i class="fas fa-star"></i>
+              {% elsif a_item_clean contains 'Oral' or a_item_clean contains 'oral' %}
+                <i class="fas fa-bullhorn"></i>
+              {% else %}
+                <i class="fas fa-award"></i>
+              {% endif %}
+              <span>{{ a_item_clean }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      {% if entry.certificate %}
+        {% assign cert_url = entry.certificate %}
+        {% unless cert_url contains '://' %}
+          {% assign cert_url = cert_url | relative_url %}
+        {% endunless %}
+        <a href="{{ cert_url }}" target="_blank" rel="noopener" class="paper-certificate">
+          <i class="fas fa-certificate"></i>
+          <span>Certificate</span>
+        </a>
+      {% endif %}
+    </div>
   {% endif %}
+
   {% if entry.preliminary and entry.preliminary != "" %}
     <p class="pub-preliminary-note">{{ entry.preliminary }}</p>
   {% endif %}
+  {% assign clean_key = entry.key | replace: ':', '_' | replace: '.', '_' | replace: ',', '_' | replace: ' ', '_' %}
 
-  <!-- Paper Resources -->
+  <!-- Paper Resources and topic tags share one row (S01 compact rows) -->
+  <div class="pub-actions-row">
   <div class="paper-resources">
+    {% if entry.tldr and entry.tldr != "" %}
+      <button type="button" class="btn btn-abstract btn-tldr" onclick="toggleElement('t{{clean_key}}', this)" aria-expanded="false" aria-controls="t{{clean_key}}">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+        <span class="btn-text">TL;DR</span>
+      </button>
+    {% endif %}
     {% assign entry_file = entry.pdf | default: entry.file %}
     {% if entry_file %}
       {% if entry_file contains '://' %}
@@ -262,43 +305,6 @@
     {% endif %}
   </div>
 
-  <!-- Awards and Certificates -->
-  {% if paper_award or entry.certificate %}
-    <div class="paper-highlights">
-      {% if paper_award %}
-        {% assign award_items = paper_award | split: ";" %}
-        {% for a_item in award_items %}
-          {% assign a_item_clean = a_item | strip %}
-          {% if a_item_clean != "" %}
-            <div class="paper-award">
-              {% if a_item_clean contains 'Best' or a_item_clean contains 'Award' or a_item_clean contains 'award' %}
-                <i class="fas fa-trophy"></i>
-              {% elsif a_item_clean contains 'Spotlight' or a_item_clean contains 'spotlight' %}
-                <i class="fas fa-star"></i>
-              {% elsif a_item_clean contains 'Oral' or a_item_clean contains 'oral' %}
-                <i class="fas fa-bullhorn"></i>
-              {% else %}
-                <i class="fas fa-award"></i>
-              {% endif %}
-              <span>{{ a_item_clean }}</span>
-            </div>
-          {% endif %}
-        {% endfor %}
-      {% endif %}
-      
-      {% if entry.certificate %}
-        {% assign cert_url = entry.certificate %}
-        {% unless cert_url contains '://' %}
-          {% assign cert_url = cert_url | relative_url %}
-        {% endunless %}
-        <a href="{{ cert_url }}" target="_blank" rel="noopener" class="paper-certificate">
-          <i class="fas fa-certificate"></i>
-          <span>Certificate</span>
-        </a>
-      {% endif %}
-    </div>
-  {% endif %}
-
   {% if entry.tags %}
     {% assign tag_list = entry.tags | split: ',' %}
     <div class="paper-tags" aria-label="Publication topics">
@@ -310,6 +316,13 @@
       {% endfor %}
     </div>
   {% endif %}
+  </div>
+
+  {% if entry.tldr and entry.tldr != "" %}
+    <p id="t{{clean_key}}" class="pub-tldr pub-tldr-collapsible"><span class="pub-tldr-label">TL;DR:</span> {{ entry.tldr }}</p>
+  {% endif %}
+
+
 
   <!-- Expandable Content -->
 

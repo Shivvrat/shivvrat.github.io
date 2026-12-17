@@ -1644,3 +1644,118 @@ a.pub-rank-badge:hover { filter: brightness(0.95); box-shadow: 0 1px 3px rgba(0,
 a.pub-rank-badge:focus-visible { outline: 2px solid #1f4e79; outline-offset: 2px; }
 a.pub-rank-badge.is-active { box-shadow: 0 0 0 2px #1f4e79; }
 .pub-rank-badge .pub-rank-count { margin-left: 0.15rem; padding: 0 0.3rem; border-radius: 999px; background: rgba(0, 0, 0, 0.12); font-weight: 700; }
+
+/* Compact publication rows on /publications/ (S01, 2026-12-17): title, authors, one venue line (code, rank pills,
+   venue name), awards, then one row of action buttons and topic pills. TL;DR and abstract open on request.
+   Scoped to ol.bibliography so the home page's Recent Papers (bibtemplate_home.html) is unchanged. Light-only. */
+ol.bibliography .bib-entry {
+  padding: 0.85rem 1rem 0.8rem;
+  margin-bottom: 0.85rem;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 1px 4px var(--shadow-light);
+}
+ol.bibliography .bib-entry:hover {
+  transform: none;
+  box-shadow: 0 2px 8px var(--shadow-light);
+}
+ol.bibliography .bib-entry.has-preview {
+  grid-template-columns: 120px minmax(0, 1fr);
+  column-gap: 1rem;
+}
+ol.bibliography .paper-header {
+  margin-bottom: 0.3rem;
+}
+ol.bibliography .paper-title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+ol.bibliography .paper-info {
+  margin: 0;
+  gap: 0.3rem;
+}
+ol.bibliography .paper-authors {
+  gap: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+ol.bibliography .paper-authors > .fas,
+ol.bibliography .paper-venue > .fas {
+  display: none;
+}
+ol.bibliography .paper-venue {
+  gap: 0.4rem;
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+ol.bibliography .pub-venue-row {
+  gap: 0.35rem;
+  margin-top: 0;
+}
+ol.bibliography .pub-venue-row .paper-venue {
+  display: inline;
+  font-size: 0.84rem;
+  color: #475569;
+}
+ol.bibliography .paper-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  padding-top: 0;
+  border-top: 0;
+}
+ol.bibliography .paper-award,
+ol.bibliography .paper-certificate {
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+}
+ol.bibliography .paper-award + .paper-certificate {
+  margin-left: 0;
+}
+ol.bibliography .paper-award i,
+ol.bibliography .paper-certificate i {
+  font-size: 0.85rem;
+}
+ol.bibliography .pub-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.5rem;
+}
+ol.bibliography .pub-actions-row .paper-resources {
+  gap: 0.3rem;
+  margin: 0;
+}
+ol.bibliography .pub-actions-row .paper-resources .btn {
+  gap: 0.3rem;
+  min-block-size: auto;
+  min-height: 1.6rem;
+  margin: 0;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+}
+ol.bibliography .pub-actions-row .paper-tags {
+  margin: 0 0 0 auto;
+}
+ol.bibliography .pub-tldr-collapsible {
+  display: none;
+  margin: 0.55rem 0 0;
+}
+ol.bibliography .pub-tldr-collapsible.is-open {
+  display: block;
+}
+@media (max-width: 640px) {
+  ol.bibliography .bib-entry.has-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  ol.bibliography button.pub-thumb {
+    max-height: 140px;
+    margin-bottom: 0.6rem;
+  }
+  ol.bibliography .pub-actions-row .paper-tags {
+    margin-left: 0;
+  }
+}
