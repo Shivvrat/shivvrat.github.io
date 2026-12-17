@@ -20,6 +20,47 @@
       .filter(Boolean);
   }
 
+
+  // Venue-ranking filter (R02, 2026-12-17): data-core-rank and data-csrankings on each entry come from _data/venues.yml.
+  var RANK_OPTIONS = [
+    { key: "csrankings", label: "CSRankings venue", test: function (r) { return r.csr; } },
+    { key: "core-a-star", label: "CORE A*", test: function (r) { return r.core === "A*"; } },
+    { key: "core-a", label: "CORE A", test: function (r) { return r.core === "A"; } },
+    { key: "core-b", label: "CORE B", test: function (r) { return r.core === "B"; } }
+  ];
+
+  function rankOption(key) {
+    for (var i = 0; i < RANK_OPTIONS.length; i++) {
+      if (RANK_OPTIONS[i].key === key) return RANK_OPTIONS[i];
+    }
+    return null;
+  }
+
+  function makeChip(name, label, count, kind, onClick) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pub-filter-chip";
+    btn.setAttribute("data-filter-kind", kind);
+    btn.setAttribute("data-filter-value", name);
+    btn.setAttribute("aria-pressed", "false");
+    var textSpan = document.createElement("span");
+    textSpan.textContent = label;
+    var countSpan = document.createElement("span");
+    countSpan.className = "pub-filter-count";
+    countSpan.textContent = String(count);
+    btn.appendChild(textSpan);
+    btn.appendChild(countSpan);
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function groupLabel(text) {
+    var el = document.createElement("span");
+    el.className = "pub-filter-group-label";
+    el.textContent = text;
+    return el;
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var controls = document.getElementById("pub-controls");
     var toggleBtn = document.getElementById("pub-filter-toggle");
@@ -42,7 +83,9 @@
         " " +
         tags.join(" ")
       ).toLowerCase();
-      return { li: li, tags: tags, searchText: searchText };
+      var core = card ? (card.getAttribute("data-core-rank") || "").trim() : "";
+      var csr = card ? card.getAttribute("data-csrankings") === "1" : false;
+      return { li: li, tags: tags, searchText: searchText, core: core, csr: csr };
     });
 
     var tagCounts = new Map();
@@ -56,7 +99,13 @@
       return b[1] - a[1] || a[0].localeCompare(b[0]);
     });
 
-    var state = { tag: "", query: "" };
+    var rankCounts = RANK_OPTIONS.map(function (opt) {
+      return { opt: opt, count: records.filter(opt.test).length };
+    }).filter(function (pair) {
+      return pair.count > 0;
+    });
+
+    var state = { tag: "", query: "", rank: "" };
 
     function matchParam(candidates, paramValue) {
       if (!paramValue) return "";
@@ -73,6 +122,8 @@
 
     var params = new URLSearchParams(window.location.search);
     state.tag = matchParam(sortedTags, params.get("tag"));
+    var rankParam = rankOption(params.get("rank") || "");
+    state.rank = rankParam ? rankParam.key : "";
 
     function setMenuOpen(open) {
       filterBar.hidden = !open;
@@ -100,33 +151,32 @@
       }
     });
 
-    if (sortedTags.length) {
+    if (sortedTags.length || rankCounts.length) {
       var chips = document.createElement("div");
       chips.className = "pub-filter-chips";
 
+      if (sortedTags.length) chips.appendChild(groupLabel("Topic"));
       sortedTags.forEach(function (pair) {
         var name = pair[0];
-        var count = pair[1];
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pub-filter-chip";
-        btn.setAttribute("data-filter-value", name);
-        btn.setAttribute("aria-pressed", "false");
+        chips.appendChild(
+          makeChip(name, name, pair[1], "tag", function () {
+            state.tag = state.tag === name ? "" : name;
+            applyFilters(true);
+            setMenuOpen(false);
+          })
+        );
+      });
 
-        var textSpan = document.createElement("span");
-        textSpan.textContent = name;
-        var countSpan = document.createElement("span");
-        countSpan.className = "pub-filter-count";
-        countSpan.textContent = String(count);
-
-        btn.appendChild(textSpan);
-        btn.appendChild(countSpan);
-        btn.addEventListener("click", function () {
-          state.tag = state.tag === name ? "" : name;
-          applyFilters(true);
-          setMenuOpen(false);
-        });
-        chips.appendChild(btn);
+      if (rankCounts.length) chips.appendChild(groupLabel("Venue ranking"));
+      rankCounts.forEach(function (pair) {
+        var key = pair.opt.key;
+        chips.appendChild(
+          makeChip(key, pair.opt.label, pair.count, "rank", function () {
+            state.rank = state.rank === key ? "" : key;
+            applyFilters(true);
+            setMenuOpen(false);
+          })
+        );
       });
 
       filterBar.innerHTML = "";
@@ -226,12 +276,17 @@
       } else {
         url.searchParams.delete("tag");
       }
+      if (state.rank) {
+        url.searchParams.set("rank", state.rank);
+      } else {
+        url.searchParams.delete("rank");
+      }
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
 
     function updateStatus(visibleCount) {
       if (!statusEl) return;
-      var active = Boolean(state.tag || state.query);
+      var active = Boolean(state.tag || state.query || state.rank);
       if (!active) {
         statusEl.hidden = true;
         statusEl.innerHTML = "";
@@ -243,6 +298,7 @@
       var summary = document.createElement("span");
       var parts = [];
       if (state.tag) parts.push(state.tag);
+      if (state.rank) parts.push(rankOption(state.rank).label);
       if (state.query) parts.push('"' + state.query + '"');
       summary.textContent =
         parts.join(" · ") + " (" + visibleCount + " of " + records.length + ")";
@@ -254,6 +310,7 @@
       clearBtn.addEventListener("click", function () {
         state.tag = "";
         state.query = "";
+        state.rank = "";
         if (searchInput) searchInput.value = "";
         applyFilters(true);
         setMenuOpen(false);
@@ -269,14 +326,17 @@
       records.forEach(function (rec) {
         var matchesTag = !state.tag || rec.tags.indexOf(state.tag) !== -1;
         var matchesQuery = !q || rec.searchText.indexOf(q) !== -1;
-        var visible = matchesTag && matchesQuery;
+        var rankOpt = state.rank ? rankOption(state.rank) : null;
+        var matchesRank = !rankOpt || rankOpt.test(rec);
+        var visible = matchesTag && matchesQuery && matchesRank;
         rec.li.classList.toggle("pub-filter-hidden", !visible);
         if (visible) visibleCount += 1;
       });
 
       filterBar.querySelectorAll(".pub-filter-chip").forEach(function (chip) {
         var val = chip.getAttribute("data-filter-value");
-        var isActive = state.tag === val;
+        var kind = chip.getAttribute("data-filter-kind");
+        var isActive = kind === "rank" ? state.rank === val : state.tag === val;
         chip.classList.toggle("is-active", isActive);
         chip.setAttribute("aria-pressed", isActive ? "true" : "false");
       });
