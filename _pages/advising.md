@@ -87,7 +87,7 @@ description: "Student research mentoring, master's and undergraduate project adv
 {%- assign diss_proposals_completed = diss_proposals | where_exp: "item", "item.status == 'completed' or item.status == 'graduated'" -%}
 {%- assign diss_other = adv.dissertation_committee | where_exp: "item", "item.committee_type != 'dissertation_defense' and item.committee_type != 'dissertation_proposal'" -%}
 {%- if diss_defenses_completed.size > 0 %}
-<h4 class="record-subgroup-title" id="dissertation-defenses">Dissertation Defense &mdash; Completed<span class="record-group-count">{{ diss_defenses_completed.size }}</span></h4>
+<h4 class="record-subgroup-title" id="dissertation-defenses">Dissertation Defense<span class="record-group-count">{{ diss_defenses_completed.size }}</span></h4>
 {% include committee-cards.html items=diss_defenses_completed label="Ph.D. Dissertation Defense" when="date" heading="h5" %}
 {%- endif %}
 {%- if diss_defenses_current.size > 0 %}
