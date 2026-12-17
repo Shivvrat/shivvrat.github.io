@@ -5,8 +5,8 @@ permalink: /talks/
 description: "Invited talks, tutorials, and conference presentations by Shivvrat Arya."
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 {% assign invited_talks = site.data.academic_talks | where: "category", "invited" %}
 {% assign award_talks = site.data.academic_talks | where: "category", "award" %}

@@ -5,8 +5,8 @@ layout: gridlay
 permalink: /teaching/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/teaching-advising.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/teaching-advising.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="academic-records" markdown="1">
 

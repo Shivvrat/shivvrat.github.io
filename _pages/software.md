@@ -5,8 +5,8 @@ layout: gridlay
 permalink: /software/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="section-card" markdown="0">
 <h2>NeuPI: A Library for Neural Probabilistic Inference</h2>

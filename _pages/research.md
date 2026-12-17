@@ -71,7 +71,7 @@ directions:
         url: https://aria-research-lab.github.io/projects/cola-vae/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="ra-intro" markdown="0">
 <p class="ra-lede">How can we build AI systems that <strong>reason reliably under uncertainty</strong>, respect <strong>hard constraints</strong>, and <strong>scale</strong> to large structured problems?</p>

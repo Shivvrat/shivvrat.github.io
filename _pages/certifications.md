@@ -6,7 +6,7 @@ permalink: /certifications/
 sitemap: false
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="section-card">
 

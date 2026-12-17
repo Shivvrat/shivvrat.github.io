@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="col-sm-12 about-page">
   {% include page-title.html hidden=true %}

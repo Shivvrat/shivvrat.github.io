@@ -5,7 +5,7 @@ layout: gridlay
 permalink: /resources/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 
 Some of these resources might be helpful during your time in academia. I have also added some software and GitHub repositories I use daily.

@@ -5,7 +5,7 @@ layout: gridlay
 permalink: /service/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 {%- comment -%} Group by venue type (the section name or a conference/journal tag decides), then by role, most senior first (_includes/service-role-cards.html). {%- endcomment -%}
 {% assign journal_service = "" | split: "" %}

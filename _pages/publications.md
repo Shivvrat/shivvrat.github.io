@@ -36,8 +36,8 @@ For research publications from the ARIA Research Lab, please visit the <a href="
   {% bibliography --query !@phdthesis[year!=0] --group_by year %}
 </div>
 
-<script src="{{ '/assets/js/pub-filters.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/pub-previews.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/pub-filters.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/pub-previews.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 
 

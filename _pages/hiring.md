@@ -6,7 +6,7 @@ seo_title: "Join the Lab – Student Research Opportunities with Shivvrat Arya a
 description: "Opportunities for Ph.D., master's, and undergraduate students to conduct research in AI and machine learning at the ARIA Research Lab at NJIT."
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="page-hero" markdown="0">
 <p class="hero-eyebrow"><span class="status-pill">Recruiting</span><span>{{ site.data.recruiting.start_terms_and }}</span></p>

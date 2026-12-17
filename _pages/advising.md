@@ -6,8 +6,8 @@ seo_title: "Advising & Student Mentoring – Shivvrat Arya"
 description: "Student research mentoring, master's and undergraduate project advisement, and doctoral/thesis committee service by Shivvrat Arya at NJIT."
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/teaching-advising.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/teaching-advising.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="academic-records" markdown="1">
 

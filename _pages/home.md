@@ -8,9 +8,9 @@ description: "Assistant Professor of Computer Science at NJIT and Director of th
 
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <p class="home-lead" markdown="0">Structured, interpretable, and efficient AI that integrates learning, reasoning, and optimization.</p>
 

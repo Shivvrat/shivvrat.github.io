@@ -4,7 +4,7 @@ description: "News from Shivvrat Arya and the ARIA Lab: paper acceptances, award
 layout: textlay
 permalink: /allnews.html
 ---
-<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="news-feed" markdown="0">
 {% for article in site.data.news %}
