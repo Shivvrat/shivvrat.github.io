@@ -105,6 +105,22 @@
       return pair.count > 0;
     });
 
+    // Totals on the legend pills: how many papers on this page carry each rank (static, not affected by filters).
+    document.querySelectorAll(".pub-rank-legend .pub-rank-badge[data-pub-rank]").forEach(function (pill) {
+      var opt = rankOption(pill.getAttribute("data-pub-rank") || "");
+      if (!opt) return;
+      var total = records.filter(opt.test).length;
+      if (!total) {
+        pill.hidden = true;
+        return;
+      }
+      var countSpan = document.createElement("span");
+      countSpan.className = "pub-rank-count";
+      countSpan.textContent = String(total);
+      pill.appendChild(countSpan);
+      pill.setAttribute("title", pill.getAttribute("title") + " (" + total + (total === 1 ? " paper)" : " papers)"));
+    });
+
     var state = { tag: "", query: "", rank: "" };
 
     function matchParam(candidates, paramValue) {
@@ -190,6 +206,18 @@
         var tagName = (pill.getAttribute("data-pub-tag") || "").trim();
         if (!tagName) return;
         state.tag = state.tag === tagName ? "" : tagName;
+        applyFilters(true);
+        setMenuOpen(false);
+      });
+    });
+
+    // Rank pills on entries and in the legend (links to ?rank=<key>) filter in place on this page.
+    document.querySelectorAll(".pub-rank-badge[data-pub-rank]").forEach(function (pill) {
+      pill.addEventListener("click", function (event) {
+        var key = pill.getAttribute("data-pub-rank") || "";
+        if (!rankOption(key)) return;
+        event.preventDefault();
+        state.rank = state.rank === key ? "" : key;
         applyFilters(true);
         setMenuOpen(false);
       });
@@ -345,6 +373,12 @@
         var isActive = state.tag === pill.getAttribute("data-pub-tag");
         pill.classList.toggle("is-active", isActive);
         pill.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+
+      document.querySelectorAll(".pub-rank-badge[data-pub-rank]").forEach(function (pill) {
+        var isActive = state.rank === pill.getAttribute("data-pub-rank");
+        pill.classList.toggle("is-active", isActive);
+        pill.setAttribute("aria-current", isActive ? "true" : "false");
       });
 
       syncSectionVisibility();

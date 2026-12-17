@@ -1632,4 +1632,15 @@ button.pub-preview-close:focus-visible {
   color: #52606d;
 }
 .pub-filter-group-label:first-child { margin-top: 0; }
-.pub-rank-legend a { font-size: inherit !important; font-weight: 600; }
+.pub-rank-legend a:not(.pub-rank-badge) { font-size: inherit !important; font-weight: 600; }
+/* Rank pills are filter links: no underline, a lift on hover, and a ring when their filter is on. */
+a.pub-rank-badge, a.pub-rank-badge:hover, a.pub-rank-badge:focus { text-decoration: none !important; cursor: pointer; }
+a.pub-rank-badge.rank-csrankings, a.pub-rank-badge.rank-csrankings:hover { color: #2b1d00 !important; }
+a.pub-rank-badge.rank-core-astar, a.pub-rank-badge.rank-core-astar:hover { color: #7a4b00 !important; }
+a.pub-rank-badge.rank-core-a, a.pub-rank-badge.rank-core-a:hover { color: #0f5c4d !important; }
+a.pub-rank-badge.rank-core-b, a.pub-rank-badge.rank-core-b:hover { color: #3d4a5c !important; }
+a.pub-rank-badge { transition: filter 0.15s ease, box-shadow 0.15s ease; }
+a.pub-rank-badge:hover { filter: brightness(0.95); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+a.pub-rank-badge:focus-visible { outline: 2px solid #1f4e79; outline-offset: 2px; }
+a.pub-rank-badge.is-active { box-shadow: 0 0 0 2px #1f4e79; }
+.pub-rank-badge .pub-rank-count { margin-left: 0.15rem; padding: 0 0.3rem; border-radius: 999px; background: rgba(0, 0, 0, 0.12); font-weight: 700; }

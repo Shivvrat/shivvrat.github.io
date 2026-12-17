@@ -1,16 +1,17 @@
 {%- comment -%}
 Venue-ranking pills shown after a publication's venue badge (R01, 2026-12-17).
+Each pill links to the publication page filtered to its rank; pub-filters.js filters in place there.
 Pass venue=site.data.venues[entry.abbr]. Ranks come from venues.yaml in arya-academic-data (core_rank, core_edition,
 csrankings_area), synced to _data/venues.yml; CORE ranks A*, A, and B are shown, C is not.
 {%- endcomment -%}
 {%- assign v = include.venue -%}
 {%- if v -%}
 {%- if v.csrankings_area %}
-<span class="pub-rank-badge rank-csrankings" title="Indexed by CSRankings ({{ v.csrankings_area | escape }})">CSRankings</span>
+<a class="pub-rank-badge rank-csrankings" href="{{ '/publications/' | relative_url }}?rank=csrankings" data-pub-rank="csrankings" title="Indexed by CSRankings ({{ v.csrankings_area | escape }}). Show only CSRankings-venue papers">CSRankings</a>
 {%- endif -%}
 {%- assign core_rank = v.core_rank | default: "" | append: "" -%}
 {%- if core_rank == "A*" or core_rank == "A" or core_rank == "B" -%}
-{%- if core_rank == "A*" %}{% assign core_class = "astar" %}{% else %}{% assign core_class = core_rank | downcase %}{% endif %}
-<span class="pub-rank-badge rank-core rank-core-{{ core_class }}" title="CORE rank {{ core_rank }} ({{ v.core_edition }})"><span class="rank-src">CORE</span> {{ core_rank }}</span>
+{%- if core_rank == "A*" %}{% assign core_class = "astar" %}{% assign core_key = "core-a-star" %}{% else %}{% assign core_class = core_rank | downcase %}{% assign core_key = "core-" | append: core_class %}{% endif %}
+<a class="pub-rank-badge rank-core rank-core-{{ core_class }}" href="{{ '/publications/' | relative_url }}?rank={{ core_key }}" data-pub-rank="{{ core_key }}" title="CORE rank {{ core_rank }} ({{ v.core_edition }}). Show only CORE {{ core_rank }} papers"><span class="rank-src">CORE</span> {{ core_rank }}</a>
 {%- endif -%}
 {%- endif -%}
