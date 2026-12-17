@@ -15,7 +15,7 @@ directions:
   - pillar: Neuro-Symbolic Reasoning and Probabilistic Inference
     icon: fa-solid fa-diagram-project
     question: How can neural learning and symbolic, probabilistic reasoning strengthen each other?
-    approach: Self-supervised neural solvers that answer most-likely-explanation queries in a single pass, including under constraints or with hidden variables; learned bounds, conditioning, and local-search guidance that help classical solvers find tighter bounds and better solutions; and multi-label classifiers, including deep networks paired with probabilistic models that make image and video predictions more accurate and explainable.
+    approach: Self-supervised neural solvers and samplers that answer most-likely-explanation queries directly, including under constraints or with hidden variables; learned proposals, bounds, conditioning, and local-search guidance that help classical solvers find tighter bounds and better solutions; and multi-label classifiers, including deep networks paired with probabilistic models that make image and video predictions more accurate and explainable.
     lab: https://aria-research-lab.github.io/research/neurosymbolic-inference/
     work:
       - name: Neural Dual Bounds (NeurIPS 2026)
