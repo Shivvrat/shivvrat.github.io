@@ -95,6 +95,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div class="note-callout home-recruiting" markdown="0"><span class="note-callout-title">Recruiting</span>Dr. Arya is recruiting motivated Ph.D. students ({{ site.data.recruiting.start_terms_ampersand }}) as well as undergraduate and master’s students interested in research in AI and machine learning. <a href="{{ site.data.recruiting.phd_application_deadlines_url }}" target="_blank" rel="noopener">NJIT Ph.D. application deadlines</a>: {{ site.data.recruiting.phd_application_deadlines_text }}. For more details, please see the <a href="{{ site.baseurl }}/hiring/">Join the Lab page</a>.</div>
 
+{% include at_a_glance.html %}
+
 ## Research Focus  
 
 {%- assign research_page = site.pages | where: "permalink", "/research/" | first %}

@@ -30,7 +30,8 @@
 {% endif %}
 {% assign entry_title_text = entry.title | strip_html | remove: '{' | remove: '}' | strip | escape %}
 
-<div class="bib-entry{% if paper_award %} award-paper award-paper-highlight{% endif %}{% if preview_src %} has-preview{% endif %}" data-venue="{{ entry.abbr | default: '' | escape }}" data-tags="{{ entry.tags | default: '' | escape }}">
+{% assign rank_venue = nil %}{% if entry.abbr %}{% assign rank_venue = site.data.venues[entry.abbr] %}{% endif %}
+<div class="bib-entry{% if paper_award %} award-paper award-paper-highlight{% endif %}{% if preview_src %} has-preview{% endif %}" data-venue="{{ entry.abbr | default: '' | escape }}" data-tags="{{ entry.tags | default: '' | escape }}" data-core-rank="{{ rank_venue.core_rank | default: '' }}" data-csrankings="{% if rank_venue.csrankings_area %}1{% endif %}">
   {% if preview_src %}
   <button type="button" class="pub-thumb" data-preview-src="{{ preview_src }}" data-preview-caption="{{ entry_title_text }}" aria-label="Enlarge figure from {{ entry_title_text }}">
     <img src="{{ preview_src }}" alt="Figure from {{ entry_title_text }}" loading="lazy" decoding="async">
@@ -129,6 +130,7 @@
         {% else %}
           <span class="pub-venue-badge venue-cat-{{ venue_cat }}" title="{{ venue_info.full_name | default: entry.abbr | escape }}">{{ entry.abbr }}</span>
         {% endif %}
+        {% include venue_rank_badges.html venue=venue_info %}
       </div>
     {% endif %}
   </div>

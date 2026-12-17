@@ -1,0 +1,14 @@
+{%- comment -%}
+At a glance counts on the home page (R03, 2026-12-17). Off for now: the hub sync writes _data/at_a_glance.yml only when
+the profile record in arya-academic-data sets website_at_a_glance: true, so until then this include renders nothing.
+The counts are kept privately in the hub's reports/at_a_glance.yml.
+{%- endcomment -%}
+{%- assign g = site.data.at_a_glance -%}
+{%- if g and g.show -%}
+<div class="home-glance" markdown="0" aria-label="At a glance">
+<div class="home-glance-item"><span class="home-glance-num">{{ g.peer_reviewed_papers }}</span><span class="home-glance-label">peer-reviewed papers</span></div>
+<div class="home-glance-item"><span class="home-glance-num">{{ g.core_a_star_or_a_papers }}</span><span class="home-glance-label">at CORE A* or A venues</span></div>
+<div class="home-glance-item"><span class="home-glance-num">{{ g.csrankings_venue_papers }}</span><span class="home-glance-label">at CSRankings venues</span></div>
+<div class="home-glance-item"><span class="home-glance-num">{{ g.students_advised_total }}</span><span class="home-glance-label">students advised</span></div>
+</div>
+{%- endif -%}

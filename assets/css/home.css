@@ -223,3 +223,21 @@ a.home-focus-card:focus-visible {
   border: 0;
   font-size: 0.82rem;
 }
+
+/* At a glance counts (R03), rendered only when _data/at_a_glance.yml sets show: true. Light-only. */
+.home-glance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 1.25rem;
+}
+.home-glance-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  background: #ffffff;
+}
+.home-glance-num { font-size: 1.4rem; font-weight: 700; color: var(--primary-navy, #003366); line-height: 1.1; }
+.home-glance-label { font-size: 0.8rem; color: #52606d; }

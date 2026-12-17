@@ -3,55 +3,89 @@ NeurIPS:
   full_name: Advances in Neural Information Processing Systems
   url: https://neurips.cc/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Machine learning
 NeurIPS D&B:
   full_name: Advances in Neural Information Processing Systems, Datasets and Benchmarks
     Track
   url: https://neurips.cc/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
 ICML:
   full_name: International Conference on Machine Learning
   url: https://icml.cc/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Machine learning
 ICLR:
   full_name: International Conference on Learning Representations
   url: https://iclr.cc/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Machine learning
 AAAI:
   full_name: AAAI Conference on Artificial Intelligence
   url: https://aaai.org/conference/aaai/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Artificial intelligence
 AISTATS:
   full_name: International Conference on Artificial Intelligence and Statistics
   url: https://aistats.org/
   category: conference
+  core_rank: A
+  core_edition: ICORE2026
 CIKM:
   full_name: ACM International Conference on Information and Knowledge Management
   url: https://www.cikmconference.org/
   category: conference
+  core_rank: A
+  core_edition: ICORE2026
 IJCAI:
   full_name: International Joint Conference on Artificial Intelligence
   url: https://www.ijcai.org/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Artificial intelligence
 UAI:
   full_name: Conference on Uncertainty in Artificial Intelligence
   url: https://www.auai.org/uai/
   category: conference
+  core_rank: A
+  core_edition: ICORE2026
 CVPR:
   full_name: IEEE/CVF Conference on Computer Vision and Pattern Recognition
   url: https://cvpr.thecvf.com/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Computer vision
 ICCV:
   full_name: IEEE/CVF International Conference on Computer Vision
   url: https://iccv.thecvf.com/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Computer vision
 ECCV:
   full_name: European Conference on Computer Vision
   url: https://eccv.ecva.net/
   category: conference
+  core_rank: A*
+  core_edition: ICORE2026
+  csrankings_area: Computer vision
 IJCNN:
   full_name: International Joint Conference on Neural Networks
   url: https://www.ijcnn.org/
   category: conference
+  core_rank: B
+  core_edition: ICORE2026
 ACM TiiS:
   full_name: ACM Transactions on Interactive Intelligent Systems
   url: https://dl.acm.org/journal/tiis

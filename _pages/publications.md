@@ -20,7 +20,8 @@ For research publications from the ARIA Research Lab, please visit the <a href="
   <button type="button" id="pub-filter-toggle" class="pub-filter-toggle" aria-expanded="false" aria-controls="pub-filter-bar"><span>Filter</span><span class="pub-filter-arrow" aria-hidden="true">&#9656;</span></button>
 </div>
 <div id="pub-filter-status" class="pub-filter-status" aria-live="polite" hidden></div>
-<div id="pub-filter-bar" class="pub-filter-bar" aria-label="Filter publications by topic" hidden></div>
+<div id="pub-filter-bar" class="pub-filter-bar" aria-label="Filter publications by topic or venue ranking" hidden></div>
+{% include venue_rank_legend.html %}
 </div>
 
 <div class="jumbotron">
