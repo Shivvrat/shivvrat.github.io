@@ -5,12 +5,12 @@ csrankings_area), synced to _data/venues.yml; CORE ranks A*, A, and B are shown,
 {%- endcomment -%}
 {%- assign v = include.venue -%}
 {%- if v -%}
+{%- if v.csrankings_area %}
+<span class="pub-rank-badge rank-csrankings" title="Indexed by CSRankings ({{ v.csrankings_area | escape }})">CSRankings</span>
+{%- endif -%}
 {%- assign core_rank = v.core_rank | default: "" | append: "" -%}
 {%- if core_rank == "A*" or core_rank == "A" or core_rank == "B" -%}
 {%- if core_rank == "A*" %}{% assign core_class = "astar" %}{% else %}{% assign core_class = core_rank | downcase %}{% endif %}
 <span class="pub-rank-badge rank-core rank-core-{{ core_class }}" title="CORE rank {{ core_rank }} ({{ v.core_edition }})"><span class="rank-src">CORE</span> {{ core_rank }}</span>
-{%- endif -%}
-{%- if v.csrankings_area %}
-<span class="pub-rank-badge rank-csrankings" title="Indexed by CSRankings ({{ v.csrankings_area | escape }})">CSRankings</span>
 {%- endif -%}
 {%- endif -%}

@@ -1,11 +1,10 @@
 {%- comment -%}
-Legend for the venue-ranking pills on the publication page (R01). The CORE edition is read from _data/venues.yml.
+Legend for the venue-ranking pills on the publication page (R01), strongest first: CSRankings, then CORE A*, A, B.
+The CORE edition is read from _data/venues.yml.
 {%- endcomment -%}
 {%- assign core_edition = "" -%}
 {%- for pair in site.data.venues -%}{%- if core_edition == "" and pair[1].core_edition -%}{%- assign core_edition = pair[1].core_edition -%}{%- endif -%}{%- endfor -%}
-<p class="pub-rank-legend">
-<span class="pub-rank-badge rank-core rank-core-astar" aria-hidden="true"><span class="rank-src">CORE</span> A*</span>
-<span>Conference rank (A*, A, or B) in the <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener noreferrer">CORE portal</a>{% if core_edition != "" %}, {{ core_edition }}{% endif %}</span>
-<span class="pub-rank-badge rank-csrankings" aria-hidden="true">CSRankings</span>
-<span>Venue counted by <a href="https://csrankings.org/" target="_blank" rel="noopener noreferrer">CSRankings</a></span>
-</p>
+<div class="pub-rank-legend">
+<span class="pub-rank-legend-item"><span class="pub-rank-badge rank-csrankings" aria-hidden="true">CSRankings</span> Venue counted by <a href="https://csrankings.org/" target="_blank" rel="noopener noreferrer">CSRankings</a></span>
+<span class="pub-rank-legend-item"><span class="pub-rank-badge rank-core rank-core-astar" aria-hidden="true"><span class="rank-src">CORE</span> A*</span><span class="pub-rank-badge rank-core rank-core-a" aria-hidden="true"><span class="rank-src">CORE</span> A</span><span class="pub-rank-badge rank-core rank-core-b" aria-hidden="true"><span class="rank-src">CORE</span> B</span> Conference rank in the <a href="https://portal.core.edu.au/conf-ranks/" target="_blank" rel="noopener noreferrer">CORE portal</a>{% if core_edition != "" %} ({{ core_edition }}){% endif %}</span>
+</div>
