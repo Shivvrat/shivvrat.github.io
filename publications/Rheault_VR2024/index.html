@@ -1,0 +1,234 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width, initial-scale=1"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous"> <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet"> <link rel="stylesheet" href="/assets/css/sidebar.css?v=1797627184"> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script> <meta name="description" content="Builds an AI-powered augmented reality headset system that watches objects through its cameras to track which step a person is on, spot mistakes, and update instructions in real time."> <link rel="canonical" href="https://shivvrat.github.io/publications/Rheault_VR2024/"> <meta property="og:site_name" content="Shivvrat Arya"> <meta property="og:type" content="article"> <meta property="og:locale" content="en_US"> <meta property="og:title" content="Predictive Task Guidance with Artificial Intelligence in Augmented Reality"> <meta property="og:description" content="Builds an AI-powered augmented reality headset system that watches objects through its cameras to track which step a person is on, spot mistakes, and update instructions in real time."> <meta property="og:url" content="https://shivvrat.github.io/publications/Rheault_VR2024/"> <meta property="og:image" content="https://shivvrat.github.io/images/publication_preview/HoloAR.png"> <meta property="og:image:alt" content="Figure from Predictive Task Guidance with Artificial Intelligence in Augmented Reality"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:site" content="@ShivvratA"> <meta name="twitter:title" content="Predictive Task Guidance with Artificial Intelligence in Augmented Reality"> <meta name="twitter:description" content="Builds an AI-powered augmented reality headset system that watches objects through its cameras to track which step a person is on, spot mistakes, and update instructions in real time."> <meta name="twitter:image" content="https://shivvrat.github.io/images/publication_preview/HoloAR.png"> <meta name="citation_title" content="Predictive Task Guidance with Artificial Intelligence in Augmented Reality"> <meta name="citation_author" content="Rheault, Benjamin"> <meta name="citation_author" content="Arya, Shivvrat"> <meta name="citation_author" content="Vyas, Akshay"> <meta name="citation_author" content="Wang, Jikai"> <meta name="citation_author" content="Peddi, Rohith"> <meta name="citation_author" content="Benda, Brett"> <meta name="citation_author" content="Gogate, Vibhav"> <meta name="citation_author" content="Ruozzi, Nicholas"> <meta name="citation_author" content="Xiang, Yu"> <meta name="citation_author" content="Ragan, Eric D"> <meta name="citation_publication_date" content="2024"> <meta name="citation_conference_title" content="IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)"> <meta name="citation_doi" content="10.1109/VRW62533.2024.00283"> <meta name="citation_pdf_url" content="https://shivvrat.github.io/papers/Rheault_VR2024.pdf"> <meta name="citation_abstract_html_url" content="https://shivvrat.github.io/publications/Rheault_VR2024/"> <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Predictive Task Guidance with Artificial Intelligence in Augmented Reality","name":"Predictive Task Guidance with Artificial Intelligence in Augmented Reality","description":"Builds an AI-powered augmented reality headset system that watches objects through its cameras to track which step a person is on, spot mistakes, and update instructions in real time.","author":[{"@type":"Person","name":"Benjamin Rheault"},{"@type":"Person","name":"Shivvrat Arya"},{"@type":"Person","name":"Akshay Vyas"},{"@type":"Person","name":"Jikai Wang"},{"@type":"Person","name":"Rohith Peddi"},{"@type":"Person","name":"Brett Benda"},{"@type":"Person","name":"Vibhav Gogate"},{"@type":"Person","name":"Nicholas Ruozzi"},{"@type":"Person","name":"Yu Xiang"},{"@type":"Person","name":"Eric D Ragan"}],"datePublished":"2024","url":"https://shivvrat.github.io/publications/Rheault_VR2024/","image":"https://shivvrat.github.io/images/publication_preview/HoloAR.png","isPartOf":{"@type":"PublicationIssue","name":"IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)"},"sameAs":"https://doi.org/10.1109/VRW62533.2024.00283"}
+</script> <title>Predictive Task Guidance with Artificial Intelligence in Augmented Reality - Shivvrat Arya</title> <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin> <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer"/> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha512-TNfdJEUUJmfj2DRlAKXBg7HroqoXYLon5XPEEWYa2+H/XSD2HAr0BwkRrAoNLAEz79x7XURTFRWDn9yhMNbbNQ==" crossorigin="anonymous"> <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.29.0/dist/feather.min.js" integrity="sha384-RyE9TSx1shZZA6GS7TToIk1J7zY1mU8evbLDXYgOz4zgduwPFEtnHd1bswt8PG/u" crossorigin="anonymous"></script> <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons"> <link rel="stylesheet" href="/assets/css/vendor/pygments-github.css?v=1797627184" id="highlight_theme_light"/> <link rel="stylesheet" href="/assets/main.css?v=1797627184"> <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"> <link rel="stylesheet" href="/assets/css/custom.css?v=1797627184"> <link rel="stylesheet" href="/assets/css/heading_style.css?v=1797627184"> <link rel="stylesheet" href="/assets/css/navigation.css?v=1797627184"> <link rel="stylesheet" href="/assets/css/research.css?v=1797627184"> <script>
+    // Inject accessible anchors for headings (h2–h4) after DOM load
+    document.addEventListener('DOMContentLoaded', function() {
+      const headings = document.querySelectorAll('#main-content h2, #main-content h3, #main-content h4');
+      headings.forEach(h => {
+        if (!h.id) {
+          const slug = h.textContent.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+          if (slug) h.id = slug;
+        }
+        if (!h.id) return;
+        if (h.querySelector('.heading-anchor')) return;
+        const a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.className = 'heading-anchor';
+        a.setAttribute('aria-label', 'Copy link to this section');
+        a.innerHTML = '¶';
+        a.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const url = window.location.origin + window.location.pathname + '#' + h.id;
+          try { await navigator.clipboard.writeText(url); a.innerHTML = '✓'; setTimeout(() => a.innerHTML = '¶', 1200); }
+          catch { window.location.hash = h.id; }
+        });
+        h.appendChild(a);
+      });
+      // Build in-page TOC if #toc is present
+      const toc = document.getElementById('toc');
+      if (toc) {
+        const scope = document.getElementById('main-content') || document;
+        const headings = Array.from(scope.querySelectorAll('h2, h3'))
+          .filter(h => !h.closest('nav') && !h.closest('header'));
+        if (headings.length) {
+          const nav = document.createElement('nav');
+          nav.setAttribute('aria-label', 'Table of contents');
+          const ul = document.createElement('ul');
+          ul.className = 'toc-list';
+          let currentUl = ul;
+          let lastLevel = 2;
+          headings.forEach(h => {
+            const level = h.tagName === 'H2' ? 2 : 3;
+            if (!h.id) {
+              const slug = h.textContent.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+              if (slug) h.id = slug;
+            }
+            if (!h.id) return;
+            if (level > lastLevel) {
+              const nested = document.createElement('ul');
+              currentUl.lastElementChild && currentUl.lastElementChild.appendChild(nested);
+              currentUl = nested;
+            } else if (level < lastLevel) {
+              currentUl = currentUl.parentElement || currentUl;
+            }
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.textContent = h.textContent.replace(/¶$/,'').trim();
+            li.appendChild(a);
+            currentUl.appendChild(li);
+            lastLevel = level;
+          });
+          nav.appendChild(ul);
+          toc.innerHTML = '';
+          toc.appendChild(nav);
+        }
+      }
+    });
+  </script> <script>
+    // Outbound click tracking for analytics (arXiv/DOI/GitHub/CV)
+    document.addEventListener('click', function(e) {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const isOutbound = href.startsWith('http') && !href.includes(window.location.host);
+      if (!isOutbound) return;
+      if (window.gtag) {
+        gtag('event', 'click', { 'event_category': 'outbound', 'event_label': href });
+      }
+    }, { capture: true });
+  </script> <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shivvrat Arya",
+    "jobTitle": "Assistant Professor",
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "New Jersey Institute of Technology"},
+    "url": "/",
+    "sameAs": [
+      "https://github.com/Shivvrat"
+    ]
+  }
+  </script> <link rel="preconnect" href="https://player.vimeo.com"> <link rel="preconnect" href="https://i.vimeocdn.com"> <link rel="preconnect" href="https://f.vimeocdn.com"> <script async src="https://www.googletagmanager.com/gtag/js?id=G-9JMYG0Z6M7"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9JMYG0Z6M7');
+</script> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WNDXK54');</script> <style>.row{padding:0}.custom-content-area{margin:0;max-width:100%}:root{font-size:16px}body{font-size:1.1rem}h1{font-size:2.2rem}h2{font-size:1.9rem}h3{font-size:1.6rem}h4{font-size:1.4rem}p,li,a{font-size:1.1rem}.social-icons i{font-size:2rem!important}@media(max-width:768px){:root{font-size:16px}}</style> </head> <body> <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WNDXK54" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> <style>.center{margin:auto;width:40%}</style> <a href="#main-content" class="visually-hidden-focusable skip-link">Skip to content</a> <nav class="navbar navbar-expand-xl navbar-dark bg-dark site-navbar" role="navigation" aria-label="Main Navigation"> <a class="navbar-brand title" href="/"> <img src="/favicon.ico" width="30" height="30" style="margin-right:5px" class="d-inline-block align-top" alt=""> Shivvrat Arya </a> <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button> <div class="collapse navbar-collapse" id="navbarColor02"> <ul class="navbar-nav mr-auto"> <li class="nav-item"> <a class="nav-link" href="/">Home</a> </li> <li class="nav-item"> <a class="nav-link" href="/about">About</a> </li> <li class="nav-item"> <a class="nav-link" href="/research">Research</a> </li> <li class="nav-item"> <a class="nav-link" href="/publications">Publications</a> </li> <li class="nav-item"> <a class="nav-link" href="/software">Software</a> </li> <li class="nav-item"> <a class="nav-link" href="/grants">Grants</a> </li> <li class="nav-item"> <a class="nav-link" href="/talks">Talks</a> </li> <li class="nav-item"> <a class="nav-link" href="/teaching">Teaching</a> </li> <li class="nav-item"> <a class="nav-link" href="/service">Service</a> </li> <li class="nav-item dropdown"> <button type="button" class="nav-link dropdown-toggle" id="navbarDropdown10" data-bs-toggle="dropdown" aria-expanded="false"> Students </button> <ul class="dropdown-menu" aria-labelledby="navbarDropdown10"> <li><a class="dropdown-item" href="/hiring/">Join the Lab</a></li> <li><a class="dropdown-item" href="/advising">Advising</a></li> </ul> </li> <li class="nav-item dropdown"> <button type="button" class="nav-link dropdown-toggle" id="navbarDropdown11" data-bs-toggle="dropdown" aria-expanded="false"> More </button> <ul class="dropdown-menu" aria-labelledby="navbarDropdown11"> <li><a class="dropdown-item" href="/gallery">Gallery</a></li> <li><a class="dropdown-item" href="/resources">Resources</a></li> </ul> </li> <li class="nav-item"> <a class="nav-link nav-link-external" href="https://aria-research-lab.github.io/" target="_blank" rel="noopener noreferrer">ARIA Lab <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a> </li> </ul> </div> </nav> <div class="container-fluid" id="main-content" role="main"> <div class="row"> <div id="gridid" class=".col-xl"> <h1 class="page-title">Predictive Task Guidance with Artificial Intelligence in Augmented Reality</h1> <link rel="stylesheet" href="/assets/css/bibliography.css?v=1797627184"> <p class="pub-detail-back"><a href="/publications/"><i class="fas fa-arrow-left" aria-hidden="true"></i> All publications</a></p> <article class="bib-entry pub-detail"> <div class="bib-body"> <div class="paper-info"> <div class="paper-authors"> <i class="fas fa-users"></i> <span>Benjamin Rheault, <b>Shivvrat Arya</b>, Akshay Vyas, Jikai Wang, Rohith Peddi, Brett Benda, Vibhav Gogate, Nicholas Ruozzi, Yu Xiang and Eric D Ragan</span> </div> <div class="pub-venue-row"> <a href="https://ieeevr.org/" target="_blank" rel="noopener noreferrer" class="pub-venue-badge venue-cat-workshop" title="IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops">IEEE VRW</a> <span class="paper-venue"><span class="journal">IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW), 2024</span></span> </div> </div> <div class="pub-actions-row"> <div class="paper-resources"> <a href="/papers/Rheault_VR2024.pdf" target="_blank" class="btn btn-pdf"> <i class="fas fa-file-pdf"></i> <span class="btn-text">PDF</span> </a> <a href="http://doi.org/10.1109/VRW62533.2024.00283" target="_blank" class="btn btn-doi"> <i class="ai ai-doi"></i> <span class="btn-text">DOI</span> </a> </div> <div class="paper-tags" aria-label="Publication topics"> <a class="pillar-tag-pill" href="/publications/?tag=video-understanding" title="All publications on Video Understanding">Video Understanding</a> <a class="pillar-tag-pill" href="/publications/?tag=human-ai-interaction" title="All publications on Human-AI Interaction">Human-AI Interaction</a> </div> </div> <figure class="pub-detail-figure"> <img src="/images/publication_preview/HoloAR.png" alt="Figure from Predictive Task Guidance with Artificial Intelligence in Augmented Reality" decoding="async"> </figure> <section class="pub-detail-section"> <h2>TL;DR</h2> <p>Builds an AI-powered augmented reality headset system that watches objects through its cameras to track which step a person is on, spot mistakes, and update instructions in real time.</p> </section> <section class="pub-detail-section"> <h2>Abstract</h2> <p class="pub-detail-abstract">We put forward an augmented reality (AR) system using artificial intelligence (AI) to guide users through real-world procedures. The system uses the cameras of the headset to recognize objects and their positions in real time. It constructs a model to predict: (i) the task being completed, (ii) the step of the task they are on, and (iii) whether they have made any errors. By updating this model in real-time as the user completes the task, the system automatically updates the instructions and cues provided to the user. This system represents a step towards ubiquitous task guidance via AR.</p> </section> <section class="pub-detail-section"> <h2>Cite</h2> <div class="pub-detail-bibtex"> <button type="button" class="btn btn-bib" onclick="copyBibtex('Rheault_VR2024', this, event)" aria-label="Copy BibTeX citation to clipboard"> <i class="fas fa-quote-right"></i> <span class="btn-text">BibTeX</span> </button> <pre id="bib_Rheault_VR2024">@workshop{Rheault_VR2024,
+  author = {Rheault, Benjamin and Arya, Shivvrat and Vyas, Akshay and Wang, Jikai and Peddi, Rohith and Benda, Brett and Gogate, Vibhav and Ruozzi, Nicholas and Xiang, Yu and Ragan, Eric D},
+  title = {Predictive Task Guidance with Artificial Intelligence in Augmented Reality},
+  booktitle = {IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)},
+  year = {2024},
+  month = mar,
+  academic_year = {2023-2024},
+  status = {published},
+  type = {workshop},
+  role = {co_author},
+  abbr = {IEEE VRW},
+  tags = {Video Understanding, Human-AI Interaction},
+  doi = {10.1109/VRW62533.2024.00283},
+  preview = {HoloAR.png},
+  pdf = {Rheault_VR2024.pdf},
+  pages = {973--974}
+}
+</pre> </div> </section> </div> </article> <script>
+function copyBibtex(key, btn, event) {
+  if (event) {
+    if (event.preventDefault) event.preventDefault();
+    if (event.stopPropagation) event.stopPropagation();
+  }
+  const bibElement = document.getElementById('bib_' + key) || document.getElementById('a' + key);
+  if (!bibElement) return;
+  const text = (bibElement.value !== undefined ? bibElement.value : bibElement.textContent) || '';
+
+  const finish = (success) => {
+    if (!btn) return;
+    const textSpan = btn.querySelector('.btn-text');
+    const icon = btn.querySelector('i, em, .fas');
+
+    if (btn._copyTimeout) {
+      clearTimeout(btn._copyTimeout);
+    }
+
+    if (success) {
+      if (textSpan) textSpan.textContent = 'Copied!';
+      if (icon) icon.className = 'fas fa-check';
+      btn.classList.add('copied');
+    } else {
+      if (textSpan) textSpan.textContent = 'Failed';
+      if (icon) icon.className = 'fas fa-times';
+    }
+
+    btn._copyTimeout = setTimeout(() => {
+      if (textSpan) textSpan.textContent = 'BibTeX';
+      if (icon) icon.className = 'fas fa-quote-right';
+      btn.classList.remove('copied');
+      btn._copyTimeout = null;
+    }, 2000);
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => finish(true)).catch(() => {
+      fallbackCopy(text, finish);
+    });
+  } else {
+    fallbackCopy(text, finish);
+  }
+}
+
+function fallbackCopy(text, callback) {
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    textarea.style.top = '0';
+    textarea.setAttribute('readonly', '');
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    const successful = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    callback(successful);
+  } catch (err) {
+    callback(false);
+  }
+}
+
+function toggleBibtex(key, btn, event) {
+  copyBibtex(key, btn, event);
+}
+
+function toggleAbstract(key, btn) {
+  toggleElement('b' + key, btn);
+}
+
+function toggleElement(elementId, btn) {
+  const element = document.getElementById(elementId);
+  if (!element) {
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  const isOpen = element.classList.contains('is-open');
+  if (!isOpen) {
+    element.classList.add('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  } else {
+    element.classList.remove('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+async function copyToClipboard(elementId) {
+  const element = document.getElementById(elementId);
+  const btn = element.querySelector('.copy-btn');
+  const text = element.querySelector('pre').textContent;
+  
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.innerHTML = '<i class="fas fa-check"></i>';
+    btn.classList.add('success');
+  } catch (err) {
+    btn.innerHTML = '<i class="fas fa-times"></i>';
+    btn.classList.add('error');
+  } finally {
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fas fa-copy"></i>';
+      btn.classList.remove('success', 'error');
+    }, 2000);
+  }
+}
+</script> <style>.bib-section-title{font-size:2.25rem;font-weight:700;color:var(--primary-navy);margin:2.5rem 0 2rem;padding-bottom:.5rem;border-bottom:2px solid var(--border-light)}.bib-subsection-title{font-size:1.75rem;font-weight:600;color:var(--text-primary);margin:2rem 0 1.5rem;padding-bottom:.25rem;border-bottom:1px solid var(--border-light)}.bib-year-title{font-size:1.25rem;font-weight:600;color:var(--text-secondary);margin:2rem 0 1.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--border-light);opacity:.9}@media(max-width:768px){.bib-section-title{font-size:1.75rem;margin:2rem 0 1.5rem}.bib-subsection-title{font-size:1.25rem;margin:1.5rem 0 1rem}.bib-year-title{font-size:1.1rem;margin:1.5rem 0 1rem}}.bib-entry{background:var(--background);border:1px solid var(--border-light);border-left:3px solid var(--secondary-blue);border-radius:8px;padding:1.5rem;margin-bottom:2rem;box-shadow:0 2px 8px var(--shadow-light);transition:all .3s ease}.bib-entry:hover{box-shadow:0 4px 12px var(--shadow-medium);transform:translateY(-2px)}.jumbotron{background:0;box-shadow:none;border:0;padding:0;margin:2rem 0}.jumbotron::before{display:none}.paper-header{margin-bottom:1.5rem}.paper-title{font-size:1.25rem;font-weight:600;color:var(--primary-navy);line-height:1.4}.paper-title a{color:inherit;text-decoration:none;transition:color .2s ease}.paper-title a:hover{color:var(--secondary-blue)}.paper-info{margin:1.25rem 0;display:flex;flex-direction:column;gap:.75rem}.paper-authors{display:flex;align-items:flex-start;gap:.75rem;color:var(--text-primary);font-size:.95rem;line-height:1.5}.paper-venue{display:flex;gap:1.5rem;margin-bottom:1rem;font-size:.95rem;color:var(--primary-navy);font-style:italic;font-family:"Georgia",serif;color:#333}.paper-venue .journal{font-style:italic}.paper-venue .in-parens{font-weight:bold}.paper-authors i{color:var(--secondary-blue);opacity:.8;margin-top:.25rem}.paper-venue i{color:var(--secondary-blue);opacity:.8;margin-top:.25rem}.paper-authors span{flex:1;white-space:normal;word-wrap:break-word}.paper-authors b{color:var(--primary-navy);font-weight:600}.paper-type{margin:1.25rem 0}.paper-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .5rem;border-radius:4px;font-size:.8rem;font-weight:500;border:1px solid var(--border-light);background:var(--background);color:var(--text-primary)}.paper-badge.journal{background:#eff6ff;color:var(--primary-navy);border-color:#bfdbfe}.paper-badge.conference{background:#f0f9ff;color:#075985;border-color:#bae6fd}.paper-badge.preprint{background:#f8fafc;color:#475569;border-color:#e2e8f0}.paper-badge.workshop{background:#f0fdf4;color:#166534;border-color:#bbf7d0}.paper-resources{margin:1.5rem 0;display:flex;flex-wrap:wrap;gap:.75rem}.paper-highlights{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border-light)}.paper-award{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;color:#92400e;margin-bottom:.5rem;padding:.5rem .75rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:4px;transition:all .2s ease;width:fit-content}.paper-award:hover{background:#ffedd5;transform:translateX(2px)}.paper-award i{color:#d97706;font-size:1rem;flex-shrink:0}.paper-certificate{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;color:#92400e;margin-bottom:.5rem;padding:.5rem .75rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:4px;transition:all .2s ease;width:fit-content;text-decoration:none}.paper-certificate:hover{background:#ffedd5;transform:translateX(2px);text-decoration:none}.paper-certificate i{color:#d97706;font-size:1rem;flex-shrink:0}.paper-award+.paper-certificate{margin-left:.75rem}@media(max-width:768px){.bib-entry{padding:1.5rem;margin-bottom:2rem}.paper-resources{gap:.5rem}}.bib-content{display:block;max-height:0;opacity:0;overflow:hidden;transition:max-height .28s ease,opacity .28s ease;border:1px solid var(--border-light);border-radius:8px;margin-top:.75rem;background:var(--background)}.bib-content.is-open{max-height:1000px;opacity:1}.bibtex-content pre,.abstract-content pre{margin:0;padding:.75rem 1rem 1rem;font-size:.9rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;overflow-x:hidden}.bibtex-content code{white-space:inherit}.content-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--border-light)}.copy-btn.success{color:#16a34a}.copy-btn.error{color:#dc2626}.btn-bib.copied{color:#16a34a!important;border-color:#16a34a!important}.btn-bib.copied:hover{background:rgba(22,163,74,0.1)}</style> <script>
+  // Bold inner text of parentheses, leave the parentheses unbolded.
+  document.querySelectorAll('.paper-venue .journal').forEach(el => {
+    el.innerHTML = el.innerHTML.replace(
+      /\(([^()]*)\)/g,
+      '<span class="in-parens">($1)</span>'
+    );
+  });
+</script> </div> </div> </div> <br/> <section id="footer"> <div class="container-footer"> <div class="panel-footer"> <div class="row"> <div class="col-sm-4"> <h2 class="footer-heading">About</h2> <p>Shivvrat Arya<br/> Assistant Professor, Director of <a href='https://aria-research-lab.github.io/'>ARIA Lab</a><br/> <a href="https://cs.njit.edu/" target="_blank">Department of Computer Science</a><br/> New Jersey Institute of Technology</p> </div> <div class="col-sm-4"> <h2 class="footer-heading">Contact</h2> <p><a href="mailto:shivvrat.arya@njit.edu" target="_blank"><i class="fa fa-envelope fa-1x"></i> Contact Dr. Arya via email</a> <br/></p> </div> <div class="col-sm-4"> <h2 class="footer-heading">Office</h2> <p>GITC 4304<br/> <a href="https://cs.njit.edu/" target="_blank">Department of Computer Science</a><br/> Ying Wu College of Computing<br/> New Jersey Institute of Technology <br/> Newark, NJ 07102</p> </div> </div> <center><p>&copy 2026 Shivvrat Arya &middot; Last updated: <time datetime="2026-12-18T20:53:04+00:00">December 18, 2026</time></p></center> </div> </div> </div> </body> </html>
