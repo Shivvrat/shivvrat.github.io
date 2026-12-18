@@ -1,0 +1,16 @@
+{%- comment -%}
+Sets paper_award from an entry's award, annotation, or comment (dissertation notes excluded).
+Shared by _layouts/bibtemplate.html (publication list) and _layouts/publication.html (one page per paper, R03).
+{%- endcomment -%}
+{% assign paper_award = nil %}
+{% if entry.award and entry.award != "" %}
+  {% assign paper_award = entry.award %}
+{% elsif entry.annotation and entry.annotation != "" %}
+  {% unless entry.annotation contains "Dissertation" or entry.type == "phdthesis" %}
+    {% assign paper_award = entry.annotation %}
+  {% endunless %}
+{% elsif entry.comment and entry.comment != "" %}
+  {% unless entry.comment contains "Dissertation" or entry.type == "phdthesis" %}
+    {% assign paper_award = entry.comment %}
+  {% endunless %}
+{% endif %}

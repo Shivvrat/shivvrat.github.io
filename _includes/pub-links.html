@@ -1,0 +1,117 @@
+{%- comment -%}
+Link buttons of one publication `entry`: PDF, DOI or arXiv, Code, Interactive, Poster, Slides, Library, Website,
+and Paper. Shared by _layouts/bibtemplate.html and _layouts/publication.html.
+{%- endcomment -%}
+    {% assign entry_file = entry.pdf | default: entry.file %}
+    {% if entry_file %}
+      {% if entry_file contains '://' %}
+        <a href="{{ entry_file }}" target="_blank" rel="noopener" class="btn btn-pdf">
+          <i class="fas fa-file-pdf"></i>
+          <span class="btn-text">PDF</span>
+        </a>
+      {% else %}
+        {% assign bibfile = "/papers/" | append: entry_file %}
+        {% assign bibtest = false %}
+        {% for file in site.static_files %}
+          {% if file.path contains bibfile %}
+            {% assign bibtest = true %}
+          {% endif %}
+        {% endfor %}
+        {% if bibtest %}
+          <a href="{{ site.baseurl }}/papers/{{ entry_file }}" target="_blank" class="btn btn-pdf">
+            <i class="fas fa-file-pdf"></i>
+            <span class="btn-text">PDF</span>
+          </a>
+        {% endif %}
+      {% endif %}
+    {% endif %}
+
+    {% if entry.doi %}
+      {% if entry.type == 'unpublished' %}
+        <a href="{{ entry.doi | prepend: 'https://arxiv.org/abs/' }}" target="_blank" class="btn btn-arxiv">
+          <i class="ai ai-arxiv"></i>
+          <span class="btn-text">arXiv</span>
+        </a>
+      {% else %}
+        <a href="{{ entry.doi | prepend: 'http://doi.org/' }}" target="_blank" class="btn btn-doi">
+          <i class="ai ai-doi"></i>
+          <span class="btn-text">DOI</span>
+        </a>
+      {% endif %}
+    {% else %}
+      {%- comment -%} Liquid has no parentheses in conditions, so the arXiv test is split in two. {%- endcomment -%}
+      {% assign arxiv_source = entry.eprint %}
+      {% if arxiv_source == nil and entry.url contains 'arxiv.org' %}{% assign arxiv_source = entry.url %}{% endif %}
+      {% if arxiv_source %}
+        {% assign arxiv_id = arxiv_source | split: 'abs/' | last %}
+        <a href="https://arxiv.org/abs/{{ arxiv_id }}" target="_blank" class="btn btn-arxiv">
+          <i class="ai ai-arxiv"></i>
+          <span class="btn-text">arXiv</span>
+        </a>
+      {% endif %}
+    {% endif %}
+
+    {% if entry.code %}
+      <a href="{{ entry.code }}" target="_blank" class="btn btn-code">
+        <i class="fas fa-code"></i>
+        <span class="btn-text">Code</span>
+      </a>
+    {% endif %}
+
+    {% comment %} Set by the hub sync from demos in the lab site's _data/research.yml. {% endcomment %}
+    {% if entry.demo %}
+      <a href="{{ entry.demo }}" target="_blank" rel="noopener" class="btn btn-demo" aria-label="Interactive page for {{ entry.title | strip_html | escape }} on the ARIA Lab website">
+        <i class="fas fa-play-circle"></i>
+        <span class="btn-text">Interactive</span>
+      </a>
+    {% endif %}
+
+    {% if entry.poster %}
+      {% assign poster_href = entry.poster %}
+      {% unless poster_href contains '://' %}
+        {% assign poster_href = poster_href | relative_url %}
+      {% endunless %}
+      <a href="{{ poster_href }}" target="_blank" rel="noopener" class="btn btn-poster">
+        <i class="fas fa-image"></i>
+        <span class="btn-text">Poster</span>
+      </a>
+    {% endif %}
+
+    {% if entry.slides %}
+      {% assign slides_href = entry.slides %}
+      {% unless slides_href contains '://' %}
+        {% assign slides_href = slides_href | relative_url %}
+      {% endunless %}
+      <a href="{{ slides_href }}" target="_blank" rel="noopener" class="btn btn-slides">
+        <i class="fas fa-chalkboard"></i>
+        <span class="btn-text">Slides</span>
+      </a>
+    {% endif %}
+
+    {% if entry.library %}
+      <a href="{{ entry.library }}" target="_blank" class="btn btn-library">
+        <i class="fas fa-book"></i>
+        <span class="btn-text">Library</span>
+      </a>
+    {% endif %}
+
+    {% if entry.website %}
+      <a href="{{ entry.website }}" target="_blank" class="btn btn-website">
+        <i class="fas fa-globe"></i>
+        <span class="btn-text">Website</span>
+      </a>
+    {% endif %}
+
+    {%- comment -%}
+      Paper: the entry url (OpenReview, proceedings, ProQuest) when there is no DOI button and it is not an arXiv or
+      bioRxiv page. Until 2026-12-18 this sat in an elsif with Website and used parentheses, which Liquid does not
+      support, so it never showed; the title was the only link to such papers.
+    {%- endcomment -%}
+    {% assign paper_url_is_preprint = false %}
+    {% if entry.url contains 'arxiv.org' or entry.url contains 'biorxiv.org' %}{% assign paper_url_is_preprint = true %}{% endif %}
+    {% if entry.url and entry.doi == nil and paper_url_is_preprint == false %}
+      <a href="{{ entry.url }}" target="_blank" rel="noopener" class="btn btn-website">
+        <i class="fas fa-external-link-alt"></i>
+        <span class="btn-text">Paper</span>
+      </a>
+    {% endif %}

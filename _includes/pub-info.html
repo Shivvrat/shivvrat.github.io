@@ -1,0 +1,85 @@
+{%- comment -%}
+Author list (owner in bold, equal-contribution note) and venue row (badge, rank pills, venue and year) of one
+publication `entry`. Shared by _layouts/bibtemplate.html and _layouts/publication.html.
+{%- endcomment -%}
+    <div class="paper-authors">
+      <i class="fas fa-users"></i>
+      <span>
+        {%- if entry.author_array -%}
+          {%- comment -%}
+            Equal contribution is marked with "*" on author names (e.g. "Roy*, Chiradeep"), optionally with a
+            "(*equal contribution)" note inside an author name (which BibTeX splits across prefix/last). The note
+            is stripped from the name and rendered once after the author list; markers become superscripts.
+          {%- endcomment -%}
+          {%- assign has_equal_contribution = false -%}
+          {%- for author in entry.author_array -%}
+            {%- assign author_prefix = author.prefix -%}
+            {%- assign author_last = author.last -%}
+            {%- capture author_family -%}{% if author.prefix and author.prefix != "" %}{{ author.prefix }} {% endif %}{{ author.last }}{%- endcapture -%}
+            {%- capture author_raw_name -%}{{ author.first }} {{ author_family }}{%- endcapture -%}
+            {%- assign author_raw_name_lower = author_raw_name | downcase -%}
+            {%- if author_raw_name contains '*' or author_raw_name contains '∗' or author_raw_name_lower contains 'equal contribution' -%}
+              {%- assign has_equal_contribution = true -%}
+            {%- endif -%}
+            {%- assign author_family_lower = author_family | downcase -%}
+            {%- if author_family_lower contains 'equal contribution' -%}
+              {%- assign author_last = author_family | split: '(' | first | strip -%}
+              {%- assign author_prefix = '' -%}
+            {%- endif -%}
+            {%- assign author_last_html = author_last | replace: '*', '<sup>*</sup>' | replace: '∗', '<sup>∗</sup>' -%}
+            {%- capture author_name -%}
+              {%- if author.first and author.first != "" -%}
+                {{- author.first }} {% if author_prefix and author_prefix != "" %}{{ author_prefix }} {% endif %}{{- author_last_html -}}{% if author.suffix and author.suffix != "" %}, {{ author.suffix }}{% endif %}
+              {%- else -%}
+                {%- if author_prefix and author_prefix != "" %}{{ author_prefix }} {% endif %}{{- author_last_html -}}{% if author.suffix and author.suffix != "" %}, {{ author.suffix }}{% endif -%}
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- assign author_name = author_name | strip -%}
+            {%- assign is_self = false -%}
+            {%- if author.last contains "Arya" -%}
+              {%- if author.first contains "Shivvrat" or author.first contains "S." or author.first == "S" -%}
+                {%- assign is_self = true -%}
+              {%- endif -%}
+            {%- endif -%}
+            {%- if is_self -%}
+              <b>{{ author_name }}</b>
+            {%- else -%}
+              {{ author_name }}
+            {%- endif -%}
+            {%- if forloop.rindex == 2 %} and {% elsif forloop.rindex > 2 %}, {% endif -%}
+          {%- endfor -%}
+          {%- if has_equal_contribution %} <span class="equal-contribution-note">(<sup>*</sup>equal contribution)</span>{% endif -%}
+        {%- else -%}
+          {{ entry.author }}
+        {%- endif -%}
+      </span>
+    </div>
+    {%- capture venue_text -%}
+      {%- if entry.journal -%}{{ entry.journal }}, {{ entry.year }}
+      {%- elsif entry.booktitle -%}{{ entry.booktitle }}, {{ entry.year }}
+      {%- elsif entry.school -%}{{ entry.school }}, {{ entry.year }}
+      {%- endif -%}
+    {%- endcapture -%}
+    {% if venue_text != "" and entry.abbr == nil %}
+      <div class="paper-venue">
+        <i class="fas fa-book"></i>
+        <span class="journal">{{ venue_text }}</span>
+      </div>
+    {% endif %}
+    {% if entry.abbr %}
+      <div class="pub-venue-row">
+        {% assign venue_info = site.data.venues[entry.abbr] %}
+        {% assign venue_cat = venue_info.category | default: 'conference' %}
+        {%- comment -%} F01 (2026-12-18): link the year's proceedings when venues.yml lists them, else the venue site. {%- endcomment -%}
+        {% assign venue_href = venue_info.url %}
+        {% assign entry_year_key = entry.year | append: "" %}
+        {% if venue_info.proceedings and venue_info.proceedings[entry_year_key] %}{% assign venue_href = venue_info.proceedings[entry_year_key] %}{% endif %}
+        {% if venue_href and venue_href != '' %}
+          <a href="{{ venue_href }}" target="_blank" rel="noopener noreferrer" class="pub-venue-badge venue-cat-{{ venue_cat }}" title="{{ venue_info.full_name | default: entry.abbr | escape }}{% if venue_href != venue_info.url %} {{ entry.year }} proceedings{% endif %}">{{ entry.abbr }}</a>
+        {% else %}
+          <span class="pub-venue-badge venue-cat-{{ venue_cat }}" title="{{ venue_info.full_name | default: entry.abbr | escape }}">{{ entry.abbr }}</span>
+        {% endif %}
+        {% include venue_rank_badges.html venue=venue_info %}
+        {% if venue_text != "" %}<span class="paper-venue"><span class="journal">{{ venue_text }}</span></span>{% endif %}
+      </div>
+    {% endif %}

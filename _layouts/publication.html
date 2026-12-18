@@ -1,0 +1,91 @@
+---
+layout: gridlay
+---
+{%- comment -%}
+One page per paper (R03, 2026-12-18). jekyll-scholar generates /publications/<bibkey>/ from every entry of cv/ref.bib
+with this layout (scholar.details_layout in _config.yml); page.entry is the BibTeX entry and page.title its title.
+The list in _layouts/bibtemplate.html links each title here. Authors, venue, awards, and link buttons come from the same
+includes as the list; _includes/publication-meta.html writes the description, link-preview, and Google Scholar tags.
+{%- endcomment -%}
+{%- assign entry = page.entry -%}
+{%- include pub-award-assign.html -%}
+{%- assign clean_key = entry.key | replace: ':', '_' | replace: '.', '_' | replace: ',', '_' | replace: ' ', '_' -%}
+{%- assign entry_title_text = entry.title | strip_html | remove: '{' | remove: '}' | strip | escape -%}
+{%- assign preview_src = nil -%}
+{%- if entry.preview and entry.preview != "" -%}
+{%- assign preview_ext = entry.preview | split: '.' | last | split: '?' | first | downcase -%}
+{%- assign preview_video_exts = 'mp4,webm,ogg,mov' | split: ',' -%}
+{%- unless preview_video_exts contains preview_ext or entry.preview contains '://' -%}
+{%- assign preview_src = entry.preview | prepend: '/images/publication_preview/' | relative_url -%}
+{%- endunless -%}
+{%- endif -%}
+<link rel="stylesheet" href="{{ '/assets/css/bibliography.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<p class="pub-detail-back"><a href="{{ '/publications/' | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> All publications</a></p>
+
+<article class="bib-entry pub-detail{% if paper_award %} award-paper award-paper-highlight{% endif %}">
+  <div class="bib-body">
+  <div class="paper-info">
+    {% include pub-info.html %}
+  </div>
+
+  {% include pub-awards.html %}
+
+  {% if entry.preliminary and entry.preliminary != "" %}
+    <p class="pub-preliminary-note">{{ entry.preliminary }}</p>
+  {% endif %}
+
+  <div class="pub-actions-row">
+  <div class="paper-resources">
+    {% include pub-links.html %}
+  </div>
+  {% if entry.tags %}
+    {% assign tag_list = entry.tags | split: ',' %}
+    <div class="paper-tags" aria-label="Publication topics">
+      {% for raw_tag in tag_list %}
+        {% assign clean_tag = raw_tag | strip %}
+        {% if clean_tag != '' %}
+          {% assign tag_slug = clean_tag | replace: '&', 'and' | slugify %}
+          <a class="pillar-tag-pill" href="{{ '/publications/?tag=' | append: tag_slug | relative_url }}" title="All publications on {{ clean_tag | escape }}">{{ clean_tag }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  </div>
+
+  {% if preview_src %}
+  <figure class="pub-detail-figure">
+    <img src="{{ preview_src }}" alt="Figure from {{ entry_title_text }}" decoding="async">
+  </figure>
+  {% endif %}
+
+  {% if entry.tldr and entry.tldr != "" %}
+  <section class="pub-detail-section">
+    <h2>TL;DR</h2>
+    <p>{{ entry.tldr }}</p>
+  </section>
+  {% endif %}
+
+  {% if entry.abstract %}
+  <section class="pub-detail-section">
+    <h2>Abstract</h2>
+    <p class="pub-detail-abstract">{{ entry.abstract }}</p>
+  </section>
+  {% endif %}
+
+  {% if entry.bibtex %}
+  <section class="pub-detail-section">
+    <h2>Cite</h2>
+    <div class="pub-detail-bibtex">
+      <button type="button" class="btn btn-bib" onclick="copyBibtex('{{ clean_key }}', this, event)" aria-label="Copy BibTeX citation to clipboard">
+        <i class="fas fa-quote-right"></i>
+        <span class="btn-text">BibTeX</span>
+      </button>
+      <pre id="bib_{{ clean_key }}">{{ entry.bibtex | escape }}</pre>
+    </div>
+  </section>
+  {% endif %}
+  </div>
+</article>
+
+{% include pub-assets.html %}

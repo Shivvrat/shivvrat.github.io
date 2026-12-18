@@ -42,8 +42,11 @@ AISTATS:
   core_edition: ICORE2026
 CIKM:
   full_name: ACM International Conference on Information and Knowledge Management
-  url: https://www.cikmconference.org/
+  url: https://cikm2026.diag.uniroma1.it/
   category: conference
+  proceedings:
+    '2025': https://dl.acm.org/doi/proceedings/10.1145/3746252
+    '2026': https://dl.acm.org/doi/proceedings/10.1145/3799682
   core_rank: A
   core_edition: ICORE2026
 IJCAI:

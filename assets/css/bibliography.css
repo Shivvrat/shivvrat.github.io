@@ -1759,3 +1759,80 @@ ol.bibliography .pub-tldr-collapsible.is-open {
     margin-left: 0;
   }
 }
+
+/* One page per paper (R03, 2026-12-18): _layouts/publication.html at /publications/<bibkey>/. */
+.pub-detail-back {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+}
+.pub-detail-back a {
+  color: var(--primary-navy, #003366);
+}
+.bib-entry.pub-detail {
+  display: block;
+}
+.pub-detail .pub-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.pub-detail .pub-actions-row .paper-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0 auto;
+}
+.pub-detail-figure {
+  margin: 1.25rem 0 0.5rem;
+  text-align: center;
+}
+.pub-detail-figure img {
+  max-width: 100%;
+  max-height: 420px;
+  height: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #ffffff;
+}
+/* Site-wide section rules add side margins; a paper page's sections use the card's full width. */
+.bib-entry.pub-detail .pub-detail-section {
+  width: auto;
+  max-width: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.pub-detail-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--primary-navy, #003366);
+}
+.pub-detail-section p {
+  margin: 0;
+  line-height: 1.65;
+  color: #2c3e50;
+}
+.pub-detail-bibtex {
+  position: relative;
+}
+.pub-detail-bibtex .btn-bib {
+  margin-bottom: 0.5rem;
+}
+.pub-detail-bibtex pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  color: #2c3e50;
+}
+@media (max-width: 640px) {
+  .pub-detail .pub-actions-row .paper-tags {
+    margin-left: 0;
+  }
+}

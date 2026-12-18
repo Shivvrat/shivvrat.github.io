@@ -29,6 +29,22 @@
     { key: "core-b", label: "CORE B", test: function (r) { return r.core === "B"; } }
   ];
 
+  // Publication-type filter (R01, 2026-12-18): data-pub-type on each entry is the venue category from _data/venues.yml.
+  var TYPE_OPTIONS = [
+    { key: "conference", label: "Conference" },
+    { key: "journal", label: "Journal" },
+    { key: "workshop", label: "Workshop" },
+    { key: "preprint", label: "Preprint" },
+    { key: "thesis", label: "Dissertation" }
+  ];
+
+  function typeOption(key) {
+    for (var i = 0; i < TYPE_OPTIONS.length; i++) {
+      if (TYPE_OPTIONS[i].key === key) return TYPE_OPTIONS[i];
+    }
+    return null;
+  }
+
   function rankOption(key) {
     for (var i = 0; i < RANK_OPTIONS.length; i++) {
       if (RANK_OPTIONS[i].key === key) return RANK_OPTIONS[i];
@@ -85,7 +101,8 @@
       ).toLowerCase();
       var core = card ? (card.getAttribute("data-core-rank") || "").trim() : "";
       var csr = card ? card.getAttribute("data-csrankings") === "1" : false;
-      return { li: li, tags: tags, searchText: searchText, core: core, csr: csr };
+      var type = card ? (card.getAttribute("data-pub-type") || "").trim() : "";
+      return { li: li, tags: tags, searchText: searchText, core: core, csr: csr, type: type };
     });
 
     var tagCounts = new Map();
@@ -101,6 +118,15 @@
 
     var rankCounts = RANK_OPTIONS.map(function (opt) {
       return { opt: opt, count: records.filter(opt.test).length };
+    }).filter(function (pair) {
+      return pair.count > 0;
+    });
+
+    var typeCounts = TYPE_OPTIONS.map(function (opt) {
+      return {
+        opt: opt,
+        count: records.filter(function (r) { return r.type === opt.key; }).length
+      };
     }).filter(function (pair) {
       return pair.count > 0;
     });
@@ -121,7 +147,7 @@
       pill.setAttribute("title", pill.getAttribute("title") + " (" + total + (total === 1 ? " paper)" : " papers)"));
     });
 
-    var state = { tag: "", query: "", rank: "" };
+    var state = { tag: "", query: "", rank: "", type: "" };
 
     function matchParam(candidates, paramValue) {
       if (!paramValue) return "";
@@ -140,6 +166,8 @@
     state.tag = matchParam(sortedTags, params.get("tag"));
     var rankParam = rankOption(params.get("rank") || "");
     state.rank = rankParam ? rankParam.key : "";
+    var typeParam = typeOption(params.get("type") || "");
+    state.type = typeParam ? typeParam.key : "";
 
     function setMenuOpen(open) {
       filterBar.hidden = !open;
@@ -167,7 +195,7 @@
       }
     });
 
-    if (sortedTags.length || rankCounts.length) {
+    if (sortedTags.length || rankCounts.length || typeCounts.length > 1) {
       var chips = document.createElement("div");
       chips.className = "pub-filter-chips";
 
@@ -182,6 +210,21 @@
           })
         );
       });
+
+      // Type chips only when the page has more than one type.
+      if (typeCounts.length > 1) {
+        chips.appendChild(groupLabel("Type"));
+        typeCounts.forEach(function (pair) {
+          var key = pair.opt.key;
+          chips.appendChild(
+            makeChip(key, pair.opt.label, pair.count, "type", function () {
+              state.type = state.type === key ? "" : key;
+              applyFilters(true);
+              setMenuOpen(false);
+            })
+          );
+        });
+      }
 
       if (rankCounts.length) chips.appendChild(groupLabel("Venue ranking"));
       rankCounts.forEach(function (pair) {
@@ -309,12 +352,17 @@
       } else {
         url.searchParams.delete("rank");
       }
+      if (state.type) {
+        url.searchParams.set("type", state.type);
+      } else {
+        url.searchParams.delete("type");
+      }
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
 
     function updateStatus(visibleCount) {
       if (!statusEl) return;
-      var active = Boolean(state.tag || state.query || state.rank);
+      var active = Boolean(state.tag || state.query || state.rank || state.type);
       if (!active) {
         statusEl.hidden = true;
         statusEl.innerHTML = "";
@@ -326,6 +374,7 @@
       var summary = document.createElement("span");
       var parts = [];
       if (state.tag) parts.push(state.tag);
+      if (state.type) parts.push(typeOption(state.type).label);
       if (state.rank) parts.push(rankOption(state.rank).label);
       if (state.query) parts.push('"' + state.query + '"');
       summary.textContent =
@@ -339,6 +388,7 @@
         state.tag = "";
         state.query = "";
         state.rank = "";
+        state.type = "";
         if (searchInput) searchInput.value = "";
         applyFilters(true);
         setMenuOpen(false);
@@ -356,7 +406,8 @@
         var matchesQuery = !q || rec.searchText.indexOf(q) !== -1;
         var rankOpt = state.rank ? rankOption(state.rank) : null;
         var matchesRank = !rankOpt || rankOpt.test(rec);
-        var visible = matchesTag && matchesQuery && matchesRank;
+        var matchesType = !state.type || rec.type === state.type;
+        var visible = matchesTag && matchesQuery && matchesRank && matchesType;
         rec.li.classList.toggle("pub-filter-hidden", !visible);
         if (visible) visibleCount += 1;
       });
@@ -364,7 +415,7 @@
       filterBar.querySelectorAll(".pub-filter-chip").forEach(function (chip) {
         var val = chip.getAttribute("data-filter-value");
         var kind = chip.getAttribute("data-filter-kind");
-        var isActive = kind === "rank" ? state.rank === val : state.tag === val;
+        var isActive = kind === "rank" ? state.rank === val : kind === "type" ? state.type === val : state.tag === val;
         chip.classList.toggle("is-active", isActive);
         chip.setAttribute("aria-pressed", isActive ? "true" : "false");
       });

@@ -207,6 +207,13 @@ scholar:
   group_order: descending
 
   query: "@*"
+
+  # One page per paper (R03, 2026-12-18): /publications/<bibkey>/ for every entry of cv/ref.bib, drawn by
+  # _layouts/publication.html; the list's titles link there (the `details` URL in _layouts/bibtemplate.html).
+  details_dir: publications
+  details_layout: publication.html
+  details_permalink: /:details_dir/:key:extension
+  details_link: false   # no extra "Details" link under each entry; the title links to the page
   
   # Advanced filtering options
   type_names:

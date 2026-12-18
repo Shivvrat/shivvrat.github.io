@@ -1,6 +1,6 @@
 ---
 title: "Publications"
-description: "Publications of Shivvrat Arya: conference and journal papers, preprints, and dissertation, with abstracts, PDFs, code, and BibTeX, filterable by topic."
+description: "Publications of Shivvrat Arya: conference and journal papers, preprints, and dissertation, with abstracts, PDFs, code, and BibTeX, filterable by topic, type, and venue ranking."
 layout: gridlay
 permalink: /publications/
 years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
@@ -20,7 +20,7 @@ For research publications from the ARIA Research Lab, please visit the <a href="
   <button type="button" id="pub-filter-toggle" class="pub-filter-toggle" aria-expanded="false" aria-controls="pub-filter-bar"><span>Filter</span><span class="pub-filter-arrow" aria-hidden="true">&#9656;</span></button>
 </div>
 <div id="pub-filter-status" class="pub-filter-status" aria-live="polite" hidden></div>
-<div id="pub-filter-bar" class="pub-filter-bar" aria-label="Filter publications by topic or venue ranking" hidden></div>
+<div id="pub-filter-bar" class="pub-filter-bar" aria-label="Filter publications by topic, type, or venue ranking" hidden></div>
 {% include venue_rank_legend.html %}
 </div>
 
