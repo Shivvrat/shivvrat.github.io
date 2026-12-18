@@ -224,7 +224,7 @@
 - section: Journal Reviewer
   scope: profession
   organization: Data Mining and Knowledge Discovery
-  display: Data Mining and Knowledge Discovery
+  display: Data Mining and Knowledge Discovery <strong>(DMKD)</strong>
   activity: Journal manuscript reviewing
   role: Reviewer
   start: ''
