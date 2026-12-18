@@ -99,7 +99,7 @@ description: "Student research mentoring, master's and undergraduate project adv
 {% include committee-cards.html items=diss_proposals_current label="Ph.D. Dissertation Proposal" when="date" heading="h5" %}
 {%- endif %}
 {%- if diss_proposals_completed.size > 0 %}
-<h4 class="record-subgroup-title">Dissertation Proposal &mdash; Completed<span class="record-group-count">{{ diss_proposals_completed.size }}</span></h4>
+<h4 class="record-subgroup-title">Dissertation Proposal<span class="record-group-count">{{ diss_proposals_completed.size }}</span></h4>
 {% include committee-cards.html items=diss_proposals_completed label="Ph.D. Dissertation Proposal" when="date" heading="h5" %}
 {%- endif %}
 {%- if diss_other.size > 0 %}
@@ -120,7 +120,6 @@ description: "Student research mentoring, master's and undergraduate project adv
 {%- assign completed_thesis = adv.thesis_committee | where_exp: "item", "item.status == 'completed' or item.status == 'graduated'" -%}
 {%- assign current_thesis = adv.thesis_committee | where_exp: "item", "item.status != 'completed' and item.status != 'graduated'" -%}
 {%- if completed_thesis.size > 0 %}
-<h4 class="record-subgroup-title">Completed<span class="record-group-count">{{ completed_thesis.size }}</span></h4>
 {% include committee-cards.html items=completed_thesis label="M.S. Thesis Defense" when="date" heading="h5" %}
 {%- endif %}
 {%- if current_thesis.size > 0 %}
