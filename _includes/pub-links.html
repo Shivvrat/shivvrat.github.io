@@ -1,6 +1,7 @@
 {%- comment -%}
-Link buttons of one publication `entry`: PDF, DOI or arXiv, Code, Interactive, Poster, Slides, Library, Website,
-and Paper. Shared by _layouts/bibtemplate.html and _layouts/publication.html.
+Link buttons of one publication `entry`: PDF, DOI or arXiv, Code, Interactive, Poster, Slides, Video, Library,
+Website, and Paper. Shared by _layouts/bibtemplate.html and _layouts/publication.html. PDF is the filled primary
+button (.btn-pdf in assets/css/bibliography.css); the rest share the outlined action-button look.
 {%- endcomment -%}
     {% assign entry_file = entry.pdf | default: entry.file %}
     {% if entry_file %}
@@ -85,6 +86,15 @@ and Paper. Shared by _layouts/bibtemplate.html and _layouts/publication.html.
       <a href="{{ slides_href }}" target="_blank" rel="noopener" class="btn btn-slides">
         <i class="fas fa-chalkboard"></i>
         <span class="btn-text">Slides</span>
+      </a>
+    {% endif %}
+
+    {% comment %} Recorded talk (`video` in publications.bib), e.g. a SlidesLive link; opens in a new tab. {% endcomment %}
+    {% if entry.video %}
+      {% assign video_title = entry.title | strip_html | remove: '{' | remove: '}' | strip | escape %}
+      <a href="{{ entry.video }}" target="_blank" rel="noopener" class="btn btn-video" aria-label="Video of the talk for {{ video_title }}">
+        <i class="fas fa-video"></i>
+        <span class="btn-text">Video</span>
       </a>
     {% endif %}
 

@@ -113,3 +113,5 @@ permalink: /service/
 </div>
 </div>
 {% endif %}
+
+<script src="{{ '/assets/js/section-nav.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

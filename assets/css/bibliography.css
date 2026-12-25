@@ -325,6 +325,7 @@
 .btn-doi,
 .btn-code,
 .btn-demo,
+.btn-video,
 .btn-library,
 .btn-website,
 .btn-bib,
@@ -345,13 +346,13 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.btn-pdf,
 .btn-arxiv,
 .btn-doi,
 .btn-code,
 .btn-demo,
 .btn-poster,
 .btn-slides,
+.btn-video,
 .btn-library,
 .btn-website,
 .btn-bib,
@@ -361,13 +362,13 @@
   border: 1px solid #c7d7f8;
 }
 
-.btn-pdf:hover,
 .btn-arxiv:hover,
 .btn-doi:hover,
 .btn-code:hover,
 .btn-demo:hover,
 .btn-poster:hover,
 .btn-slides:hover,
+.btn-video:hover,
 .btn-library:hover,
 .btn-website:hover,
 .btn-bib:hover,
@@ -379,6 +380,24 @@
   border-color: var(--secondary-blue);
   transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(83, 117, 226, 0.16);
+}
+
+/* PDF is the paper itself: the one filled button among the outlined ones (R02, 2026-12-25), so the eye finds it
+   first. Same size and radius as the other action buttons; white on royal blue (#3f62d8) passes WCAG AA. */
+a.btn-pdf,
+a.btn-pdf:visited {
+  color: #ffffff;
+  background: var(--secondary-blue, #3f62d8);
+  border: 1px solid var(--secondary-blue, #3f62d8);
+}
+
+a.btn-pdf:hover,
+a.btn-pdf:focus-visible {
+  color: #ffffff;
+  background: #2f4fbf;
+  border-color: #2f4fbf;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(47, 79, 191, 0.28);
 }
 
 .btn-bib.copied {
@@ -821,6 +840,7 @@
 .btn-doi .ai,
 .btn-code .fas,
 .btn-demo .fas,
+.btn-video .fas,
 .btn-library .fas,
 .btn-website .fas,
 .btn-bib .fas,

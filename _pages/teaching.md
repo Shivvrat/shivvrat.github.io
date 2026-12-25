@@ -26,6 +26,12 @@ permalink: /teaching/
 {% if now_s >= start_s and now_s <= end_s %}{% assign current_courses = current_courses | push: course %}{% endif %}
 {% endif %}
 {% endfor %}
+{% assign teaching_certificates = site.data.certifications | where: "teaching_section", true %}
+<nav class="chip-nav" aria-label="Teaching sections" markdown="0">
+{%- if current_courses.size > 0 %}<a href="#this-semester">This Semester</a>{% endif %}
+{%- if site.data.academic_teaching.size > 0 %}<a href="#teaching-experience">Teaching Experience</a>{% endif %}
+{%- if teaching_certificates.size > 0 %}<a href="#teaching-certificates">Certificates</a>{% endif %}
+</nav>
 {% if current_courses.size > 0 %}
 <div class="section-card" markdown="0">
 <h2 id="this-semester">This Semester</h2>
@@ -107,7 +113,6 @@ permalink: /teaching/
 {%- endif %}
 </div>
 
-{% assign teaching_certificates = site.data.certifications | where: "teaching_section", true %}
 {% if teaching_certificates.size > 0 %}
 <div class="section-card" markdown="0">
 <h2 id="teaching-certificates">Certificates</h2>
@@ -130,3 +135,5 @@ permalink: /teaching/
 {% endif %}
 
 </div>
+
+<script src="{{ '/assets/js/section-nav.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

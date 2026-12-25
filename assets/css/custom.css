@@ -1809,6 +1809,48 @@ h3.record-group-title {
   text-decoration: none;
 }
 
+/* Sticky section bar (R03, 2026-12-25): assets/js/section-nav.js adds .chip-nav--sticky, sets `top` to the
+   sticky menu's height, and marks the section in view. Light-only. */
+.chip-nav.chip-nav--sticky {
+  position: sticky;
+  z-index: 5;
+  padding: 0.5rem 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+  color-scheme: light;
+}
+
+.chip-nav a.is-current {
+  background: #f0f4ff;
+  border-color: var(--secondary-blue);
+  color: var(--primary-navy);
+  font-weight: 600;
+}
+
+/* Phones: one row that scrolls sideways instead of a tall wrapped block. */
+@media (max-width: 767.98px) {
+  .chip-nav.chip-nav--sticky {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chip-nav.chip-nav--sticky::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip-nav.chip-nav--sticky a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+@media print {
+  .chip-nav {
+    display: none;
+  }
+}
+
 /* Status pills (recruiting, grant status, current course) */
 .status-pill {
   display: inline-flex;

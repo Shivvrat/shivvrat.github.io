@@ -136,3 +136,5 @@ description: "Student research mentoring, master's and undergraduate project adv
 {% endif %}
 
 </div>
+
+<script src="{{ '/assets/js/section-nav.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
