@@ -19,6 +19,10 @@
   kind: paper_highlight
   kind_label: Oral/Spotlight
   headline: 'Our paper, “<a href=''https://openreview.net/forum?id=fdwZvjybdN'' target=''_blank'' rel=''noopener''>Neural Dual Bounds: Valid-by-Construction JGLP Warm-Starts for MAP and Constrained MAP<i class=''fas fa-external-link-alt ms-1'' aria-hidden=''true''></i></a>,” has been accepted for publication in Advances in Neural Information Processing Systems (NeurIPS 2026) as a <b>Spotlight Presentation</b> (top 1% of papers).'
+- date: 17 August, 2026
+  kind: paper
+  kind_label: Paper
+  headline: Our paper, “<a href='https://doi.org/10.1145/3816700' target='_blank' rel='noopener'>Comparison of Text-Based Inputs for Human-in-the-Loop Feedback in Vision-Language Models<i class='fas fa-external-link-alt ms-1' aria-hidden='true'></i></a>,” has been published in ACM Transactions on Interactive Intelligent Systems (TiiS), Volume 16, Issue 3.
 - date: 1 July, 2026
   kind: reviewer_honor
   kind_label: Service
