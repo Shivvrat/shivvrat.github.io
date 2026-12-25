@@ -36,6 +36,7 @@
   preview = {L2B.png},
   pdf = {vyas2026learning.pdf},
   tldr = {Trains a neural network to predict, in milliseconds, upper bounds that hold with high probability and tighten as more evidence arrives, helping search algorithms find better most-likely explanations in complex probabilistic models.},
+  website = {https://aria-research-lab.github.io/projects/l2b/},
   abstract = {Probabilistic graphical models (PGMs) compactly encode structured joint distributions, but Most Probable Explanation (MPE), which finds the highest-probability assignment to unobserved variables, remains computationally intractable in large, densely structured models. Anytime systematic search, such as branch-and-bound (B\&B), is a popular approach, but its efficiency depends on tight admissible upper bounds that are often prohibitively expensive to compute using classical methods like Mini-Bucket Elimination (MBE). We introduce Learning to Bound (L2B), a data-driven framework that amortizes bound computation cost by training a neural predictor. L2B targets two key properties required for effective search bounds: admissibility, which is achieved via statistical calibration techniques, and progressive tightening as evidence accumulates, which is enforced through structural architectural constraints that ensure monotonicity by construction. Across challenging benchmarks, L2B delivers tighter, monotonic bounds at orders-of-magnitude lower cost on every PGM family, and yields measurable improvements when integrated with branch-and-bound on high-treewidth instances.},
 }
 

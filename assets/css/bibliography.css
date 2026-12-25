@@ -1856,3 +1856,70 @@ ol.bibliography .pub-tldr-collapsible.is-open {
     margin-left: 0;
   }
 }
+
+/* Equal contribution: a small info button after each marked author (rendered by _includes/pub-info.html),
+   with an "Equal contribution" tooltip on hover, keyboard focus, or tap (2026-12-25 weekly review). The visible
+   icon is small; the button keeps a 24px target, and negative block margins keep the line height unchanged. */
+.eq-contrib-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin: -6px -4px -6px -2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--secondary-blue, #3f62d8);
+  font-size: 0.78em;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: help;
+}
+
+.eq-contrib-mark::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  z-index: 20;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #ffffff;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.eq-contrib-mark:hover::after,
+.eq-contrib-mark:focus::after {
+  opacity: 1;
+}
+
+.eq-contrib-mark:focus-visible {
+  outline: 2px solid var(--secondary-blue, #3f62d8);
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-contrib-mark::after {
+    transition: none;
+  }
+}
+
+@media print {
+  .eq-contrib-mark i {
+    display: none;
+  }
+  .eq-contrib-mark::before {
+    content: "*";
+  }
+}
