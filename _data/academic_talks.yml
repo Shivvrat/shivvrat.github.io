@@ -104,5 +104,6 @@
   format: in-person
   award: Oral Presentation
   abstract: ''
+  video: https://underline.io/lecture/92871-neural-network-approximators-for-marginal-map-in-probabilistic-circuits-video
   paper: https://ojs.aaai.org/index.php/AAAI/article/view/28966
   code: https://github.com/Shivvrat/NeuPI
