@@ -189,7 +189,7 @@ scholar:
 # https://github.com/inukshuk/jekyll-scholar
 
   bibliography_template: bibtemplate
-  bibtex_skip_fields: [abstract, month_numeric, comment, file, library, website, tldr, preliminary, demo]
+  bibtex_skip_fields: [abstract, month_numeric, comment, file, library, website, tldr, preliminary, demo, poster, slides, video]
   last_name: Arya
   first_name: [Shivvrat, S.]
 
