@@ -33,8 +33,12 @@
   <!-- Paper Header -->
   <div class="paper-header">
     <div class="paper-title">
-      {%- comment -%} The title opens the paper's own page (R03); the link buttons below go to the paper itself. {%- endcomment -%}
-      <a href="{{ details }}">
+      {%- comment -%}
+        The title opens the paper's project page (`website` in publications.bib, usually the ARIA Lab page; R01,
+        2027-01-01), else the paper's own page here (R03), which stays for its Google Scholar tags. The link buttons
+        below go to the paper itself.
+      {%- endcomment -%}
+      <a href="{{ entry.website | default: details }}">
         {{entry.title}}
       </a>
     </div>

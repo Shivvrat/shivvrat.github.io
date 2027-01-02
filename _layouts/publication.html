@@ -23,6 +23,15 @@ includes as the list; _includes/publication-meta.html writes the description, li
 
 <p class="pub-detail-back"><a href="{{ '/publications/' | relative_url }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> All publications</a></p>
 
+{%- comment -%}
+  Project page note (R02, 2027-01-01): papers with `website` in publications.bib point readers to that page, where the
+  list titles also go. This page stays for its Google Scholar tags.
+{%- endcomment -%}
+{%- if entry.website and entry.website != "" -%}
+{%- if entry.website contains 'aria-research-lab.github.io' -%}{%- assign project_site = 'the ARIA Lab website' -%}{%- else -%}{%- assign project_site = 'its own website' -%}{%- endif -%}
+<div class="note-callout pub-detail-project" markdown="0"><span class="note-callout-title">Project page</span>This paper has a project page on {{ project_site }}: <a href="{{ entry.website }}">open the project page</a>.</div>
+{%- endif %}
+
 <article class="bib-entry pub-detail{% if paper_award %} award-paper award-paper-highlight{% endif %}">
   <div class="bib-body">
   <div class="paper-info">

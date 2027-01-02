@@ -1,6 +1,6 @@
 {%- comment -%}
 Link buttons of one publication `entry`: PDF, DOI or arXiv, Code, Interactive, Poster, Slides, Video, Library,
-Website, and Paper. Shared by _layouts/bibtemplate.html and _layouts/publication.html. PDF is the filled primary
+Project page (`website`), and Paper. Shared by _layouts/bibtemplate.html and _layouts/publication.html. PDF is the filled primary
 button (.btn-pdf in assets/css/bibliography.css); the rest share the outlined action-button look.
 {%- endcomment -%}
     {% assign entry_file = entry.pdf | default: entry.file %}
@@ -108,7 +108,7 @@ button (.btn-pdf in assets/css/bibliography.css); the rest share the outlined ac
     {% if entry.website %}
       <a href="{{ entry.website }}" target="_blank" class="btn btn-website">
         <i class="fas fa-globe"></i>
-        <span class="btn-text">Website</span>
+        <span class="btn-text">Project page</span>
       </a>
     {% endif %}
 
