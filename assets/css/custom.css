@@ -1134,6 +1134,36 @@ h2.bibliography {
   }
 }
 
+/* /talks/ Recorded Paper Talks: jekyll-scholar wraps the cards (_layouts/bib_talk_video.html) in an ol; lay it out
+   as the same two-column card grid. */
+.paper-talks ol.bibliography {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-talks ol.bibliography > li {
+  margin: 0;
+  padding: 0;
+}
+
+.paper-talks ol.bibliography > li::marker {
+  content: none;
+}
+
+.paper-talks .talk-card-title a {
+  color: inherit;
+}
+
+@media (max-width: 768px) {
+  .paper-talks ol.bibliography {
+    grid-template-columns: 1fr;
+  }
+}
+
 .talk-card,
 .record-card {
   display: flex;

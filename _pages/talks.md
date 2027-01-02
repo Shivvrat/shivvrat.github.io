@@ -160,3 +160,13 @@ description: "Invited talks, tutorials, and conference presentations by Shivvrat
 <p><em>Conference presentations will appear here soon.</em></p>
 {% endif %}
 </div>
+
+{% comment %} R01 (2026-12-31): papers whose publications.bib entry has a `video` field (a recorded conference talk); hidden when none does. {% endcomment %}
+{% capture paper_talks %}{% bibliography --template bib_talk_video --query @*[video] %}{% endcapture %}
+{% if paper_talks contains "talk-card" %}
+<div class="section-card paper-talks" markdown="0">
+<h2>Recorded Paper Talks</h2>
+<p>Conference talks recorded for our papers. Each title opens the paper's page.</p>
+{{ paper_talks }}
+</div>
+{% endif %}

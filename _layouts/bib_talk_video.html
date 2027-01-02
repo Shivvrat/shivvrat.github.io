@@ -1,0 +1,43 @@
+---
+---
+{%- comment -%}
+One paper with a recorded talk, as a talk card on /talks/ ("Recorded Paper Talks", R01 2026-12-31). Drawn through
+`{% bibliography --template bib_talk_video --query @*[video] %}` in _pages/talks.md, so every cv/ref.bib entry with
+a `video` field (set in arya-academic-data publications.bib) appears here. Styles: .talk-card in
+assets/css/custom.css; the list grid is .paper-talks ol.bibliography there too.
+{%- endcomment -%}
+{%- include pub-award-assign.html -%}
+{%- assign paper_link = nil -%}
+{%- if entry.url -%}{%- assign paper_link = entry.url -%}{%- elsif entry.doi -%}{%- assign paper_link = entry.doi | prepend: 'https://doi.org/' -%}{%- endif -%}
+{%- assign paper_title = entry.title | remove: '{' | remove: '}' -%}
+{%- assign venue_name = entry.booktitle | default: entry.journal | default: entry.publisher | remove: '{' | remove: '}' -%}
+<div class="talk-card{% if paper_award %} talk-card--award{% endif %}">
+<div class="talk-card-body">
+<p class="talk-card-meta">
+<span class="talk-card-type">Recorded Talk</span>
+<span class="talk-card-sep">&mdash;</span>
+<span class="talk-card-date">{% if entry.abbr %}{{ entry.abbr }} {% endif %}{{ entry.year }}</span>
+</p>
+<h3 class="talk-card-title"><a href="{{ details }}">{{ paper_title }}</a></h3>
+{%- if venue_name %}
+<p class="talk-card-venue">{{ venue_name }}</p>
+{%- endif %}
+{%- if paper_award %}
+<p class="talk-card-award"><span class="award-badge"><i class="fa-solid fa-star award-icon" aria-hidden="true"></i> {{ paper_award }}</span></p>
+{%- endif %}
+<div class="talk-card-links">
+<a href="{{ entry.video }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn" aria-label="Video of the talk for {{ paper_title | strip_html | escape }}"><i class="fas fa-video" aria-hidden="true"></i> Video</a>
+{%- if entry.slides %}
+{%- assign slides_href = entry.slides -%}{%- unless slides_href contains '://' -%}{%- assign slides_href = slides_href | relative_url -%}{%- endunless %}
+<a href="{{ slides_href }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fas fa-chalkboard" aria-hidden="true"></i> Slides</a>
+{%- endif %}
+{%- if entry.poster %}
+{%- assign poster_href = entry.poster -%}{%- unless poster_href contains '://' -%}{%- assign poster_href = poster_href | relative_url -%}{%- endunless %}
+<a href="{{ poster_href }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fas fa-image" aria-hidden="true"></i> Poster</a>
+{%- endif %}
+{%- if paper_link %}
+<a href="{{ paper_link }}" target="_blank" rel="noopener noreferrer" class="project-resource-btn"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>
+{%- endif %}
+</div>
+</div>
+</div>

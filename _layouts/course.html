@@ -27,6 +27,41 @@ layout: default
       {% assign c_hours = offering.office_hours | default: page.office_hours %}
       {% assign c_syllabus = offering.syllabus_url | default: page.syllabus_url %}
 
+      {% comment %}
+        Past offering: once the term is over at build time, a note says so and office hours are hidden;
+        the rest stays as a record of that term. With `last_class_date` the offering counts as current
+        until two weeks after it, as the "This Semester" card on _pages/teaching.md does. Without it,
+        a "Spring/Summer/Fall YYYY" term counts as over after May 31, August 31, or December 31 of YYYY.
+      {% endcomment %}
+      {% assign now_s = site.time | date: "%s" | plus: 0 %}
+      {% assign c_past = false %}
+      {% assign c_ended_on = "" %}
+      {% if offering.last_class_date and offering.last_class_date != "" %}
+        {% assign c_end_s = offering.last_class_date | date: "%s" | plus: 1209600 %}
+        {% if now_s > c_end_s %}
+          {% assign c_past = true %}
+          {% assign c_ended_on = offering.last_class_date | date: "%B %-d, %Y" %}
+        {% endif %}
+      {% elsif c_term %}
+        {% assign term_parts = c_term | split: " " %}
+        {% if term_parts.size == 2 %}
+          {% assign term_season = term_parts[0] %}
+          {% assign term_year = term_parts[1] %}
+          {% assign term_end = "" %}
+          {% if term_season == "Spring" %}{% assign term_end = term_year | append: "-05-31" %}
+          {% elsif term_season == "Summer" %}{% assign term_end = term_year | append: "-08-31" %}
+          {% elsif term_season == "Fall" %}{% assign term_end = term_year | append: "-12-31" %}{% endif %}
+          {% if term_end != "" %}
+            {% assign term_end_s = term_end | date: "%s" | plus: 0 %}
+            {% if now_s > term_end_s %}{% assign c_past = true %}{% endif %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if c_past %}
+      <div class="note-callout course-past-note"><span class="note-callout-title">Past offering</span>This page records the {{ c_term }} offering{% if c_ended_on != "" %}, which ended on {{ c_ended_on }}{% endif %}. Lecture times and location below are from that term. See <a href="{{ '/teaching/' | relative_url }}">Teaching</a> for current courses.</div>
+      {% endif %}
+
       <div class="jumbotron">
         <h2>Course Information</h2>
         <div class="row">
@@ -40,7 +75,7 @@ layout: default
           <div class="col-sm-6">
             {% if c_meeting %}<p><strong>Lecture Times:</strong> {{ c_meeting }}</p>{% endif %}
             {% if c_room %}<p><strong>Location:</strong> {{ c_room }}</p>{% endif %}
-            {% if c_hours %}<p><strong>Office Hours:</strong> {{ c_hours }}</p>{% endif %}
+            {% if c_hours and c_past == false %}<p><strong>Office Hours:</strong> {{ c_hours }}</p>{% endif %}
             {% if offering.teaching_assistants.size > 0 %}
             <p><strong>Teaching Assistant{% if offering.teaching_assistants.size > 1 %}s{% endif %}:</strong>
               {% for ta in offering.teaching_assistants %}{{ ta.name }}{% unless forloop.last %}; {% endunless %}{% endfor %}</p>
@@ -155,6 +190,9 @@ layout: default
 }
 .table-responsive thead th {
   background-color: #f8f9fa;
+}
+.course-past-note {
+  margin: 0 0 1.5rem;
 }
 .jumbotron {
   padding: 2rem;

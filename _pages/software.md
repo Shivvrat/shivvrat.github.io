@@ -47,6 +47,7 @@ permalink: /software/
 <h2>ARIA Lab Project Pages</h2>
 <p>Interactives, setup instructions, datasets, and code overviews for our research projects are hosted on <a href="https://aria-research-lab.github.io/projects/" target="_blank" rel="noopener noreferrer">All ARIA Lab Open-Source Projects</a>:</p>
 <ul>
+  <li><a href="https://aria-research-lab.github.io/projects/l2b/" target="_blank" rel="noopener noreferrer"><strong>Learning to Bound (L2B)</strong></a> — Neural upper bounds for branch-and-bound MPE search, monotone in the evidence by construction and calibrated to hold with high probability (AAAI 2027).</li>
   <li><a href="https://aria-research-lab.github.io/projects/neural-dual-bounds/" target="_blank" rel="noopener noreferrer"><strong>Neural Dual Bounds</strong></a> — Valid-by-construction JGLP warm-starts for MAP and constrained MAP inference (NeurIPS 2026 Spotlight), with interactive bound-validity and benchmark explorers.</li>
   <li><a href="https://aria-research-lab.github.io/projects/l2c/" target="_blank" rel="noopener noreferrer"><strong>Learning to Condition (L2C)</strong></a> — Scalable neural conditioning heuristics for MPE inference in high-treewidth PGMs (NeurIPS 2025).</li>
   <li><a href="https://aria-research-lab.github.io/projects/sine/" target="_blank" rel="noopener noreferrer"><strong>SINE</strong></a> — Structural and parameter-aware neural embeddings and discretization for scalable MPE inference (AISTATS 2025).</li>
